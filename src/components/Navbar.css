@@ -1,0 +1,147 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: transparent;
+  transition: background-color var(--transition-base), backdrop-filter var(--transition-base), border-color var(--transition-base);
+}
+
+.navbar.scrolled {
+  background-color: rgba(var(--color-bg-elevated), 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  gap: 1.5rem;
+}
+
+.navbar-brand {
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.brand-text {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-text);
+  transition: color var(--transition-fast);
+}
+
+.navbar-brand:hover .brand-text {
+  color: var(--color-accent);
+}
+
+.navbar-desktop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .navbar-desktop {
+    display: block;
+  }
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  transition: color var(--transition-fast);
+  border-radius: var(--radius-sm);
+}
+
+.nav-link:hover {
+  color: var(--color-text);
+}
+
+.nav-link.active {
+  color: var(--color-text);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0.25rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  height: 2px;
+  background-color: var(--color-accent);
+  border-radius: 1px;
+}
+
+.navbar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.navbar-toggle:hover {
+  background-color: var(--color-accent-muted);
+  color: var(--color-accent);
+}
+
+@media (min-width: 768px) {
+  .navbar-toggle {
+    display: none;
+  }
+}
+
+.navbar-mobile {
+  overflow: hidden;
+  background-color: var(--color-bg-elevated);
+  border-top: 1px solid var(--color-border);
+}
+
+.navbar-mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 0;
+  list-style: none;
+  margin: 0;
+}
+
+.navbar-mobile-links .nav-link {
+  display: block;
+  padding: 1rem 1.5rem;
+  font-size: var(--text-body);
+  text-transform: none;
+  letter-spacing: var(--tracking-normal);
+  border-radius: 0;
+}
+
+.navbar-mobile-links .nav-link.active::after {
+  display: none;
+}
+
+.navbar-mobile-links .nav-link.active {
+  color: var(--color-accent);
+  background-color: var(--color-accent-muted);
+}
