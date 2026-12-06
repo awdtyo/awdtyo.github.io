@@ -17,7 +17,7 @@ export function Projects() {
         >
           <span className="section-label">01</span>
           <h2 id="projects-heading" className="section-title">
-            Selected Projects
+            Projects
           </h2>
           <p className="section-description">
             A curated collection of research and engineering work spanning computer vision, video understanding, remote sensing, and AI-powered systems.
