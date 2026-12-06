@@ -2,8 +2,8 @@ import { motion } from "motion/react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./SocialIcons";
 import { Orb } from "@yogesharc/thinking-orbs";
-import { torus } from "@yogesharc/thinking-orbs/shapes";
-import { dashes } from "@yogesharc/thinking-orbs/renders";
+import { octahedron } from "@yogesharc/thinking-orbs/shapes";
+import { crosses } from "@yogesharc/thinking-orbs/renders";
 import { profile } from "../data/profile";
 import { links } from "../data/links";
 import { staggerContainer, staggerItem, textRevealVariants } from "../animations/transitions";
@@ -111,15 +111,15 @@ export function Hero() {
           <motion.div className="hero-orb" variants={staggerItem}>
             <div className="orb-wrapper">
               <Orb
-                state="reasoning"
-                variant="twins"
-                size={380}
-                speed={0.7}
-                shape={torus}
-                render={dashes}
-                density={1.15}
-                dotSize={1.1}
-                tilt={28}
+                state="working"
+                variant="gyro"
+                size={420}
+                speed={0.55}
+                shape={octahedron}
+                render={crosses}
+                density={1.6}
+                dotSize={0.85}
+                tilt={22}
                 label="Thinking"
                 className="thinking-orb"
               />

@@ -36,7 +36,7 @@
 
 @media (min-width: 1024px) {
   .hero-grid {
-    grid-template-columns: 1fr 420px;
+    grid-template-columns: 1fr 460px;
     gap: 4rem;
     align-items: center;
   }
@@ -198,9 +198,9 @@
 }
 
 .thinking-orb {
-  color: #5aa3e8;
-  filter: drop-shadow(0 0 30px rgba(90, 163, 232, 0.35))
-         drop-shadow(0 0 60px rgba(90, 163, 232, 0.15));
+  color: #e8eaf0;
+  filter: drop-shadow(0 0 18px rgba(180, 200, 230, 0.25))
+         drop-shadow(0 0 40px rgba(140, 170, 210, 0.12));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -256,9 +256,9 @@
   }
 
   .thinking-orb {
-    color: #5aa3e8;
-    filter: drop-shadow(0 0 20px rgba(90, 163, 232, 0.3))
-         drop-shadow(0 0 40px rgba(90, 163, 232, 0.1));
+    color: #e8eaf0;
+    filter: drop-shadow(0 0 14px rgba(180, 200, 230, 0.2))
+         drop-shadow(0 0 30px rgba(140, 170, 210, 0.08));
   }
 }
 
