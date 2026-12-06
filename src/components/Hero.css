@@ -355,10 +355,10 @@
 }
 
 .thinking-orb {
-  color: #F2F4F8;
+  color: var(--color-accent);
   filter:
-    drop-shadow(0 0 24px rgba(145, 184, 242, 0.25))
-    drop-shadow(0 0 48px rgba(145, 184, 242, 0.12));
+    drop-shadow(0 0 16px rgba(145, 184, 242, 0.18))
+    drop-shadow(0 0 32px rgba(145, 184, 242, 0.08));
   will-change: filter;
   transform: translateZ(0);
   width: 100%;
@@ -435,10 +435,10 @@
   }
 
   .thinking-orb {
-    color: #F2F4F8;
+    color: var(--color-accent);
     filter:
-      drop-shadow(0 0 16px rgba(145, 184, 242, 0.2))
-      drop-shadow(0 0 32px rgba(145, 184, 242, 0.1));
+      drop-shadow(0 0 12px rgba(145, 184, 242, 0.15))
+      drop-shadow(0 0 24px rgba(145, 184, 242, 0.06));
     will-change: filter;
     transform: translateZ(0);
   }
@@ -464,9 +464,10 @@
   }
 
   .thinking-orb {
+    color: var(--color-accent);
     filter:
-      drop-shadow(0 0 12px rgba(145, 184, 242, 0.18))
-      drop-shadow(0 0 24px rgba(145, 184, 242, 0.08));
+      drop-shadow(0 0 10px rgba(145, 184, 242, 0.14))
+      drop-shadow(0 0 20px rgba(145, 184, 242, 0.06));
   }
 }
 
@@ -476,6 +477,7 @@
   }
 
   .thinking-orb {
+    color: var(--color-accent);
     filter: none;
     will-change: auto;
     transform: none;

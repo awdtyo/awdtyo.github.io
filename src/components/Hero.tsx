@@ -177,12 +177,12 @@ export function Hero() {
             <div className="orb-wrapper">
               <Orb
                 state="working"
-                variant="gyro"
+                variant="default"
                 size={420}
-                speed={0.75}
-                density={0.7}
-                dotSize={0.9}
-                tilt={18}
+                speed={0.9}
+                density={1}
+                dotSize={0.85}
+                tilt={20}
                 label="Thinking"
                 className="thinking-orb"
               />
