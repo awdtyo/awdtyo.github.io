@@ -1,36 +1,10 @@
 import { motion } from "motion/react";
-import { Briefcase, FlaskConical, FolderGit2, Calendar, MapPin, Building2 } from "lucide-react";
+import { FlaskConical, Calendar, MapPin, Building2 } from "lucide-react";
 import { experiences } from "../data/experience";
 import { fadeInUp, staggerContainer, staggerItem } from "../animations/transitions";
 import "./Experience.css";
 
 export function Experience() {
-  const getTypeIcon = (type: string) => {
-    switch (type) {
-      case "research":
-        return <FlaskConical size={16} strokeWidth={2} />;
-      case "work":
-        return <Briefcase size={16} strokeWidth={2} />;
-      case "project":
-        return <FolderGit2 size={16} strokeWidth={2} />;
-      default:
-        return <Briefcase size={16} strokeWidth={2} />;
-    }
-  };
-
-  const getTypeLabel = (type: string) => {
-    switch (type) {
-      case "research":
-        return "Research";
-      case "work":
-        return "Experience";
-      case "project":
-        return "Project";
-      default:
-        return "Experience";
-    }
-  };
-
   return (
     <section id="experience" className="experience section" aria-labelledby="experience-heading">
       <div className="container-custom">
@@ -46,7 +20,7 @@ export function Experience() {
             Experience
           </h2>
           <p className="section-description">
-            Research, engineering, and project work across computer vision, machine learning, and full-stack development.
+            Research internships in computer vision, medical imaging, and multimodal video understanding.
           </p>
         </motion.div>
 
@@ -77,8 +51,8 @@ export function Experience() {
               <div className="experience-content">
                 <div className="experience-header">
                   <div className="experience-type">
-                    {getTypeIcon(exp.type)}
-                    <span>{getTypeLabel(exp.type)}</span>
+                    <FlaskConical size={16} strokeWidth={2} aria-hidden="true" />
+                    <span>Research</span>
                   </div>
                   <div className="experience-period">
                     <Calendar size={14} strokeWidth={2} aria-hidden="true" />
@@ -102,9 +76,20 @@ export function Experience() {
                   ))}
                 </ul>
 
+                {exp.technicalHighlights && exp.technicalHighlights.length > 0 && (
+                  <div className="experience-highlights">
+                    <h4 className="highlights-title">Technical Highlights</h4>
+                    <ul className="highlights-list" role="list">
+                      {exp.technicalHighlights.map((highlight, i) => (
+                        <li key={i}>{highlight}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
                 <div className="experience-tech" aria-label="Technologies used">
-                  {exp.technologies.map((tech) => (
-                    <span key={tech} className="tech-tag">{tech}</span>
+                  {exp.tags.map((tag) => (
+                    <span key={tag} className="tech-tag">{tag}</span>
                   ))}
                 </div>
               </div>

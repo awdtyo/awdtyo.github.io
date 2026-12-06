@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ExternalLink, ChevronDown, Code, Globe, FolderOpen } from "lucide-react";
+import { ExternalLink, ChevronDown, Code, FolderOpen } from "lucide-react";
 import type { Project } from "../data/projects";
 import { scaleIn } from "../animations/transitions";
+import { ProjectVisual } from "./ProjectVisual";
 import "./ProjectItem.css";
 
 interface ProjectItemProps {
@@ -32,7 +33,7 @@ export function ProjectItem({ project, variants }: ProjectItemProps) {
     >
       <div className="project-header">
         <div className="project-meta">
-          <span className="project-number">{String(project.id).padStart(2, "0")}</span>
+          <span className="project-number">{String(project.number).padStart(2, "0")}</span>
           <span className="project-category">{project.category}</span>
         </div>
         <h3 className="project-title">{project.title}</h3>
@@ -44,9 +45,13 @@ export function ProjectItem({ project, variants }: ProjectItemProps) {
         </motion.p>
 
         <div className="project-tech">
-          {project.techStack.map((tech) => (
+          {project.tags.map((tech) => (
             <span key={tech} className="tech-tag">{tech}</span>
           ))}
+        </div>
+
+        <div className="project-visual">
+          <ProjectVisual type={project.visualType} />
         </div>
       </div>
 
@@ -60,39 +65,31 @@ export function ProjectItem({ project, variants }: ProjectItemProps) {
             transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
           >
             <div className="divider divider-strong" />
-            {project.longDescription && (
-              <motion.p className="project-long-description" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-                {project.longDescription}
-              </motion.p>
+            {project.highlights.length > 0 && (
+              <motion.div className="project-highlights" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+                <h4 className="highlights-title">Key Highlights</h4>
+                <ul className="highlights-list" role="list">
+                  {project.highlights.map((highlight, i) => (
+                    <li key={i}>{highlight}</li>
+                  ))}
+                </ul>
+              </motion.div>
             )}
             <div className="project-details">
               <div className="detail-item">
                 <FolderOpen size={16} strokeWidth={2} aria-hidden="true" />
-                <span>{project.year}</span>
+                <span>Repository</span>
               </div>
-              {project.github && (
+              {project.githubUrl && (
                 <a
-                  href={project.github}
+                  href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="detail-link"
                   aria-label={`View ${project.title} on GitHub`}
                 >
                   <Code size={16} strokeWidth={2} aria-hidden="true" />
-                  <span>Repository</span>
-                  <ExternalLink size={14} strokeWidth={2} aria-hidden="true" />
-                </a>
-              )}
-              {project.live && (
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="detail-link"
-                  aria-label={`View ${project.title} live`}
-                >
-                  <Globe size={16} strokeWidth={2} aria-hidden="true" />
-                  <span>Live Demo</span>
+                  <span>GitHub</span>
                   <ExternalLink size={14} strokeWidth={2} aria-hidden="true" />
                 </a>
               )}

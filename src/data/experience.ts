@@ -5,65 +5,52 @@ export interface Experience {
   period: string;
   location: string;
   description: string[];
-  technologies: string[];
+  technicalHighlights: string[];
+  tags: string[];
   type: "research" | "work" | "project";
 }
 
 export const experiences: Experience[] = [
   {
     id: 1,
-    role: "Research Assistant — Computer Vision",
-    organization: "Amity University Kolkata",
-    period: "2024 — Present",
+    role: "Research Intern",
+    organization: "Jadavpur University",
+    period: "October 2026 – Present",
     location: "Kolkata, India",
     description: [
-      "Conducting research on medical image segmentation using deep learning architectures",
-      "Developing frameworks for hallucination reduction in video question answering systems",
-      "Building natural-language interfaces for satellite imagery analysis",
+      "Developing a dual-encoder binary-mask segmentation model for colorectal polyp segmentation, combining ConvNeXt and Meta-Polyp CAFormer with per-stage fusion and a U-Net decoder.",
+      "Achieved best Dice coefficient of 0.9262 and best IoU of 0.8752 across Kvasir, ColonDB, ClinicDB, ETIS, and CVC-300 datasets.",
+      "Sole researcher on the project, currently developing an LLM-based natural-language reporting stage for segmentation outputs.",
     ],
-    technologies: ["Python", "PyTorch", "OpenCV", "Transformers", "Hugging Face"],
+    technicalHighlights: [
+      "Dual-encoder architecture (ConvNeXt + CAFormer)",
+      "Per-stage feature fusion",
+      "U-Net decoder with binary mask output",
+      "LLM-based reporting integration",
+    ],
+    tags: ["Computer Vision", "Medical Imaging", "Deep Learning", "PyTorch", "Image Segmentation"],
     type: "research",
   },
   {
     id: 2,
-    role: "AI Research Intern",
-    organization: "Independent Research",
-    period: "2023 — 2024",
-    location: "Remote",
+    role: "Research Intern",
+    organization: "National Institute of Technology, Durgapur",
+    period: "July 2026 – September 2026",
+    location: "Durgapur, India",
     description: [
-      "Designed and implemented Meta-Polyp for polyp segmentation in colonoscopy images",
-      "Developed Video Hallucination Reduction framework with Meta-Harness architecture",
-      "Published technical writings on computer vision and ML model evaluation",
+      "Query-Adaptive Multimodal VideoQA: Proposed and implemented a query-adaptive multimodal VideoQA framework achieving 93.34% accuracy across MovieChat-1k, ActivityNetQA, and MusicAVQA with reduced latency through query-specific retrieval and execution.",
+      "Five specialized branches: temporal, spatial, spatio-temporal, counting, and audio, with shared BGE + BM25 hybrid retrieval over ChromaDB, integrating CLIP, Grounding DINO, RT-DETR, Whisper, and AST.",
+      "VideoQA with Knowledge Graphs: Proposed and implemented a VideoQA framework integrating Qwen2.5-VL, Whisper, PANNs, and NetworkX for structured reasoning over video content.",
+      "Conducted ablations on caching, reranking, and retrieval scope to optimize performance.",
     ],
-    technologies: ["Python", "PyTorch", "TensorFlow", "scikit-learn", "MLOps"],
+    technicalHighlights: [
+      "Query-adaptive multimodal routing (5 branches)",
+      "BGE + BM25 hybrid retrieval with ChromaDB",
+      "CLIP, Grounding DINO, RT-DETR, Whisper, AST integration",
+      "Knowledge Graph reasoning with Qwen2.5-VL and NetworkX",
+      "Caching, reranking, and retrieval scope ablations",
+    ],
+    tags: ["Video Understanding", "Multimodal AI", "VideoQA", "RAG", "Knowledge Graphs", "Retrieval Systems"],
     type: "research",
-  },
-  {
-    id: 3,
-    role: "Software Engineering Intern",
-    organization: "Marketpool Intelligence",
-    period: "2023",
-    location: "Remote",
-    description: [
-      "Built full-stack AI-powered commerce recommendation platform",
-      "Implemented real-time price tracking and consumer intelligence pipelines",
-      "Designed microservices architecture with TypeScript, Node.js, and Python",
-    ],
-    technologies: ["TypeScript", "React", "Node.js", "Python", "PostgreSQL", "Redis"],
-    type: "work",
-  },
-  {
-    id: 4,
-    role: "Java Development Project Lead",
-    organization: "Defence Asset Readiness System",
-    period: "2022 — 2023",
-    location: "Academic Project",
-    description: [
-      "Led development of enterprise asset management system for defence logistics",
-      "Implemented Spring Boot microservices with Hibernate ORM",
-      "Designed database schema and REST APIs for readiness tracking",
-    ],
-    technologies: ["Java", "Spring Boot", "Hibernate", "PostgreSQL", "Maven"],
-    type: "project",
   },
 ];
