@@ -86,7 +86,7 @@
 
 @media (min-width: 1024px) {
   .homelab-content {
-    grid-template-columns: 1fr 540px;
+    grid-template-columns: 1fr 600px;
     gap: 4rem;
     align-items: start;
   }
@@ -143,7 +143,7 @@
 
 .hardware-image-wrapper {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 8 / 5;
   border-radius: var(--radius-sm);
   overflow: hidden;
   background-color: var(--color-bg);
@@ -246,7 +246,7 @@
 
 .diagram-svg {
   width: 100%;
-  max-width: 520px;
+  max-width: 600px;
   height: auto;
 }
 
@@ -264,7 +264,7 @@
 }
 
 .diagram-node.central {
-  filter: drop-shadow(0 0 16px rgba(198, 166, 107, 0.3));
+  filter: drop-shadow(0 0 20px rgba(198, 166, 107, 0.35));
 }
 
 .diagram-node text {
@@ -273,6 +273,47 @@
 
 .diagram-connections {
   pointer-events: none;
+}
+
+/* Unified gold color palette for diagram */
+.diagram-group rect {
+  stroke: #C6A66B;
+}
+
+.diagram-group text:first-of-type {
+  fill: #C6A66B;
+}
+
+.diagram-node.central circle:first-of-type {
+  stroke: #C6A66B;
+}
+
+.diagram-node.central circle:nth-of-type(2) {
+  stroke: #C6A66B;
+}
+
+.diagram-node.central text:first-of-type {
+  fill: #C6A66B;
+}
+
+.diagram-node.hardware circle {
+  stroke: #C6A66B;
+}
+
+.diagram-node.hardware text:first-of-type {
+  fill: #C6A66B;
+}
+
+.diagram-node.service rect {
+  stroke: #C6A66B;
+}
+
+.diagram-node.service text {
+  fill: #C6A66B;
+}
+
+.diagram-connections {
+  stroke: #C6A66B;
 }
 
 /* Info Strip */
