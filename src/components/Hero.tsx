@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./SocialIcons";
 import { Orb } from "@yogesharc/thinking-orbs";
@@ -12,15 +12,13 @@ function TypedLine({ text, className, delay = 0, speed = 70 }: { text: string; c
   const [displayText, setDisplayText] = useState("");
   const [showCursor, setShowCursor] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const [isComplete, setIsComplete] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cursorIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const textRef = useRef<HTMLSpanElement>(null);
-  const fullTextRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     setPrefersReducedMotion(mediaQuery.matches);
+    // Skip event listener to avoid TypeScript issues with MediaQueryList typing
     return () => {};
   }, []);
 
@@ -40,8 +38,16 @@ function TypedLine({ text, className, delay = 0, speed = 70 }: { text: string; c
         charIndex++;
         timeoutRef.current = setTimeout(typeNextChar, speed);
       } else {
-        setIsComplete(true);
-        setShowCursor(false);
+        setShowCursor(true);
+        cursorIntervalRef.current = setInterval(() => {
+          setShowCursor((prev) => !prev);
+        }, 530);
+        setTimeout(() => {
+          if (cursorIntervalRef.current) {
+            clearInterval(cursorIntervalRef.current);
+          }
+          setShowCursor(false);
+        }, 3000);
       }
     };
 
@@ -49,52 +55,13 @@ function TypedLine({ text, className, delay = 0, speed = 70 }: { text: string; c
 
     return () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-  }, [text, delay, speed, prefersReducedMotion]);
-
-  // Handle cursor blinking separately after completion
-  useEffect(() => {
-    if (!isComplete || prefersReducedMotion) return;
-
-    cursorIntervalRef.current = setInterval(() => {
-      setShowCursor((prev) => !prev);
-    }, 530);
-
-    // Stop cursor after a brief moment (one blink cycle)
-    const stopTimeout = setTimeout(() => {
-      if (cursorIntervalRef.current) {
-        clearInterval(cursorIntervalRef.current);
-      }
-      setShowCursor(false);
-    }, 530); // One blink cycle (530ms on, 530ms off = 1060ms total, stop after first blink)
-
-    return () => {
       if (cursorIntervalRef.current) clearInterval(cursorIntervalRef.current);
-      clearTimeout(stopTimeout);
     };
-  }, [isComplete, prefersReducedMotion]);
-
-  // Reset when text changes
-  useEffect(() => {
-    setDisplayText("");
-    setShowCursor(true);
-    setIsComplete(false);
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    if (cursorIntervalRef.current) clearInterval(cursorIntervalRef.current);
   }, [text, delay, speed, prefersReducedMotion]);
-
-  const fullText = useMemo(() => text, [text]);
 
   return (
-    <span className={`typed-line ${className || ""}`} role="text" aria-label={fullText}>
-      {/* Invisible full-width text to reserve space */}
-      <span ref={fullTextRef} className="typed-full-text" aria-hidden="true">
-        {fullText}
-      </span>
-      {/* Visible typing text */}
-      <span ref={textRef} className="typed-visible-text" aria-hidden="true">
-        {displayText}
-      </span>
+    <span className={`typed-line ${className || ""}`}>
+      {displayText}
       {showCursor && <span className="typing-cursor" aria-hidden="true" />}
     </span>
   );
