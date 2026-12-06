@@ -43,14 +43,6 @@ export function Hero() {
               </motion.p>
             </motion.div>
 
-            <motion.div className="hero-badge" variants={staggerItem}>
-              <span className="badge-text">Computer Engineering Student</span>
-              <span className="badge-separator" aria-hidden="true">·</span>
-              <span className="badge-text">AI & Software Developer</span>
-              <span className="badge-separator" aria-hidden="true">·</span>
-              <span className="badge-text">Research Enthusiast</span>
-            </motion.div>
-
             <motion.div className="hero-description" variants={staggerItem}>
               <motion.p variants={textRevealVariants}>
                 {profile.bio}
@@ -123,9 +115,6 @@ export function Hero() {
                 label="Thinking"
                 className="thinking-orb"
               />
-              <motion.p className="orb-label" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 0.6 }}>
-                AN EXPLORING MIND
-              </motion.p>
             </div>
           </motion.div>
         </div>
