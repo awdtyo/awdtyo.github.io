@@ -1,8 +1,8 @@
 .hero {
-  min-height: 100vh;
-  display: grid;
-  align-content: center;
-  padding-top: 72px;
+  min-height: calc(100vh - 72px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   position: relative;
 }
 
@@ -25,9 +25,6 @@
   padding: 0 var(--container-padding);
   position: relative;
   z-index: 1;
-  display: grid;
-  align-content: center;
-  min-height: 100%;
 }
 
 .hero-grid {
@@ -35,15 +32,13 @@
   grid-template-columns: 1fr;
   gap: 3rem;
   align-items: center;
-  min-height: 420px;
+  width: 100%;
 }
 
 @media (min-width: 1024px) {
   .hero-grid {
     grid-template-columns: 1fr 420px;
     gap: 5rem;
-    align-items: center;
-    min-height: 420px;
   }
 }
 
@@ -223,7 +218,6 @@
 @media (max-width: 768px) {
   .hero {
     min-height: calc(100vh - 72px);
-    padding-top: 72px;
     padding-bottom: 3rem;
   }
 
