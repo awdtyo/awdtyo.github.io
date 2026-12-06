@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./SocialIcons";
+import { NeuralNetworkCanvas } from "./NeuralNetwork/NeuralNetwork";
 import { profile } from "../data/profile";
 import { links } from "../data/links";
 import { staggerContainer, staggerItem, textRevealVariants } from "../animations/transitions";
@@ -105,40 +106,9 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          <motion.aside className="hero-aside" variants={staggerItem}>
-            <div className="aside-card">
-              <h3 className="aside-title">Focus Areas</h3>
-              <ul className="aside-list" role="list">
-                <li>
-                  <strong>Computer Vision</strong>
-                  <span>Medical imaging, segmentation, detection</span>
-                </li>
-                <li>
-                  <strong>Video Understanding</strong>
-                  <span>Temporal reasoning, hallucination reduction</span>
-                </li>
-                <li>
-                  <strong>Remote Sensing</strong>
-                  <span>Multispectral, SAR, multitemporal analysis</span>
-                </li>
-                <li>
-                  <strong>Intelligent Systems</strong>
-                  <span>RAG, agent architectures, reliability</span>
-                </li>
-              </ul>
-              <a
-                href="#projects"
-                className="aside-link"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection("#projects");
-                }}
-              >
-                Explore projects
-                <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
-              </a>
-            </div>
-          </motion.aside>
+          <motion.div className="hero-aside" variants={staggerItem}>
+            <NeuralNetworkCanvas />
+          </motion.div>
         </div>
       </div>
     </section>
