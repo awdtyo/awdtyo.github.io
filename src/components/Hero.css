@@ -186,9 +186,9 @@
 }
 
 .thinking-orb {
-  color: #e8eaf0;
-  filter: drop-shadow(0 0 18px rgba(180, 200, 230, 0.25))
-         drop-shadow(0 0 40px rgba(140, 170, 210, 0.12));
+  color: #f4efe6;
+  filter: drop-shadow(0 0 16px rgba(198, 166, 107, 0.18))
+         drop-shadow(0 0 32px rgba(180, 170, 150, 0.1));
   will-change: filter;
   transform: translateZ(0);
 }
@@ -241,9 +241,9 @@
   }
 
   .thinking-orb {
-    color: #e8eaf0;
-    filter: drop-shadow(0 0 14px rgba(180, 200, 230, 0.2))
-         drop-shadow(0 0 30px rgba(140, 170, 210, 0.08));
+    color: #f4efe6;
+    filter: drop-shadow(0 0 12px rgba(198, 166, 107, 0.15))
+         drop-shadow(0 0 24px rgba(180, 170, 150, 0.08));
     will-change: filter;
     transform: translateZ(0);
   }
@@ -264,8 +264,8 @@
   }
 
   .thinking-orb {
-    filter: drop-shadow(0 0 10px rgba(180, 200, 230, 0.15))
-         drop-shadow(0 0 20px rgba(140, 170, 210, 0.05));
+    filter: drop-shadow(0 0 8px rgba(198, 166, 107, 0.12))
+         drop-shadow(0 0 16px rgba(180, 170, 150, 0.06));
   }
 }
 
