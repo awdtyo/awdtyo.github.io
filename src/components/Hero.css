@@ -36,14 +36,39 @@
 
 @media (min-width: 1024px) {
   .hero-grid {
-    grid-template-columns: 1fr 460px;
-    gap: 4rem;
+    grid-template-columns: 1fr 480px;
+    gap: 5rem;
     align-items: center;
   }
 }
 
 .hero-content {
   max-width: 720px;
+}
+
+/* Headline - two line editorial style */
+.hero-headline {
+  margin-bottom: 2.5rem;
+}
+
+.hero-headline-line {
+  margin: 0;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+}
+
+.hero-headline-line--primary {
+  font-size: clamp(48px, 5.5vw, 64px);
+  color: #eeeeee;
+  font-family: var(--font-sans);
+}
+
+.hero-headline-line--secondary {
+  font-size: clamp(48px, 5.5vw, 64px);
+  color: #858585;
+  font-family: var(--font-sans);
+  margin-top: 0.15em;
 }
 
 .hero-badge {
@@ -58,39 +83,22 @@
   color: var(--color-text-muted);
   border: 1px solid var(--color-border);
   border-radius: 100px;
-  margin-bottom: 1.75rem;
+  margin-bottom: 2rem;
 }
 
 .badge-separator {
   color: var(--color-border);
 }
 
-.hero-name {
-  margin: 0 0 1.25rem;
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
-}
-
-.name-line {
-  display: inline;
-  white-space: nowrap;
-}
-
-@media (max-width: 640px) {
-  .hero-name {
-    font-size: clamp(2.25rem, 10vw, 3.5rem);
-  }
-}
-
 .hero-description {
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 .hero-description p {
   font-size: var(--text-body);
   line-height: var(--leading-relaxed);
   color: var(--color-text-muted);
-  max-width: 65ch;
+  max-width: 60ch;
   margin: 0;
 }
 
@@ -232,8 +240,17 @@
     gap: 2.5rem;
   }
 
-  .hero-name {
-    font-size: clamp(2.5rem, 9vw, 3.5rem);
+  .hero-headline-line--primary,
+  .hero-headline-line--secondary {
+    font-size: clamp(36px, 7vw, 52px);
+  }
+
+  .hero-headline {
+    margin-bottom: 2rem;
+  }
+
+  .hero-badge {
+    margin-bottom: 1.5rem;
   }
 
   .hero-description p {
@@ -269,6 +286,11 @@
 
   .hero-orb {
     margin-top: 1.5rem;
+  }
+
+  .hero-headline-line--primary,
+  .hero-headline-line--secondary {
+    font-size: clamp(32px, 8vw, 44px);
   }
 }
 

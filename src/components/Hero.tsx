@@ -30,6 +30,19 @@ export function Hero() {
             role="region"
             aria-label="Introduction"
           >
+            <motion.div className="hero-headline" variants={staggerItem}>
+              <motion.h1
+                id="hero-heading"
+                className="hero-headline-line hero-headline-line--primary"
+                variants={textRevealVariants}
+              >
+                {profile.headline.line1}
+              </motion.h1>
+              <motion.p className="hero-headline-line hero-headline-line--secondary" variants={textRevealVariants}>
+                {profile.headline.line2}
+              </motion.p>
+            </motion.div>
+
             <motion.div className="hero-badge" variants={staggerItem}>
               <span className="badge-text">Computer Engineering Student</span>
               <span className="badge-separator" aria-hidden="true">·</span>
@@ -37,19 +50,6 @@ export function Hero() {
               <span className="badge-separator" aria-hidden="true">·</span>
               <span className="badge-text">Research Enthusiast</span>
             </motion.div>
-
-            <motion.h1
-              id="hero-heading"
-              className="hero-name"
-              variants={staggerItem}
-            >
-              <motion.span
-                className="name-line"
-                variants={textRevealVariants}
-              >
-                {profile.name}
-              </motion.span>
-            </motion.h1>
 
             <motion.div className="hero-description" variants={staggerItem}>
               <motion.p variants={textRevealVariants}>

@@ -6,6 +6,10 @@ export const profile = {
   github: "https://github.com/awdtyo",
   linkedin: "https://linkedin.com/in/aditya-sarkar-awdtyo",
   bio: "Building intelligent systems at the intersection of computer vision, machine learning, and software engineering. Currently researching video understanding and remote sensing applications.",
+  headline: {
+    line1: "Hi, I'm Aditya Sarkar. I",
+    line2: "build systems that think.",
+  },
   interests: [
     "Artificial Intelligence",
     "Computer Vision",
