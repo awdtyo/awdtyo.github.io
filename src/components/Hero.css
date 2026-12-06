@@ -1,7 +1,7 @@
 .hero {
   min-height: 100vh;
-  display: flex;
-  align-items: center;
+  display: grid;
+  align-content: center;
   padding-top: 72px;
   position: relative;
 }
@@ -25,6 +25,9 @@
   padding: 0 var(--container-padding);
   position: relative;
   z-index: 1;
+  display: grid;
+  align-content: center;
+  min-height: 100%;
 }
 
 .hero-grid {
@@ -32,6 +35,7 @@
   grid-template-columns: 1fr;
   gap: 3rem;
   align-items: center;
+  min-height: 420px;
 }
 
 @media (min-width: 1024px) {
@@ -39,6 +43,7 @@
     grid-template-columns: 1fr 420px;
     gap: 5rem;
     align-items: center;
+    min-height: 420px;
   }
 }
 
