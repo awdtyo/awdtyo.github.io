@@ -16,6 +16,8 @@ const RESEARCH_DOMAINS = [
   "Edge AI and TinyML",
 ];
 
+const STATIC_PREFIX = "I build ";
+
 function RotatingTypedLine({ speed = 70, pauseDuration = 1400, deleteSpeed = 40 }: { speed?: number; pauseDuration?: number; deleteSpeed?: number }) {
   const [displayText, setDisplayText] = useState("");
   const [showCursor, setShowCursor] = useState(true);
@@ -104,14 +106,16 @@ function RotatingTypedLine({ speed = 70, pauseDuration = 1400, deleteSpeed = 40 
     };
   }, [prefersReducedMotion]);
 
+  const longestDomain = RESEARCH_DOMAINS.reduce((longest, current) => (current.length > longest.length ? current : longest), "");
+  const measureText = STATIC_PREFIX + longestDomain;
+
   return (
     <span className="typed-line">
-      {/* Invisible measurement layer to reserve full text width for the longest domain */}
-      <span className="typed-measure" aria-hidden="true">
-        {RESEARCH_DOMAINS.reduce((longest, current) => (current.length > longest.length ? current : longest), "")}
-      </span>
+      {/* Invisible measurement layer to reserve full text width for "I build " + longest domain */}
+      <span className="typed-measure" aria-hidden="true">{measureText}</span>
       <span className="typed-visible" aria-hidden="true">
-        {displayText}
+        <span className="typed-prefix">{STATIC_PREFIX}</span>
+        <span className="typed-domain">{displayText}</span>
         {showCursor && <span className="typing-cursor" aria-hidden="true" />}
       </span>
     </span>

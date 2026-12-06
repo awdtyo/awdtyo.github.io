@@ -78,7 +78,7 @@
 
 .hero-headline-line--secondary {
   font-size: clamp(40px, 5.5vw, 60px);
-  color: var(--color-text-muted);
+  color: var(--color-text);
   font-family: var(--font-sans);
   margin-top: 0.15em;
   white-space: nowrap;
@@ -119,6 +119,14 @@
   top: 0;
   z-index: 1;
   white-space: nowrap;
+}
+
+.typed-prefix {
+  color: var(--color-text);
+}
+
+.typed-domain {
+  color: var(--color-accent);
 }
 
 .typing-cursor {
