@@ -209,34 +209,42 @@
   font-weight: 500;
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--color-bg);
-  background-color: var(--color-accent);
+  color: var(--color-text);
+  background-color: var(--glass-surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   transition: all var(--transition-base);
-  border: 1px solid transparent;
   cursor: pointer;
   position: relative;
-  overflow: hidden;
 }
 
 .scroll-indicator::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-  transform: translateX(-100%);
-  transition: transform 0.5s ease;
+  background: linear-gradient(90deg, transparent, rgba(145, 184, 242, 0.08), transparent);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--transition-base);
 }
 
 .scroll-indicator:hover {
-  background-color: var(--color-accent-hover);
-  transform: translateY(-2px);
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: var(--color-accent);
+  transform: translateY(-1px);
   gap: 0.75rem;
-  box-shadow: 0 8px 30px -6px var(--orb-glow-strong);
+  box-shadow: 0 4px 20px -4px var(--orb-glow);
 }
 
 .scroll-indicator:hover::before {
-  transform: translateX(100%);
+  opacity: 1;
+}
+
+.scroll-indicator:active {
+  transform: translateY(0) scale(0.98);
+  transition: transform 50ms ease;
 }
 
 .scroll-indicator:focus-visible {
