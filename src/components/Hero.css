@@ -69,12 +69,14 @@
   color: var(--color-text-muted);
   font-family: var(--font-sans);
   margin-top: 0.15em;
+  white-space: nowrap;
 }
 
 @media (max-width: 768px) {
   .hero-headline-line--primary,
   .hero-headline-line--secondary {
     font-size: clamp(36px, 7vw, 52px);
+    white-space: normal;
   }
 }
 
@@ -89,6 +91,7 @@
 .typed-line {
   display: inline-flex;
   align-items: baseline;
+  white-space: nowrap;
 }
 
 .typing-cursor {
