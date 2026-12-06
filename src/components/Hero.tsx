@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useState, useEffect, useRef } from "react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./SocialIcons";
 import { Orb } from "@yogesharc/thinking-orbs";
@@ -6,6 +7,65 @@ import { profile } from "../data/profile";
 import { links } from "../data/links";
 import { staggerContainer, staggerItem, textRevealVariants } from "../animations/transitions";
 import "./Hero.css";
+
+function TypedLine({ text, className, delay = 0, speed = 70 }: { text: string; className?: string; delay?: number; speed?: number }) {
+  const [displayText, setDisplayText] = useState("");
+  const [showCursor, setShowCursor] = useState(true);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cursorIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mediaQuery.matches);
+    // Skip event listener to avoid TypeScript issues with MediaQueryList typing
+    return () => {};
+  }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setDisplayText(text);
+      setShowCursor(false);
+      return;
+    }
+
+    let charIndex = 0;
+    const totalChars = text.length;
+
+    const typeNextChar = () => {
+      if (charIndex < totalChars) {
+        setDisplayText(text.slice(0, charIndex + 1));
+        charIndex++;
+        timeoutRef.current = setTimeout(typeNextChar, speed);
+      } else {
+        setShowCursor(true);
+        cursorIntervalRef.current = setInterval(() => {
+          setShowCursor((prev) => !prev);
+        }, 530);
+        setTimeout(() => {
+          if (cursorIntervalRef.current) {
+            clearInterval(cursorIntervalRef.current);
+          }
+          setShowCursor(false);
+        }, 3000);
+      }
+    };
+
+    timeoutRef.current = setTimeout(typeNextChar, delay);
+
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      if (cursorIntervalRef.current) clearInterval(cursorIntervalRef.current);
+    };
+  }, [text, delay, speed, prefersReducedMotion]);
+
+  return (
+    <span className={`typed-line ${className || ""}`}>
+      {displayText}
+      {showCursor && <span className="typing-cursor" aria-hidden="true" />}
+    </span>
+  );
+}
 
 export function Hero() {
   const scrollToSection = (href: string) => {
@@ -36,8 +96,8 @@ export function Hero() {
               >
                 {profile.headline.line1}
               </motion.h1>
-              <motion.p className="hero-headline-line hero-headline-line--secondary" variants={textRevealVariants}>
-                {profile.headline.line2}
+              <motion.p className="hero-headline-line hero-headline-line--secondary" variants={staggerItem}>
+                <TypedLine text={profile.headline.line2} speed={70} delay={800} />
               </motion.p>
             </motion.div>
 

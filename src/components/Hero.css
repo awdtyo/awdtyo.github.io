@@ -85,6 +85,33 @@
   }
 }
 
+/* Typing animation cursor */
+.typed-line {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  background-color: var(--color-accent);
+  animation: cursor-blink 1.06s ease-in-out infinite;
+  vertical-align: text-bottom;
+}
+
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-cursor {
+    display: none;
+  }
+}
+
 .hero-description {
   margin-bottom: 2.5rem;
 }
