@@ -1,6 +1,9 @@
 import { motion } from "motion/react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./SocialIcons";
+import { Orb } from "@yogesharc/thinking-orbs";
+import { torus } from "@yogesharc/thinking-orbs/shapes";
+import { dashes } from "@yogesharc/thinking-orbs/renders";
 import { profile } from "../data/profile";
 import { links } from "../data/links";
 import { staggerContainer, staggerItem, textRevealVariants } from "../animations/transitions";
@@ -18,91 +21,114 @@ export function Hero() {
   return (
     <section id="home" className="hero section" aria-labelledby="hero-heading">
       <div className="hero-container container-custom">
-        <motion.div
-          className="hero-content"
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          role="region"
-          aria-label="Introduction"
-        >
-          <motion.div className="hero-badge" variants={staggerItem}>
-            <span className="badge-text">Computer Engineering Student</span>
-            <span className="badge-separator" aria-hidden="true">·</span>
-            <span className="badge-text">AI & Software Developer</span>
-            <span className="badge-separator" aria-hidden="true">·</span>
-            <span className="badge-text">Research Enthusiast</span>
-          </motion.div>
-
-          <motion.h1
-            id="hero-heading"
-            className="hero-name"
-            variants={staggerItem}
+        <div className="hero-grid">
+          <motion.div
+            className="hero-content"
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+            role="region"
+            aria-label="Introduction"
           >
-            <motion.span
-              className="name-line"
-              variants={textRevealVariants}
-            >
-              {profile.name}
-            </motion.span>
-          </motion.h1>
+            <motion.div className="hero-badge" variants={staggerItem}>
+              <span className="badge-text">Computer Engineering Student</span>
+              <span className="badge-separator" aria-hidden="true">·</span>
+              <span className="badge-text">AI & Software Developer</span>
+              <span className="badge-separator" aria-hidden="true">·</span>
+              <span className="badge-text">Research Enthusiast</span>
+            </motion.div>
 
-          <motion.div className="hero-description" variants={staggerItem}>
-            <motion.p variants={textRevealVariants}>
-              {profile.bio}
-            </motion.p>
+            <motion.h1
+              id="hero-heading"
+              className="hero-name"
+              variants={staggerItem}
+            >
+              <motion.span
+                className="name-line"
+                variants={textRevealVariants}
+              >
+                {profile.name}
+              </motion.span>
+            </motion.h1>
+
+            <motion.div className="hero-description" variants={staggerItem}>
+              <motion.p variants={textRevealVariants}>
+                {profile.bio}
+              </motion.p>
+            </motion.div>
+
+            <motion.div className="hero-meta" variants={staggerItem}>
+              <div className="meta-item">
+                <MapPin size={16} strokeWidth={2} aria-hidden="true" />
+                <span>{profile.location}</span>
+              </div>
+              <div className="meta-item">
+                <span className="meta-label">Education</span>
+                <span>{profile.education.degree}, {profile.education.institution} ({profile.education.period})</span>
+              </div>
+            </motion.div>
+
+            <motion.div className="hero-actions" variants={staggerItem}>
+              <button
+                onClick={() => scrollToSection("#projects")}
+                className="btn btn-primary scroll-indicator"
+                aria-label="Scroll to projects"
+              >
+                <span>View Work</span>
+                <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
+              </button>
+            </motion.div>
+
+            <motion.div className="hero-social" variants={staggerItem}>
+              <a
+                href={links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-link"
+                aria-label="GitHub"
+              >
+                <GithubIcon size={20} strokeWidth={2} aria-hidden="true" />
+              </a>
+              <a
+                href={links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-link"
+                aria-label="LinkedIn"
+              >
+                <LinkedinIcon size={20} strokeWidth={2} aria-hidden="true" />
+              </a>
+              <a
+                href={links.email}
+                className="social-link"
+                aria-label="Email"
+              >
+                <MailIcon size={20} strokeWidth={2} aria-hidden="true" />
+              </a>
+            </motion.div>
           </motion.div>
 
-          <motion.div className="hero-meta" variants={staggerItem}>
-            <div className="meta-item">
-              <MapPin size={16} strokeWidth={2} aria-hidden="true" />
-              <span>{profile.location}</span>
+          <motion.div className="hero-orb" variants={staggerItem}>
+            <div className="orb-wrapper">
+              <Orb
+                state="reasoning"
+                variant="twins"
+                size={380}
+                speed={0.7}
+                shape={torus}
+                render={dashes}
+                density={1.15}
+                dotSize={1.1}
+                tilt={28}
+                label="Thinking"
+                className="thinking-orb"
+              />
+              <motion.p className="orb-label" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 0.6 }}>
+                AN EXPLORING MIND
+              </motion.p>
             </div>
-            <div className="meta-item">
-              <span className="meta-label">Education</span>
-              <span>{profile.education.degree}, {profile.education.institution} ({profile.education.period})</span>
-            </div>
           </motion.div>
-
-          <motion.div className="hero-actions" variants={staggerItem}>
-            <button
-              onClick={() => scrollToSection("#projects")}
-              className="btn btn-primary scroll-indicator"
-              aria-label="Scroll to projects"
-            >
-              <span>View Work</span>
-              <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
-            </button>
-          </motion.div>
-
-          <motion.div className="hero-social" variants={staggerItem}>
-            <a
-              href={links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link"
-              aria-label="GitHub"
-            >
-              <GithubIcon size={20} strokeWidth={2} aria-hidden="true" />
-            </a>
-            <a
-              href={links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link"
-              aria-label="LinkedIn"
-            >
-              <LinkedinIcon size={20} strokeWidth={2} aria-hidden="true" />
-            </a>
-            <a
-              href={links.email}
-              className="social-link"
-              aria-label="Email"
-            >
-              <MailIcon size={20} strokeWidth={2} aria-hidden="true" />
-            </a>
-          </motion.div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
