@@ -61,8 +61,12 @@ function TypedLine({ text, className, delay = 0, speed = 70 }: { text: string; c
 
   return (
     <span className={`typed-line ${className || ""}`}>
-      {displayText}
-      {showCursor && <span className="typing-cursor" aria-hidden="true" />}
+      {/* Invisible measurement layer to reserve full text width */}
+      <span className="typed-measure" aria-hidden="true">{text}</span>
+      <span className="typed-visible" aria-hidden="true">
+        {displayText}
+        {showCursor && <span className="typing-cursor" aria-hidden="true" />}
+      </span>
     </span>
   );
 }

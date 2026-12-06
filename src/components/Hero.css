@@ -96,6 +96,22 @@
   display: inline-flex;
   align-items: baseline;
   white-space: nowrap;
+  position: relative;
+}
+
+.typed-measure {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.typed-visible {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
 }
 
 .typing-cursor {
@@ -116,6 +132,18 @@
 @media (prefers-reduced-motion: reduce) {
   .typing-cursor {
     display: none;
+  }
+}
+
+/* Ensure first headline line doesn't wrap on desktop */
+.hero-headline-line--primary {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .hero-headline-line--primary,
+  .hero-headline-line--secondary {
+    white-space: normal;
   }
 }
 
