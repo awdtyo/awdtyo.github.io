@@ -280,6 +280,7 @@ const NodePoints = ({ hoverIndex, selectedIndex }: { hoverIndex: number; selecte
         <bufferAttribute attach="attributes-size" args={[sizesRef.current, 1]} usage={THREE.DynamicDrawUsage} />
         <bufferAttribute attach="attributes-brightness" args={[brightnessRef.current, 1]} usage={THREE.DynamicDrawUsage} />
         <bufferAttribute attach="attributes-isHighlight" args={[highlightRef.current, 1]} usage={THREE.StaticDrawUsage} />
+        <bufferAttribute attach="attributes-vertexId" args={[new Float32Array(NODE_COUNT).map((_, i) => i), 1]} usage={THREE.StaticDrawUsage} />
       </bufferGeometry>
       <pointsMaterial
         vertexColors
@@ -287,26 +288,34 @@ const NodePoints = ({ hoverIndex, selectedIndex }: { hoverIndex: number; selecte
         depthWrite={false}
         sizeAttenuation
         onBeforeCompile={(shader: any) => {
+          shader.uniforms.uTime = { value: 0 };
           shader.uniforms.uHoverIndex = { value: hoverIndex };
           shader.uniforms.uSelectedIndex = { value: selectedIndex };
           shader.vertexShader = `
-            attribute float size;
-            attribute float brightness;
-            attribute float isHighlight;
+            #version 300 es
+            precision highp float;
+            in vec3 position;
+            in float size;
+            in float brightness;
+            in float isHighlight;
+            in float vertexId;
             uniform int uHoverIndex;
             uniform int uSelectedIndex;
-            varying float vBrightness;
-            varying float vIsHighlight;
-            varying float vPulse;
+            uniform float uTime;
+            out float vBrightness;
+            out float vIsHighlight;
+            out float vPulse;
+            out float vVertexId;
             void main() {
               vBrightness = brightness;
               vIsHighlight = isHighlight;
-              vPulse = sin(uTime * 2.0 + float(gl_VertexID) * 0.1) * 0.15 + 0.85;
+              vVertexId = vertexId;
+              vPulse = sin(uTime * 2.0 + vertexId * 0.1) * 0.15 + 0.85;
               vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
               float baseSize = size * vPulse;
-              if (int(gl_VertexID) == uSelectedIndex && isHighlight > 0.5) {
+              if (int(vertexId) == uSelectedIndex && isHighlight > 0.5) {
                 baseSize *= 2.2;
-              } else if (int(gl_VertexID) == uHoverIndex) {
+              } else if (int(vertexId) == uHoverIndex) {
                 baseSize *= isHighlight > 0.5 ? 1.8 : 2.5;
               }
               gl_PointSize = baseSize * (300.0 / -mvPosition.z);
@@ -314,12 +323,16 @@ const NodePoints = ({ hoverIndex, selectedIndex }: { hoverIndex: number; selecte
             }
           `;
           shader.fragmentShader = `
+            #version 300 es
+            precision highp float;
             uniform float uTime;
             uniform int uHoverIndex;
             uniform int uSelectedIndex;
-            varying float vBrightness;
-            varying float vIsHighlight;
-            varying float vPulse;
+            in float vBrightness;
+            in float vIsHighlight;
+            in float vPulse;
+            in float vVertexId;
+            out vec4 fragColor;
             void main() {
               float dist = length(gl_PointCoord - vec2(0.5));
               float alpha = 1.0 - smoothstep(0.0, 0.5, dist);
@@ -330,10 +343,10 @@ const NodePoints = ({ hoverIndex, selectedIndex }: { hoverIndex: number; selecte
                 color = mix(vec3(0.2, 0.4, 0.8), vec3(0.6, 0.8, 1.0), vBrightness);
               }
               float pulse = vPulse;
-              if (int(gl_VertexID) == uSelectedIndex && vIsHighlight > 0.5) {
+              if (int(vVertexId) == uSelectedIndex && vIsHighlight > 0.5) {
                 pulse = sin(uTime * 4.0) * 0.15 + 1.0;
               }
-              gl_FragColor = vec4(color * pulse, alpha * vBrightness);
+              fragColor = vec4(color * pulse, alpha * vBrightness);
             }
           `;
         }}
@@ -372,13 +385,19 @@ const EdgeLines = () => {
         transparent
         depthWrite={false}
         vertexShader={`
+          #version 300 es
+          precision highp float;
+          in vec3 position;
           void main() {
             gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
           }
         `}
         fragmentShader={`
+          #version 300 es
+          precision highp float;
+          out vec4 fragColor;
           void main() {
-            gl_FragColor = vec4(0.23, 0.48, 0.84, 0.08);
+            fragColor = vec4(0.23, 0.48, 0.84, 0.08);
           }
         `}
         uniforms={{}}
@@ -437,25 +456,29 @@ const Particles = () => {
         depthWrite={false}
         sizeAttenuation
         onBeforeCompile={(shader: any) => {
-          shader.fragmentShader = `
-            attribute float opacity;
-            varying float vOpacity;
-            void main() {
-              vOpacity = opacity;
-              float dist = length(gl_PointCoord - vec2(0.5));
-              float alpha = 1.0 - smoothstep(0.0, 0.5, dist);
-              gl_FragColor = vec4(vec3(0.35, 0.65, 1.0), alpha * vOpacity);
-            }
-          `;
           shader.vertexShader = `
-            attribute float size;
-            attribute float opacity;
-            varying float vOpacity;
+            #version 300 es
+            precision highp float;
+            in vec3 position;
+            in float size;
+            in float opacity;
+            out float vOpacity;
             void main() {
               vOpacity = opacity;
               vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
               gl_PointSize = size * (200.0 / -mvPosition.z);
               gl_Position = projectionMatrix * mvPosition;
+            }
+          `;
+          shader.fragmentShader = `
+            #version 300 es
+            precision highp float;
+            in float vOpacity;
+            out vec4 fragColor;
+            void main() {
+              float dist = length(gl_PointCoord - vec2(0.5));
+              float alpha = 1.0 - smoothstep(0.0, 0.5, dist);
+              fragColor = vec4(vec3(0.35, 0.65, 1.0), alpha * vOpacity);
             }
           `;
         }}
