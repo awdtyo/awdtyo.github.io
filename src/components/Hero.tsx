@@ -85,7 +85,6 @@ export function Hero() {
                 aria-label="GitHub"
               >
                 <GithubIcon size={20} strokeWidth={2} aria-hidden="true" />
-                <span>GitHub</span>
               </a>
               <a
                 href={links.linkedin}
@@ -95,7 +94,6 @@ export function Hero() {
                 aria-label="LinkedIn"
               >
                 <LinkedinIcon size={20} strokeWidth={2} aria-hidden="true" />
-                <span>LinkedIn</span>
               </a>
               <a
                 href={links.email}
@@ -103,7 +101,6 @@ export function Hero() {
                 aria-label="Email"
               >
                 <MailIcon size={20} strokeWidth={2} aria-hidden="true" />
-                <span>Email</span>
               </a>
             </motion.div>
           </motion.div>
