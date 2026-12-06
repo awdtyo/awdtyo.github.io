@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { useState, useEffect, useRef } from "react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./SocialIcons";
-import { Orb } from "@yogesharc/thinking-orbs";
+import { RaspberryPiExplodedView } from "./raspberry-pi/RaspberryPiExplodedView";
 import { profile } from "../data/profile";
 import { links } from "../data/links";
 import { staggerContainer, staggerItem, textRevealVariants } from "../animations/transitions";
@@ -175,17 +175,7 @@ export function Hero() {
 
           <motion.div className="hero-orb" variants={staggerItem}>
             <div className="orb-wrapper">
-              <Orb
-                state="working"
-                variant="gyro"
-                size={420}
-                speed={0.75}
-                density={0.7}
-                dotSize={0.9}
-                tilt={18}
-                label="Thinking"
-                className="thinking-orb"
-              />
+              <RaspberryPiExplodedView />
             </div>
           </motion.div>
         </div>
