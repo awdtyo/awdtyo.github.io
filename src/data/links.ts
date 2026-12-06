@@ -1,7 +1,7 @@
 export const links = {
   github: "https://github.com/awdtyo",
-  linkedin: "https://linkedin.com/in/aditya-sarkar-awdtyo",
-  email: "mailto:adityasarkar.work@gmail.com",
+  linkedin: "https://linkedin.com/in/awdtyo",
+  email: "mailto:i.m.adityasarkar@gmail.com",
   substack: "https://adityasarkar.substack.com",
   twitter: "https://twitter.com/awdtyo",
 };

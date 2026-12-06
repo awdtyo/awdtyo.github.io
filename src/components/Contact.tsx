@@ -93,7 +93,7 @@ export function Contact() {
                   </div>
                   <div className="method-content">
                     <span className="method-label">LinkedIn</span>
-                    <span className="method-value">linkedin.com/in/aditya-sarkar-awdtyo</span>
+                    <span className="method-value">linkedin.com/in/awdtyo</span>
                   </div>
                   <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
                 </a>
