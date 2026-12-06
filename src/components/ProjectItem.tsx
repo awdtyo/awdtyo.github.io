@@ -1,19 +1,61 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ExternalLink, ChevronDown, Code, FolderOpen } from "lucide-react";
 import type { Project } from "../data/projects";
-import { scaleIn } from "../animations/transitions";
 import { ProjectVisual } from "./ProjectVisual";
 import "./ProjectItem.css";
 
 interface ProjectItemProps {
   project: Project;
-  index: number;
-  variants: any;
 }
 
-export function ProjectItem({ project, variants }: ProjectItemProps) {
+export function ProjectItem({ project }: ProjectItemProps) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const cardRef = useRef<HTMLElement>(null);
+
+  // Handle 3D tilt effect on hover
+  useEffect(() => {
+    const element = cardRef.current;
+    if (!element) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const rect = element.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      
+      const deltaX = (e.clientX - centerX) / (rect.width / 2);
+      const deltaY = (e.clientY - centerY) / (rect.height / 2);
+      
+      // Clamp values
+      const clampedDeltaX = Math.max(-1, Math.min(1, deltaX));
+      const clampedDeltaY = Math.max(-1, Math.min(1, deltaY));
+
+      // Apply 3D transform - max 3 degrees
+      const rotateY = clampedDeltaX * 3;
+      const rotateX = -clampedDeltaY * 3;
+      const translateX = clampedDeltaX * 5;
+      const translateY = -clampedDeltaY * 5;
+
+      element.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translate3d(${translateX}px, ${translateY}px, 0) translateZ(0)`;
+    };
+
+    const handleMouseLeave = () => {
+      element.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)";
+    };
+
+    if (element) {
+      element.addEventListener("mousemove", handleMouseMove);
+      element.addEventListener("mouseleave", handleMouseLeave);
+    }
+
+    return () => {
+      if (element) {
+        element.removeEventListener("mousemove", handleMouseMove);
+        element.removeEventListener("mouseleave", handleMouseLeave);
+        element.style.transform = "";
+      }
+    };
+  }, []);
 
   const toggleExpand = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -23,12 +65,11 @@ export function ProjectItem({ project, variants }: ProjectItemProps) {
 
   return (
     <motion.article
+      ref={cardRef}
       className={`project-card ${isExpanded ? "expanded" : ""}`}
-      variants={variants}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-50px" }}
-      whileHover={isExpanded ? {} : "hover"}
       role="listitem"
     >
       <div className="project-header">
@@ -40,7 +81,7 @@ export function ProjectItem({ project, variants }: ProjectItemProps) {
       </div>
 
       <div className="project-body">
-        <motion.p className="project-description" variants={scaleIn}>
+        <motion.p className="project-description" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           {project.description}
         </motion.p>
 

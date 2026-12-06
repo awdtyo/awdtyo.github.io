@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { projects } from "../data/projects";
 import { ProjectItem } from "./ProjectItem";
-import { fadeInUp, staggerContainer, staggerItem } from "../animations/transitions";
+import { fadeInUp } from "../animations/transitions";
 import "./Projects.css";
 
 export function Projects() {
@@ -26,19 +26,16 @@ export function Projects() {
 
         <motion.div
           className="projects-grid"
-          variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           role="list"
           aria-label="Projects"
         >
-          {projects.map((project, index) => (
+          {projects.map((project) => (
             <ProjectItem
               key={project.id}
               project={project}
-              index={index}
-              variants={staggerItem}
             />
           ))}
         </motion.div>
