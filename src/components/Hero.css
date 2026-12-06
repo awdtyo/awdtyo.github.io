@@ -36,14 +36,14 @@
 
 @media (min-width: 1024px) {
   .hero-grid {
-    grid-template-columns: 1fr 480px;
+    grid-template-columns: 1fr 420px;
     gap: 5rem;
     align-items: center;
   }
 }
 
 .hero-content {
-  max-width: 720px;
+  max-width: 800px;
 }
 
 /* Headline - two line editorial style */
@@ -69,6 +69,20 @@
   color: #858585;
   font-family: var(--font-sans);
   margin-top: 0.15em;
+}
+
+@media (max-width: 768px) {
+  .hero-headline-line--primary,
+  .hero-headline-line--secondary {
+    font-size: clamp(36px, 7vw, 52px);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-headline-line--primary,
+  .hero-headline-line--secondary {
+    font-size: clamp(32px, 8vw, 44px);
+  }
 }
 
 .hero-description {
