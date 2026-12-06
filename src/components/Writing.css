@@ -21,8 +21,10 @@
 
 .writing-card {
   position: relative;
-  background-color: var(--color-bg-elevated);
-  border: 1px solid var(--color-border);
+  background-color: var(--glass-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
   display: flex;
@@ -32,8 +34,8 @@
 }
 
 .writing-card:hover {
-  border-color: var(--color-border-strong);
-  box-shadow: var(--shadow-lg);
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--shadow-glass);
   transform: translateY(-2px);
 }
 
@@ -94,7 +96,7 @@
   font-size: var(--text-xs);
   color: var(--color-text-subtle);
   padding-top: 0.5rem;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--divider-subtle);
   margin-top: auto;
 }
 
@@ -132,5 +134,11 @@
   .writing-badge {
     top: 0.75rem;
     right: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .writing-card {
+    transition: none;
   }
 }

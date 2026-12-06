@@ -6,11 +6,20 @@
   display: flex;
   gap: 2rem;
   align-items: flex-start;
-  background-color: var(--color-bg-elevated);
-  border: 1px solid var(--color-border);
+  background-color: var(--glass-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   padding: 2rem;
   max-width: 800px;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.education-card:hover {
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--shadow-glass);
+  transform: translateY(-2px);
 }
 
 .education-icon {
@@ -21,7 +30,8 @@
   height: 72px;
   flex-shrink: 0;
   border-radius: var(--radius-md);
-  background-color: var(--color-accent-muted);
+  background-color: var(--glass-surface);
+  border: 1px solid var(--glass-border);
   color: var(--color-accent);
 }
 
@@ -87,5 +97,11 @@
 
   .education-meta {
     justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .education-card {
+    transition: none;
   }
 }
