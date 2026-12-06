@@ -10,7 +10,7 @@ export const navigation = [
   { label: "Home", href: "#home" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Writing", href: "#writing" },
+  { label: "Homelab", href: "#homelab" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];

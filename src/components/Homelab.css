@@ -1,0 +1,328 @@
+.homelab {
+  background-color: var(--color-bg);
+}
+
+.section-header {
+  text-align: left;
+  margin-bottom: 3rem;
+}
+
+.section-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  margin: 0 0 1rem;
+  letter-spacing: -0.03em;
+}
+
+.section-description {
+  font-size: var(--text-body);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-muted);
+  max-width: 60ch;
+  margin: 0;
+}
+
+/* Homelab Headline */
+.homelab-headline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  margin-bottom: 1.5rem;
+}
+
+.homelab-headline .section-title {
+  margin: 0;
+}
+
+.hero-headline-line {
+  margin: 0;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+}
+
+.hero-headline-line--primary {
+  font-size: clamp(48px, 5.5vw, 64px);
+  color: #eeeeee;
+  font-family: var(--font-sans);
+}
+
+.hero-headline-line--secondary {
+  font-size: clamp(48px, 5.5vw, 64px);
+  color: #858585;
+  font-family: var(--font-sans);
+  margin-top: 0.15em;
+}
+
+@media (max-width: 768px) {
+  .hero-headline-line--primary,
+  .hero-headline-line--secondary {
+    font-size: clamp(36px, 7vw, 52px);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-headline-line--primary,
+  .hero-headline-line--secondary {
+    font-size: clamp(32px, 8vw, 44px);
+  }
+}
+
+/* Homelab Content Layout */
+.homelab-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 1024px) {
+  .homelab-content {
+    grid-template-columns: 1fr 420px;
+    gap: 4rem;
+    align-items: start;
+  }
+}
+
+.homelab-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* Subsection Titles */
+.subsection-title {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Hardware Section */
+.hardware-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .hardware-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hardware-card {
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.hardware-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.hardware-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-muted);
+  color: var(--color-accent);
+}
+
+.hardware-name {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.hardware-description {
+  font-size: var(--text-xs);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* Services Section */
+.services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.service-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
+}
+
+.service-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+  background-color: var(--color-accent-muted);
+}
+
+.service-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-muted);
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.service-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.service-name {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0 0 0.25rem;
+}
+
+.service-description {
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* Visual Diagram */
+.homelab-visual {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .homelab-visual {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+.diagram-svg {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+/* Info Strip */
+.homelab-info-strip {
+  margin-top: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.info-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .info-strip-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.info-icon {
+  color: var(--color-accent);
+  opacity: 0.7;
+}
+
+.info-count {
+  font-family: var(--font-mono);
+  font-size: var(--text-h3);
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: 1;
+}
+
+.info-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+@media (max-width: 768px) {
+  .homelab-headline .section-title {
+    font-size: clamp(36px, 7vw, 52px);
+  }
+
+  .hero-headline-line--secondary {
+    font-size: clamp(36px, 7vw, 52px);
+  }
+
+  .hardware-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .homelab-visual {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .homelab-headline .section-title {
+    font-size: clamp(32px, 8vw, 44px);
+  }
+
+  .hero-headline-line--secondary {
+    font-size: clamp(32px, 8vw, 44px);
+  }
+
+  .info-strip-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homelab-content > * {
+    animation: none;
+  }
+}
