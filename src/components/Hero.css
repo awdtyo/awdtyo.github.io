@@ -100,16 +100,15 @@
 }
 
 .typed-measure {
-  position: absolute;
-  left: 0;
-  top: 0;
   visibility: hidden;
   white-space: nowrap;
   pointer-events: none;
 }
 
 .typed-visible {
-  position: relative;
+  position: absolute;
+  left: 0;
+  top: 0;
   z-index: 1;
   white-space: nowrap;
 }

@@ -11,6 +11,7 @@ import "./Hero.css";
 function TypedLine({ text, className, delay = 0, speed = 70 }: { text: string; className?: string; delay?: number; speed?: number }) {
   const [displayText, setDisplayText] = useState("");
   const [showCursor, setShowCursor] = useState(true);
+  const [isComplete, setIsComplete] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cursorIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -18,7 +19,6 @@ function TypedLine({ text, className, delay = 0, speed = 70 }: { text: string; c
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     setPrefersReducedMotion(mediaQuery.matches);
-    // Skip event listener to avoid TypeScript issues with MediaQueryList typing
     return () => {};
   }, []);
 
@@ -38,16 +38,8 @@ function TypedLine({ text, className, delay = 0, speed = 70 }: { text: string; c
         charIndex++;
         timeoutRef.current = setTimeout(typeNextChar, speed);
       } else {
-        setShowCursor(true);
-        cursorIntervalRef.current = setInterval(() => {
-          setShowCursor((prev) => !prev);
-        }, 530);
-        setTimeout(() => {
-          if (cursorIntervalRef.current) {
-            clearInterval(cursorIntervalRef.current);
-          }
-          setShowCursor(false);
-        }, 3000);
+        setIsComplete(true);
+        setShowCursor(false);
       }
     };
 
@@ -58,6 +50,29 @@ function TypedLine({ text, className, delay = 0, speed = 70 }: { text: string; c
       if (cursorIntervalRef.current) clearInterval(cursorIntervalRef.current);
     };
   }, [text, delay, speed, prefersReducedMotion]);
+
+  // Handle cursor blinking - only while typing
+  useEffect(() => {
+    if (isComplete || prefersReducedMotion) {
+      if (cursorIntervalRef.current) {
+        clearInterval(cursorIntervalRef.current);
+        cursorIntervalRef.current = null;
+      }
+      setShowCursor(false);
+      return;
+    }
+
+    cursorIntervalRef.current = setInterval(() => {
+      setShowCursor((prev) => !prev);
+    }, 530);
+
+    return () => {
+      if (cursorIntervalRef.current) {
+        clearInterval(cursorIntervalRef.current);
+        cursorIntervalRef.current = null;
+      }
+    };
+  }, [isComplete, prefersReducedMotion]);
 
   return (
     <span className={`typed-line ${className || ""}`}>
