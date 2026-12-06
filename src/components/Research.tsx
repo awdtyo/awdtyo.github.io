@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Brain, Eye, Zap, Globe, Search, Lightbulb } from "lucide-react";
+import { Eye, Zap, Globe, Cpu, Microscope, GitGraph } from "lucide-react";
 import { fadeInUp, staggerContainer, staggerItem } from "../animations/transitions";
 import "./Research.css";
 
@@ -35,24 +35,24 @@ const researchAreas: ResearchArea[] = [
   },
   {
     id: 4,
-    title: "Intelligent Systems",
-    description: "Architectures for reasoning, retrieval-augmented generation, and reliable AI deployment.",
-    icon: <Brain size={24} strokeWidth={1.5} />,
-    topics: ["RAG Systems", "Agent Architectures", "Model Evaluation", "MLOps", "Reliability Engineering"],
+    title: "Edge AI and Tiny ML",
+    description: "Developing lightweight machine learning systems for resource-constrained devices, focusing on efficient inference, model optimisation and on-device intelligence.",
+    icon: <Cpu size={24} strokeWidth={1.5} />,
+    topics: ["Edge Computing", "TinyML", "Model Quantization", "On-device AI"],
   },
   {
     id: 5,
-    title: "Machine Learning Theory",
-    description: "Representation learning, generalization, and the theoretical foundations of deep learning.",
-    icon: <Lightbulb size={24} strokeWidth={1.5} />,
-    topics: ["Representation Learning", "Generalization", "Optimization", "Information Theory", "Scaling Laws"],
+    title: "Medical Image Processing",
+    description: "Exploring computational methods for analysing medical imagery, with an emphasis on image enhancement, segmentation, feature extraction and AI-assisted diagnostics.",
+    icon: <Microscope size={24} strokeWidth={1.5} />,
+    topics: ["Image Segmentation", "Computer Vision", "Medical Imaging", "Deep Learning"],
   },
   {
     id: 6,
-    title: "Natural Language Interfaces",
-    description: "Bridging human language with structured data and complex reasoning tasks.",
-    icon: <Search size={24} strokeWidth={1.5} />,
-    topics: ["Semantic Parsing", "Text-to-SQL", "Code Generation", "Multi-Modal Reasoning", "Query Understanding"],
+    title: "Knowledge Graphs",
+    description: "Investigating structured knowledge representation and semantic relationships to enable contextual reasoning, information retrieval and intelligent systems.",
+    icon: <GitGraph size={24} strokeWidth={1.5} />,
+    topics: ["Knowledge Representation", "Graph Databases", "Semantic Reasoning", "Graph RAG"],
   },
 ];
 
