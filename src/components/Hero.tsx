@@ -112,10 +112,6 @@ export function Hero() {
                 <MapPin size={16} strokeWidth={2} aria-hidden="true" />
                 <span>{profile.location}</span>
               </div>
-              <div className="meta-item">
-                <span className="meta-label">Education</span>
-                <span>{profile.education.degree}, {profile.education.institution} ({profile.education.period})</span>
-              </div>
             </motion.div>
 
             <motion.div className="hero-actions" variants={staggerItem}>
