@@ -60,13 +60,13 @@
 
 .hero-headline-line--primary {
   font-size: clamp(48px, 5.5vw, 64px);
-  color: #eeeeee;
+  color: var(--color-text);
   font-family: var(--font-sans);
 }
 
 .hero-headline-line--secondary {
   font-size: clamp(48px, 5.5vw, 64px);
-  color: #858585;
+  color: var(--color-text-muted);
   font-family: var(--font-sans);
   margin-top: 0.15em;
 }
@@ -200,9 +200,9 @@
 }
 
 .thinking-orb {
-  color: #f4efe6;
-  filter: drop-shadow(0 0 16px rgba(198, 166, 107, 0.18))
-         drop-shadow(0 0 32px rgba(180, 170, 150, 0.1));
+  color: #F0F0EC;
+  filter: drop-shadow(0 0 16px rgba(120, 151, 200, 0.18))
+         drop-shadow(0 0 32px rgba(94, 118, 159, 0.1));
   will-change: filter;
   transform: translateZ(0);
 }
@@ -255,9 +255,9 @@
   }
 
   .thinking-orb {
-    color: #f4efe6;
-    filter: drop-shadow(0 0 12px rgba(198, 166, 107, 0.15))
-         drop-shadow(0 0 24px rgba(180, 170, 150, 0.08));
+    color: #F0F0EC;
+    filter: drop-shadow(0 0 12px rgba(120, 151, 200, 0.15))
+         drop-shadow(0 0 24px rgba(94, 118, 159, 0.08));
     will-change: filter;
     transform: translateZ(0);
   }
@@ -278,8 +278,8 @@
   }
 
   .thinking-orb {
-    filter: drop-shadow(0 0 8px rgba(198, 166, 107, 0.12))
-         drop-shadow(0 0 16px rgba(180, 170, 150, 0.06));
+    filter: drop-shadow(0 0 8px rgba(120, 151, 200, 0.12))
+         drop-shadow(0 0 16px rgba(94, 118, 159, 0.06));
   }
 }
 
