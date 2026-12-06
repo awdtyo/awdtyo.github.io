@@ -11,15 +11,12 @@
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
-    "@types/three": "^0.143.0",
     "@yogesharc/thinking-orbs": "^0.1.2",
     "gsap": "^3.15.1",
     "lucide-react": "^1.88.0",
     "motion": "^15.0.1",
-    "postprocessing": "^6.33.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "three": "^0.143.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
