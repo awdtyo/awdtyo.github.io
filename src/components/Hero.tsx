@@ -106,10 +106,10 @@ export function Hero() {
                 state="working"
                 variant="gyro"
                 size={420}
-                speed={0.55}
+                speed={0.85}
                 shape={octahedron}
                 render={crosses}
-                density={1.6}
+                density={0.8}
                 dotSize={0.85}
                 tilt={22}
                 label="Thinking"

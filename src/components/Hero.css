@@ -189,11 +189,15 @@
   color: #e8eaf0;
   filter: drop-shadow(0 0 18px rgba(180, 200, 230, 0.25))
          drop-shadow(0 0 40px rgba(140, 170, 210, 0.12));
+  will-change: filter;
+  transform: translateZ(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .thinking-orb {
     filter: none;
+    will-change: auto;
+    transform: none;
   }
 }
 
@@ -240,6 +244,8 @@
     color: #e8eaf0;
     filter: drop-shadow(0 0 14px rgba(180, 200, 230, 0.2))
          drop-shadow(0 0 30px rgba(140, 170, 210, 0.08));
+    will-change: filter;
+    transform: translateZ(0);
   }
 }
 
@@ -256,6 +262,11 @@
   .hero-headline-line--secondary {
     font-size: clamp(32px, 8vw, 44px);
   }
+
+  .thinking-orb {
+    filter: drop-shadow(0 0 10px rgba(180, 200, 230, 0.15))
+         drop-shadow(0 0 20px rgba(140, 170, 210, 0.05));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -265,5 +276,7 @@
 
   .thinking-orb {
     filter: none;
+    will-change: auto;
+    transform: none;
   }
 }
