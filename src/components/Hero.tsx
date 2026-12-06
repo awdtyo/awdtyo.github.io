@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./SocialIcons";
 import { Orb } from "@yogesharc/thinking-orbs";
@@ -8,11 +8,22 @@ import { links } from "../data/links";
 import { staggerContainer, staggerItem, textRevealVariants } from "../animations/transitions";
 import "./Hero.css";
 
-function TypedLine({ text, className, delay = 0, speed = 70 }: { text: string; className?: string; delay?: number; speed?: number }) {
+const RESEARCH_DOMAINS = [
+  "Computer Vision",
+  "Deep Neural Nets",
+  "Video Understanding",
+  "Medical Image Processing",
+  "Edge AI and TinyML",
+];
+
+function RotatingTypedLine({ speed = 70, pauseDuration = 1400, deleteSpeed = 40 }: { speed?: number; pauseDuration?: number; deleteSpeed?: number }) {
   const [displayText, setDisplayText] = useState("");
   const [showCursor, setShowCursor] = useState(true);
-  const [isComplete, setIsComplete] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [domainIndex, setDomainIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [isPausing, setIsPausing] = useState(false);
+
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cursorIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -22,38 +33,57 @@ function TypedLine({ text, className, delay = 0, speed = 70 }: { text: string; c
     return () => {};
   }, []);
 
+  const typeNextCharRef = useRef<() => void>(() => {});
+  
+  const typeNextChar = useCallback(() => {
+    const currentDomain = RESEARCH_DOMAINS[domainIndex];
+    
+    if (isDeleting) {
+      if (displayText.length > 0) {
+        setDisplayText(currentDomain.slice(0, displayText.length - 1));
+        timeoutRef.current = setTimeout(() => typeNextCharRef.current(), deleteSpeed);
+      } else {
+        setIsDeleting(false);
+        setDomainIndex((prev) => (prev + 1) % RESEARCH_DOMAINS.length);
+        timeoutRef.current = setTimeout(() => typeNextCharRef.current(), speed);
+      }
+    } else if (isPausing) {
+      setIsPausing(false);
+      setIsDeleting(true);
+      timeoutRef.current = setTimeout(() => typeNextCharRef.current(), deleteSpeed);
+    } else {
+      if (displayText.length < currentDomain.length) {
+        setDisplayText(currentDomain.slice(0, displayText.length + 1));
+        timeoutRef.current = setTimeout(() => typeNextCharRef.current(), speed);
+      } else {
+        setIsPausing(true);
+        timeoutRef.current = setTimeout(() => typeNextCharRef.current(), pauseDuration);
+      }
+    }
+  }, [displayText, domainIndex, isDeleting, isPausing, speed, pauseDuration, deleteSpeed]);
+
+  useEffect(() => {
+    typeNextCharRef.current = typeNextChar;
+  }, [typeNextChar]);
+
   useEffect(() => {
     if (prefersReducedMotion) {
-      setDisplayText(text);
+      setDisplayText(RESEARCH_DOMAINS[0]);
       setShowCursor(false);
       return;
     }
 
-    let charIndex = 0;
-    const totalChars = text.length;
-
-    const typeNextChar = () => {
-      if (charIndex < totalChars) {
-        setDisplayText(text.slice(0, charIndex + 1));
-        charIndex++;
-        timeoutRef.current = setTimeout(typeNextChar, speed);
-      } else {
-        setIsComplete(true);
-        setShowCursor(false);
-      }
-    };
-
-    timeoutRef.current = setTimeout(typeNextChar, delay);
+    timeoutRef.current = setTimeout(() => typeNextCharRef.current(), speed);
 
     return () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       if (cursorIntervalRef.current) clearInterval(cursorIntervalRef.current);
     };
-  }, [text, delay, speed, prefersReducedMotion]);
+  }, [speed, prefersReducedMotion]);
 
-  // Handle cursor blinking - only while typing
+  // Handle cursor blinking
   useEffect(() => {
-    if (isComplete || prefersReducedMotion) {
+    if (prefersReducedMotion) {
       if (cursorIntervalRef.current) {
         clearInterval(cursorIntervalRef.current);
         cursorIntervalRef.current = null;
@@ -72,12 +102,14 @@ function TypedLine({ text, className, delay = 0, speed = 70 }: { text: string; c
         cursorIntervalRef.current = null;
       }
     };
-  }, [isComplete, prefersReducedMotion]);
+  }, [prefersReducedMotion]);
 
   return (
-    <span className={`typed-line ${className || ""}`}>
-      {/* Invisible measurement layer to reserve full text width */}
-      <span className="typed-measure" aria-hidden="true">{text}</span>
+    <span className="typed-line">
+      {/* Invisible measurement layer to reserve full text width for the longest domain */}
+      <span className="typed-measure" aria-hidden="true">
+        {RESEARCH_DOMAINS.reduce((longest, current) => (current.length > longest.length ? current : longest), "")}
+      </span>
       <span className="typed-visible" aria-hidden="true">
         {displayText}
         {showCursor && <span className="typing-cursor" aria-hidden="true" />}
@@ -116,7 +148,7 @@ export function Hero() {
                 {profile.headline.line1}
               </motion.h1>
               <motion.p className="hero-headline-line hero-headline-line--secondary" variants={staggerItem}>
-                <TypedLine text={profile.headline.line2} speed={70} delay={800} />
+                <RotatingTypedLine speed={70} pauseDuration={1400} deleteSpeed={40} />
               </motion.p>
             </motion.div>
 
