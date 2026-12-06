@@ -6,7 +6,6 @@ import { Orb } from "@yogesharc/thinking-orbs";
 import { profile } from "../data/profile";
 import { links } from "../data/links";
 import { staggerContainer, staggerItem, textRevealVariants } from "../animations/transitions";
-import { OrbParallax } from "./OrbParallax";
 import "./Hero.css";
 
 function TypedLine({ text, className, delay = 0, speed = 70 }: { text: string; className?: string; delay?: number; speed?: number }) {
@@ -176,19 +175,17 @@ export function Hero() {
 
           <motion.div className="hero-orb" variants={staggerItem}>
             <div className="orb-wrapper">
-              <OrbParallax maxRotation={3} maxTranslation={15}>
-                <Orb
-                  state="working"
-                  variant="gyro"
-                  size={420}
-                  speed={0.75}
-                  density={0.7}
-                  dotSize={0.9}
-                  tilt={18}
-                  label="Thinking"
-                  className="thinking-orb"
-                />
-              </OrbParallax>
+              <Orb
+                state="working"
+                variant="gyro"
+                size={420}
+                speed={0.75}
+                density={0.7}
+                dotSize={0.9}
+                tilt={18}
+                label="Thinking"
+                className="thinking-orb"
+              />
             </div>
           </motion.div>
         </div>

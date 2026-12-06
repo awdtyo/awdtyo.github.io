@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { FlaskConical, Calendar, MapPin, Building2 } from "lucide-react";
 import { experiences } from "../data/experience";
-import { fadeInUp } from "../animations/transitions";
+import { fadeInUp, staggerContainer, staggerItem } from "../animations/transitions";
 import "./Experience.css";
 
 export function Experience() {
@@ -24,13 +24,23 @@ export function Experience() {
           </p>
         </motion.div>
 
-        <div className="experience-timeline" role="list" aria-label="Experience timeline">
-          {experiences.map((exp, index) => (
-            <motion.div
+        <motion.div
+          className="experience-timeline"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          role="list"
+          aria-label="Experience timeline"
+        >
+          {experiences.map((exp) => (
+            <motion.article
               key={exp.id}
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1], delay: index * 0.1 }}
+              className="experience-item"
+              variants={staggerItem}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
               role="listitem"
             >
               <div className="timeline-marker" aria-hidden="true">
@@ -83,9 +93,9 @@ export function Experience() {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
