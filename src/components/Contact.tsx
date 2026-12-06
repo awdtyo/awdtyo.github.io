@@ -1,12 +1,94 @@
 import { motion } from "motion/react";
-import { ArrowRight, Send } from "lucide-react";
+import { useState, useRef } from "react";
+import { ArrowRight, Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./SocialIcons";
 import { profile } from "../data/profile";
 import { links } from "../data/links";
 import { fadeInUp, staggerContainer, staggerItem } from "../animations/transitions";
 import "./Contact.css";
 
+function validateEmail(email: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
 export function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+    _gotcha: "",
+  });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: "" }));
+    }
+  };
+
+  const validateForm = (): boolean => {
+    const newErrors: Record<string, string> = {};
+    if (!formData.name.trim()) newErrors.name = "Name is required";
+    if (!formData.email.trim()) newErrors.email = "Email is required";
+    else if (!validateEmail(formData.email)) newErrors.email = "Invalid email format";
+    if (!formData.subject.trim()) newErrors.subject = "Subject is required";
+    if (!formData.message.trim()) newErrors.message = "Message is required";
+    if (formData._gotcha) newErrors._gotcha = "Spam detected";
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+
+    setStatus("loading");
+    setErrorMessage("");
+
+    try {
+      const response = await fetch(links.formspree, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+          _gotcha: formData._gotcha,
+          _replyto: formData.email,
+        }),
+      });
+
+      if (response.ok) {
+        setStatus("success");
+        setFormData({ name: "", email: "", subject: "", message: "", _gotcha: "" });
+        formRef.current?.reset();
+      } else {
+        const data = await response.json().catch(() => ({}));
+        setStatus("error");
+        setErrorMessage(data.error || "Submission failed. Please try again.");
+      }
+    } catch {
+      setStatus("error");
+      setErrorMessage("Network error. Please check your connection and try again.");
+    }
+  };
+
+  const inputClasses = (name: string) =>
+    `form-input ${errors[name] ? "form-input-error" : ""}`;
+
+  const textareaClasses = (name: string) =>
+    `form-textarea ${errors[name] ? "form-input-error" : ""}`;
+
   return (
     <section id="contact" className="contact section" aria-labelledby="contact-heading">
       <div className="container-custom">
@@ -108,55 +190,170 @@ export function Contact() {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <form className="contact-form" action="https://formspree.io/f/your-form-id" method="POST">
-              <div className="form-group">
-                <label htmlFor="name" className="form-label">Name</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  className="form-input"
-                  placeholder="Your name"
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <label htmlFor="email" className="form-label">Email</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  className="form-input"
-                  placeholder="your@email.com"
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <label htmlFor="subject" className="form-label">Subject</label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  className="form-input"
-                  placeholder="What's this about?"
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <label htmlFor="message" className="form-label">Message</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  className="form-textarea"
-                  rows={5}
-                  placeholder="Tell me about your project, idea, or question..."
-                  required
-                />
-              </div>
-              <button type="submit" className="btn btn-primary form-submit">
-                <Send size={18} strokeWidth={2.5} aria-hidden="true" />
-                <span>Send Message</span>
-              </button>
+            <form
+              ref={formRef}
+              className="contact-form"
+              onSubmit={handleSubmit}
+              noValidate
+            >
+              {status === "success" && (
+                <motion.div
+                  className="form-status success"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  <CheckCircle size={24} strokeWidth={2} aria-hidden="true" />
+                  <div>
+                    <h4>Message sent successfully</h4>
+                    <p>Thank you for reaching out. I'll get back to you soon.</p>
+                  </div>
+                </motion.div>
+              )}
+
+              {status === "error" && (
+                <motion.div
+                  className="form-status error"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  <AlertCircle size={24} strokeWidth={2} aria-hidden="true" />
+                  <div>
+                    <h4>Submission failed</h4>
+                    <p>{errorMessage}</p>
+                  </div>
+                </motion.div>
+              )}
+
+              {(status === "idle" || status === "loading" || status === "error") && (
+                <>
+                  <div className="form-group">
+                    <label htmlFor="name" className="form-label">
+                      Name <span className="required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      className={inputClasses("name")}
+                      placeholder="Your name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                      disabled={status === "loading"}
+                      aria-invalid={errors.name ? "true" : "false"}
+                      aria-describedby={errors.name ? "name-error" : undefined}
+                    />
+                    {errors.name && (
+                      <span id="name-error" className="form-error" role="alert">
+                        {errors.name}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="email" className="form-label">
+                      Email <span className="required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      className={inputClasses("email")}
+                      placeholder="your@email.com"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      disabled={status === "loading"}
+                      aria-invalid={errors.email ? "true" : "false"}
+                      aria-describedby={errors.email ? "email-error" : undefined}
+                    />
+                    {errors.email && (
+                      <span id="email-error" className="form-error" role="alert">
+                        {errors.email}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="subject" className="form-label">
+                      Subject <span className="required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="subject"
+                      name="subject"
+                      className={inputClasses("subject")}
+                      placeholder="What's this about?"
+                      value={formData.subject}
+                      onChange={handleChange}
+                      required
+                      disabled={status === "loading"}
+                      aria-invalid={errors.subject ? "true" : "false"}
+                      aria-describedby={errors.subject ? "subject-error" : undefined}
+                    />
+                    {errors.subject && (
+                      <span id="subject-error" className="form-error" role="alert">
+                        {errors.subject}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="message" className="form-label">
+                      Message <span className="required" aria-hidden="true">*</span>
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      className={textareaClasses("message")}
+                      rows={5}
+                      placeholder="Tell me about your project, idea, or question..."
+                      value={formData.message}
+                      onChange={handleChange}
+                      required
+                      disabled={status === "loading"}
+                      aria-invalid={errors.message ? "true" : "false"}
+                      aria-describedby={errors.message ? "message-error" : undefined}
+                    />
+                    {errors.message && (
+                      <span id="message-error" className="form-error" role="alert">
+                        {errors.message}
+                      </span>
+                    )}
+                  </div>
+
+                  <input
+                    type="text"
+                    name="_gotcha"
+                    className="honeypot"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData._gotcha}
+                    onChange={handleChange}
+                    aria-hidden="true"
+                  />
+
+                  <button
+                    type="submit"
+                    className="btn btn-primary form-submit"
+                    disabled={status === "loading"}
+                    aria-busy={status === "loading"}
+                  >
+                    {status === "loading" ? (
+                      <>
+                        <Loader2 size={18} strokeWidth={2.5} className="spinner" aria-hidden="true" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send size={18} strokeWidth={2.5} aria-hidden="true" />
+                        <span>Send Message</span>
+                      </>
+                    )}
+                  </button>
+                </>
+              )}
+
               <p className="form-note">
                 Or email directly at <a href={links.email}>{profile.email}</a>
               </p>

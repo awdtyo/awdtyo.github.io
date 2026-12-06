@@ -4,6 +4,7 @@ export const links = {
   email: "mailto:i.m.adityasarkar@gmail.com",
   substack: "https://adityasarkar.substack.com",
   twitter: "https://twitter.com/awdtyo",
+  formspree: "https://formspree.io/f/mrpkgkwv",
 };
 
 export const navigation = [
