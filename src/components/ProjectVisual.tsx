@@ -9,20 +9,29 @@ type VisualType =
   | "diffusion-process"
   | "agent-workflow";
 
-export function ProjectVisual({ type }: { type: VisualType }) {
+interface ProjectVisualProps {
+  type: VisualType;
+  isFeatured?: boolean;
+  isPreview?: boolean;
+}
+
+export function ProjectVisual({ type, isFeatured, isPreview }: ProjectVisualProps) {
+  const wrapperClass = isPreview ? "project-visual-wrapper preview" : isFeatured ? "project-visual-wrapper featured" : `project-visual-wrapper ${type}`;
+
   return (
-    <div className={`project-visual-wrapper ${type}`} aria-hidden="true">
-      {type === "rocket-trajectory" && <RocketTrajectory />}
-      {type === "satellite-query" && <SatelliteQuery />}
-      {type === "apollo-dsky" && <ApolloDSKY />}
-      {type === "orbital-scheduling" && <OrbitalScheduling />}
-      {type === "diffusion-process" && <DiffusionProcess />}
-      {type === "agent-workflow" && <AgentWorkflow />}
+    <div className={wrapperClass} aria-hidden="true">
+      {type === "rocket-trajectory" && <RocketTrajectory isFeatured={isFeatured} isPreview={isPreview} />}
+      {type === "satellite-query" && <SatelliteQuery isFeatured={isFeatured} isPreview={isPreview} />}
+      {type === "apollo-dsky" && <ApolloDSKY isFeatured={isFeatured} isPreview={isPreview} />}
+      {type === "orbital-scheduling" && <OrbitalScheduling isFeatured={isFeatured} isPreview={isPreview} />}
+      {type === "diffusion-process" && <DiffusionProcess isFeatured={isFeatured} isPreview={isPreview} />}
+      {type === "agent-workflow" && <AgentWorkflow isFeatured={isFeatured} isPreview={isPreview} />}
     </div>
   );
 }
 
-function RocketTrajectory() {
+function RocketTrajectory({ isFeatured, isPreview }: { isFeatured?: boolean; isPreview?: boolean }) {
+  void isFeatured; void isPreview;
   return (
     <svg viewBox="0 0 200 120" className="visual-svg" preserveAspectRatio="xMidYMid meet">
       <defs>
@@ -88,12 +97,13 @@ function RocketTrajectory() {
       </circle>
       {/* Error spike indicator */}
       <path d="M145,80 L150,50 L155,80" fill="none" stroke="#E84D4D" strokeWidth="2" opacity="0.7" />
-      <text x="150" y="95" fontFamily="monospace" fontSize="6" fill="#E84D4D" textAnchor="middle" opacity="0.7">~16× error peak</text>
+      <text x="150" y="95" fontFamily="monospace" fontSize="6" fill="#E84D4D" textAnchor="middle" opacity="0.7">~16\u00D7 error peak</text>
     </svg>
   );
 }
 
-function SatelliteQuery() {
+function SatelliteQuery({ isFeatured, isPreview }: { isFeatured?: boolean; isPreview?: boolean }) {
+  void isFeatured; void isPreview;
   return (
     <svg viewBox="0 0 200 120" className="visual-svg" preserveAspectRatio="xMidYMid meet">
       <defs>
@@ -148,7 +158,8 @@ function SatelliteQuery() {
   );
 }
 
-function ApolloDSKY() {
+function ApolloDSKY({ isFeatured, isPreview }: { isFeatured?: boolean; isPreview?: boolean }) {
+  void isFeatured; void isPreview;
   return (
     <svg viewBox="0 0 200 120" className="visual-svg" preserveAspectRatio="xMidYMid meet">
       <defs>
@@ -212,7 +223,8 @@ function ApolloDSKY() {
   );
 }
 
-function OrbitalScheduling() {
+function OrbitalScheduling({ isFeatured, isPreview }: { isFeatured?: boolean; isPreview?: boolean }) {
+  void isFeatured; void isPreview;
   return (
     <svg viewBox="0 0 200 120" className="visual-svg" preserveAspectRatio="xMidYMid meet">
       <defs>
@@ -272,7 +284,8 @@ function OrbitalScheduling() {
   );
 }
 
-function DiffusionProcess() {
+function DiffusionProcess({ isFeatured, isPreview }: { isFeatured?: boolean; isPreview?: boolean }) {
+  void isFeatured; void isPreview;
   return (
     <svg viewBox="0 0 200 120" className="visual-svg" preserveAspectRatio="xMidYMid meet">
       <defs>
@@ -329,7 +342,7 @@ function DiffusionProcess() {
         <text x="149" y="115" fontFamily="monospace" fontSize="5" fill="#91B8F2" textAnchor="middle" opacity="0.5">t=0 (MNIST)</text>
       </g>
       {/* Process labels */}
-      <text x="100" y="5" fontFamily="monospace" fontSize="6" fill="#91B8F2" textAnchor="middle" opacity="0.5">DDPM → DDIM SAMPLING → INT8 QUANTIZATION</text>
+      <text x="100" y="5" fontFamily="monospace" fontSize="6" fill="#91B8F2" textAnchor="middle" opacity="0.5">DDPM \u2192 DDIM SAMPLING \u2192 INT8 QUANTIZATION</text>
       {/* ESP32 indicator */}
       <g transform="translate(165, 10)">
         <rect x="0" y="0" width="30" height="18" rx="2" fill="#1A1A2E" stroke="#91B8F2" strokeWidth="0.5" />
@@ -340,7 +353,8 @@ function DiffusionProcess() {
   );
 }
 
-function AgentWorkflow() {
+function AgentWorkflow({ isFeatured, isPreview }: { isFeatured?: boolean; isPreview?: boolean }) {
+  void isFeatured; void isPreview;
   return (
     <svg viewBox="0 0 200 120" className="visual-svg" preserveAspectRatio="xMidYMid meet">
       <defs>

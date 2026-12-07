@@ -8,6 +8,20 @@
   position: relative;
 }
 
+.project-visual-wrapper.featured {
+  border-radius: 0;
+  border: none;
+  background-color: transparent;
+  aspect-ratio: 16 / 9;
+}
+
+.project-visual-wrapper.preview {
+  border-radius: 0;
+  border: none;
+  background-color: transparent;
+  aspect-ratio: 4 / 3;
+}
+
 .visual-svg {
   width: 100%;
   height: 100%;
