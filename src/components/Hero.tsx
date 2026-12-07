@@ -109,14 +109,30 @@ function RotatingTypedLine({ speed = 70, pauseDuration = 1400, deleteSpeed = 40 
   const longestDomain = RESEARCH_DOMAINS.reduce((longest, current) => (current.length > longest.length ? current : longest), "");
   const measureText = STATIC_PREFIX + longestDomain;
 
+  // Keep the cursor glued to the current word so it can never wrap onto a line by itself.
+  const trailingWord = displayText.match(/\S+\s*$/)?.[0] ?? "";
+  const leadingText = displayText.slice(0, displayText.length - trailingWord.length);
+
   return (
     <span className="typed-line">
-      {/* Invisible measurement layer to reserve full text width for "I build " + longest domain */}
-      <span className="typed-measure" aria-hidden="true">{measureText}</span>
+      {/* Invisible measurement layer reserves the tallest wrapped state of the longest phrase */}
+      <span className="typed-measure" aria-hidden="true">
+        {measureText}
+        <span className="typed-cursor-reserve" />
+      </span>
       <span className="typed-visible" aria-hidden="true">
         <span className="typed-prefix">{STATIC_PREFIX}</span>
-        <span className="typed-domain">{displayText}</span>
-        {showCursor && <span className="typing-cursor" aria-hidden="true" />}
+        <span className="typed-domain">
+          {leadingText}
+          {trailingWord ? (
+            <span className="typed-last">
+              {trailingWord}
+              {showCursor && <span className="typing-cursor" aria-hidden="true" />}
+            </span>
+          ) : (
+            showCursor && <span className="typing-cursor" aria-hidden="true" />
+          )}
+        </span>
       </span>
     </span>
   );
