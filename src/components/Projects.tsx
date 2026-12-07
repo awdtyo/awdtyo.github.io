@@ -51,7 +51,7 @@ export function Projects() {
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
           >
-            <span className="section-eyebrow">SELECTED WORK / 2025\u201426</span>
+            <span className="section-eyebrow">SELECTED WORK / 2025–26</span>
             <h2 id="projects-heading" className="section-heading">
               Projects.
             </h2>
