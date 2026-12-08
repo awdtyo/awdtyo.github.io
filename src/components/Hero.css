@@ -47,7 +47,7 @@
 @media (min-width: 1024px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr) 440px;
-    gap: 5rem;
+    gap: 4rem;
   }
 }
 
@@ -61,7 +61,7 @@
 
 /* Headline - two line editorial style */
 .hero-headline {
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
 
 .hero-headline-line {
@@ -72,16 +72,28 @@
 }
 
 .hero-headline-line--primary {
-  font-size: clamp(40px, 6vw, 64px);
+  font-size: clamp(36px, 5vw, 56px);
   color: var(--color-text);
   font-family: var(--font-sans);
 }
 
 .hero-headline-line--secondary {
-  font-size: clamp(40px, 5.5vw, 60px);
+  font-size: clamp(32px, 4.5vw, 50px);
   color: var(--color-text);
   font-family: var(--font-sans);
-  margin-top: 0.15em;
+  margin-top: 0.25em;
+}
+
+/* Desktop (>=1024px): two-column layout, narrower content column */
+@media (min-width: 1024px) {
+  .hero-headline-line--primary {
+    font-size: clamp(32px, 3.5vw, 44px);
+    white-space: nowrap;
+  }
+
+  .hero-headline-line--secondary {
+    font-size: clamp(25px, 2.5vw, 31px);
+  }
 }
 
 @media (max-width: 768px) {
@@ -120,11 +132,13 @@
 .typed-measure {
   visibility: hidden;
   pointer-events: none;
+  white-space: nowrap;
 }
 
 .typed-visible {
   position: relative;
   z-index: 1;
+  white-space: nowrap;
 }
 
 .typed-cursor-reserve {
@@ -166,20 +180,8 @@
   }
 }
 
-/* Ensure first headline line doesn't wrap on desktop */
-.hero-headline-line--primary {
-  white-space: nowrap;
-}
-
-@media (max-width: 768px) {
-  .hero-headline-line--primary,
-  .hero-headline-line--secondary {
-    white-space: normal;
-  }
-}
-
 .hero-description {
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .hero-description p {
@@ -194,7 +196,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
@@ -204,7 +206,7 @@
     flex-direction: column;
     gap: 0.75rem;
     align-items: flex-start;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
   }
 }
 
@@ -221,7 +223,7 @@
 }
 
 .hero-actions {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .scroll-indicator {
@@ -436,9 +438,12 @@
     margin-bottom: 1.5rem;
   }
 
-  .hero-headline-line--primary,
+  .hero-headline-line--primary {
+    font-size: clamp(16px, 5vw, 38px);
+  }
+
   .hero-headline-line--secondary {
-    font-size: clamp(32px, 7vw, 52px);
+    font-size: clamp(15px, 4.5vw, 36px);
     white-space: normal;
   }
 
@@ -491,9 +496,12 @@
     margin-bottom: 1.25rem;
   }
 
-  .hero-headline-line--primary,
+  .hero-headline-line--primary {
+    font-size: clamp(14px, 5vw, 32px);
+  }
+
   .hero-headline-line--secondary {
-    font-size: clamp(28px, 8vw, 44px);
+    font-size: clamp(13px, 4.5vw, 30px);
   }
 
   .hero-description {
@@ -577,7 +585,7 @@
   }
 
   .hero-headline {
-    margin-bottom: 2.25rem;
+    margin-bottom: 2rem;
   }
 
   .hero-orb {
