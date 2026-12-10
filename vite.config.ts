@@ -56,6 +56,25 @@ const CASE_STUDIES: CaseStudyMeta[] = [
     repoUrl: 'https://github.com/awdtyo/SatQueryAI-SIH26',
     image: `${SITE_ORIGIN}/case-studies/satquery/hero-aoi.jpg`,
   },
+  {
+    path: '/projects/tiny-diffusion',
+    url: `${SITE_ORIGIN}/projects/tiny-diffusion`,
+    title: 'TinyDiffusion — A Diffusion Model on an ESP32 | Aditya Sarkar',
+    description:
+      'A case study of TinyDiffusion: a 36,393-parameter conditional residual U-Net trained on MNIST for a 1,000-step v-prediction diffusion process, sampled with DDIM, and audited for an ESP32-WROOM-32 with no PSRAM — including the INT8 and FP16 failures and the hardware run that stopped at AllocateTensors().',
+    headline: 'TinyDiffusion — A Diffusion Model on an ESP32',
+    jsonLdId: 'tiny-diffusion-case-study-jsonld',
+    about: [
+      'Diffusion models',
+      'DDIM sampling',
+      'Edge AI',
+      'TensorFlow Lite Micro',
+      'ESP32',
+      'Model quantisation',
+      'Embedded machine learning',
+    ],
+    repoUrl: 'https://github.com/awdtyo/TinyDiffusion',
+  },
 ]
 
 function escapeHtml(value: string): string {

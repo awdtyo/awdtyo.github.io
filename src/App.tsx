@@ -12,6 +12,8 @@ import { RocketLaunchCaseStudy } from "./case-studies/rocket-launch/RocketLaunch
 import { CASE_STUDY_PATH } from "./case-studies/rocket-launch/content";
 import { SatQueryCaseStudy } from "./case-studies/satquery/SatQueryCaseStudy";
 import { CASE_STUDY_PATH as SATQUERY_PATH } from "./case-studies/satquery/content";
+import { TinyDiffusionCaseStudy } from "./case-studies/tiny-diffusion/TinyDiffusionCaseStudy";
+import { CASE_STUDY_PATH as TINYDIFFUSION_PATH } from "./case-studies/tiny-diffusion/content";
 
 function normalizePath(pathname: string): string {
   const trimmed = pathname.replace(/\/+$/, "");
@@ -22,7 +24,9 @@ function App() {
   const path = normalizePath(window.location.pathname);
   const isRocketCaseStudy = path === CASE_STUDY_PATH;
   const isSatQueryCaseStudy = path === SATQUERY_PATH;
-  const isCaseStudy = isRocketCaseStudy || isSatQueryCaseStudy;
+  const isTinyDiffusionCaseStudy = path === TINYDIFFUSION_PATH;
+  const isCaseStudy =
+    isRocketCaseStudy || isSatQueryCaseStudy || isTinyDiffusionCaseStudy;
 
   useEffect(() => {
     if (isCaseStudy || !window.location.hash) return;
@@ -53,6 +57,15 @@ function App() {
     return (
       <>
         <SatQueryCaseStudy />
+        <Footer />
+      </>
+    );
+  }
+
+  if (isTinyDiffusionCaseStudy) {
+    return (
+      <>
+        <TinyDiffusionCaseStudy />
         <Footer />
       </>
     );
