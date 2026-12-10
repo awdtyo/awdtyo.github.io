@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { RocketTrajectoryCanvas } from "./RocketTrajectoryCanvas";
 import "./ProjectVisual.css";
 
 type VisualType =
@@ -20,85 +21,13 @@ export function ProjectVisual({ type, isFeatured, isPreview }: ProjectVisualProp
 
   return (
     <div className={wrapperClass} aria-hidden="true">
-      {type === "rocket-trajectory" && <RocketTrajectory isFeatured={isFeatured} isPreview={isPreview} />}
+      {type === "rocket-trajectory" && <RocketTrajectoryCanvas isFeatured={isFeatured} />}
       {type === "satellite-query" && <SatelliteQuery isFeatured={isFeatured} isPreview={isPreview} />}
       {type === "apollo-dsky" && <ApolloDSKY isFeatured={isFeatured} isPreview={isPreview} />}
       {type === "orbital-scheduling" && <OrbitalScheduling isFeatured={isFeatured} isPreview={isPreview} />}
       {type === "diffusion-process" && <DiffusionProcess isFeatured={isFeatured} isPreview={isPreview} />}
       {type === "agent-workflow" && <AgentWorkflow isFeatured={isFeatured} isPreview={isPreview} />}
     </div>
-  );
-}
-
-function RocketTrajectory({ isFeatured, isPreview }: { isFeatured?: boolean; isPreview?: boolean }) {
-  void isFeatured; void isPreview;
-  return (
-    <svg viewBox="0 0 200 120" className="visual-svg" preserveAspectRatio="xMidYMid meet">
-      <defs>
-        <linearGradient id="trajectoryGradient" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#91B8F2" stopOpacity="0.3" />
-          <stop offset="50%" stopColor="#A8C8F5" stopOpacity="0.7" />
-          <stop offset="100%" stopColor="#E84D4D" stopOpacity="0.9" />
-        </linearGradient>
-        <filter id="glow">
-          <feGaussianBlur stdDeviation="2" result="coloredBlur" />
-          <feMerge>
-            <feMergeNode in="coloredBlur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-      {/* Ground */}
-      <path d="M0,110 Q50,105 100,110 Q150,115 200,110 L200,120 L0,120 Z" fill="#0E121A" stroke="#1E2430" strokeWidth="0.5" />
-      {/* Normal trajectory */}
-      <path
-        d="M20,100 Q40,70 80,40 Q120,20 160,15 Q180,10 190,20"
-        fill="none"
-        stroke="#91B8F2"
-        strokeWidth="1.5"
-        strokeDasharray="4,3"
-        opacity="0.5"
-      />
-      {/* Anomaly trajectory */}
-      <path
-        d="M20,100 Q40,70 80,40 Q120,20 150,35 Q170,55 185,75"
-        fill="none"
-        stroke="url(#trajectoryGradient)"
-        strokeWidth="2"
-        filter="url(#glow)"
-      >
-        <motion.animate
-          attributeName="stroke-dashoffset"
-          from="300"
-          to="0"
-          dur="3s"
-          repeatCount="indefinite"
-        />
-      </path>
-      {/* Rocket at top */}
-      <g transform="translate(185, 15)">
-        <motion.path
-          d="M0,0 L-4,10 L4,10 Z"
-          fill="#91B8F2"
-          animate={{ y: [-3, 3, -3], rotate: [-2, 2, -2] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <rect x="-3" y="10" width="6" height="12" fill="#91B8F2" rx="1" />
-        <rect x="-5" y="22" width="10" height="4" fill="#E84D4D" rx="1" />
-      </g>
-      {/* Anomaly markers */}
-      <circle cx="150" cy="35" r="4" fill="#E84D4D" opacity="0.8">
-        <motion.animate attributeName="r" from="3" to="8" dur="1.5s" repeatCount="indefinite" />
-        <motion.animate attributeName="opacity" from="0.8" to="0" dur="1.5s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="170" cy="55" r="3" fill="#E84D4D" opacity="0.6">
-        <motion.animate attributeName="r" from="2" to="6" dur="1.5s" repeatCount="indefinite" begin="0.5s" />
-        <motion.animate attributeName="opacity" from="0.6" to="0" dur="1.5s" repeatCount="indefinite" begin="0.5s" />
-      </circle>
-      {/* Error spike indicator */}
-      <path d="M145,80 L150,50 L155,80" fill="none" stroke="#E84D4D" strokeWidth="2" opacity="0.7" />
-      <text x="150" y="95" fontFamily="monospace" fontSize="6" fill="#E84D4D" textAnchor="middle" opacity="0.7">~16× error peak</text>
-    </svg>
   );
 }
 
