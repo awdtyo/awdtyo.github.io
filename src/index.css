@@ -31,7 +31,9 @@
   --breakpoint-2xl: 1536px;
 
   --container-max: 1120px;
-  --container-padding: 1.5rem;
+  /* Fluid gutter: 18px on a 320px phone, settling at 24px from ~535px up.
+     One value shared by the nav dock, hero and every section. */
+  --container-padding: clamp(1.125rem, 4.5vw, 1.5rem);
 
   --spacing-section: 6rem;
   --spacing-section-sm: 4rem;
@@ -83,6 +85,11 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     color-scheme: dark;
+  }
+
+  /* Native hash navigation leaves a little breathing room at the top. */
+  section[id] {
+    scroll-margin-top: 1.5rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -174,6 +181,7 @@
   .container-custom {
     width: 100%;
     max-width: var(--container-max);
+    min-width: 0;
     margin: 0 auto;
     padding: 0 var(--container-padding);
   }

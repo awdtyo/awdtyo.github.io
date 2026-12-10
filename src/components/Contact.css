@@ -4,6 +4,10 @@
 
 .contact-grid {
   display: grid;
+  /* Single column must be explicitly minmax(0, 1fr): an implicit `auto`
+     track is sized to the widest intrinsic content (form inputs default to
+     ~20ch) and widens the page on narrow phones. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 3rem;
   align-items: start;
 }
@@ -145,6 +149,11 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   padding: 0.75rem 1rem;
+  /* Form controls carry a UA default intrinsic width; without this the grid
+     track resolves to that width instead of the column. */
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 

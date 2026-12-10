@@ -1,132 +1,202 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import {
+  BriefcaseBusiness,
+  FlaskConical,
+  FolderKanban,
+  Home,
+  Mail,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { navigation } from "../data/links";
-import { navLinkVariants } from "../animations/transitions";
 import "./Navbar.css";
 
+const NAV_ICONS: Record<string, LucideIcon> = {
+  "#home": Home,
+  "#projects": FolderKanban,
+  "#experience": BriefcaseBusiness,
+  "#research": FlaskConical,
+  "#contact": Mail,
+};
+
+/* The dock is compact, so the long destination keeps its full accessible
+   name while using its shorter display name. */
+const SHORT_LABELS: Record<string, string> = {
+  "Research Interests": "Research",
+};
+
+const SECTION_IDS = navigation.map((item) => item.href.slice(1));
+const ACTIVE_PROBE = 0.38;
+const ANCHOR_GAP = 24;
+const SCROLL_LOCK_MS = 1000;
+
+function getActiveSection(): string {
+  let active = SECTION_IDS[0];
+  const probe = window.innerHeight * ACTIVE_PROBE;
+
+  for (const id of SECTION_IDS) {
+    const element = document.getElementById(id);
+    if (!element) continue;
+    if (element.getBoundingClientRect().top <= probe) {
+      active = id;
+    }
+  }
+
+  const documentHeight = document.documentElement.scrollHeight;
+  if (window.scrollY + window.innerHeight >= documentHeight - 2) {
+    active = SECTION_IDS[SECTION_IDS.length - 1];
+  }
+
+  return active;
+}
+
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const prefersReducedMotion = useReducedMotion() ?? false;
+  const [activeSection, setActiveSection] = useState(SECTION_IDS[0]);
+  const [isScrolling, setIsScrolling] = useState(false);
+  const scrollLockRef = useRef<{ id: string; until: number } | null>(null);
+  const scrollTimerRef = useRef<number | null>(null);
+  const frameRef = useRef<number | null>(null);
+  const tickingRef = useRef(false);
+
+  const updateActiveSection = useCallback(() => {
+    const lock = scrollLockRef.current;
+    if (lock && performance.now() < lock.until) return;
+    if (lock) scrollLockRef.current = null;
+
+    const next = getActiveSection();
+    setActiveSection((current) => (current === next ? current : next));
+  }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    const scheduleUpdate = () => {
+      if (tickingRef.current) return;
+      tickingRef.current = true;
+      frameRef.current = window.requestAnimationFrame(() => {
+        tickingRef.current = false;
+        updateActiveSection();
+      });
     };
+
+    const handleScroll = () => {
+      setIsScrolling(true);
+      if (scrollTimerRef.current !== null) {
+        window.clearTimeout(scrollTimerRef.current);
+      }
+      scrollTimerRef.current = window.setTimeout(() => {
+        setIsScrolling(false);
+      }, 500);
+      scheduleUpdate();
+    };
+
+    const handleResize = () => scheduleUpdate();
+    const releaseLock = () => {
+      scrollLockRef.current = null;
+    };
+
+    updateActiveSection();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("wheel", releaseLock, { passive: true });
+    window.addEventListener("touchstart", releaseLock, { passive: true });
+    window.addEventListener("keydown", releaseLock);
 
-  useEffect(() => {
-    const sections = navigation.map((n) => n.href.slice(1));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-20% 0px -60% 0px", threshold: 0 }
-    );
-    sections.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("wheel", releaseLock);
+      window.removeEventListener("touchstart", releaseLock);
+      window.removeEventListener("keydown", releaseLock);
+      if (scrollTimerRef.current !== null) {
+        window.clearTimeout(scrollTimerRef.current);
+      }
+      if (frameRef.current !== null) {
+        window.cancelAnimationFrame(frameRef.current);
+      }
+    };
+  }, [updateActiveSection]);
 
-  const scrollToSection = (href: string) => {
+  const navigateToSection = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    event.preventDefault();
     const id = href.slice(1);
     const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsMobileMenuOpen(false);
-    }
+    if (!element) return;
+
+    const top =
+      id === SECTION_IDS[0]
+        ? 0
+        : window.scrollY + element.getBoundingClientRect().top - ANCHOR_GAP;
+
+    scrollLockRef.current = {
+      id,
+      until: performance.now() + SCROLL_LOCK_MS,
+    };
+    setActiveSection(id);
+    setIsScrolling(false);
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
   };
 
+  const indicatorTransition = prefersReducedMotion
+    ? { duration: 0 }
+    : { type: "spring" as const, stiffness: 420, damping: 38, mass: 0.8 };
+
   return (
-    <header
-      className={`navbar ${isScrolled ? "scrolled" : ""}`}
-      role="banner"
-    >
-      <nav className="navbar-inner container-custom" aria-label="Main navigation">
-        <a href="#home" className="navbar-brand" aria-label="Aditya Sarkar - Home">
-          <span className="brand-text">AS</span>
-        </a>
+    <div className="nav-dock-layer">
+      <motion.nav
+        className={`nav-dock${isScrolling ? " is-scrolling" : ""}`}
+        aria-label="Primary"
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={
+          prefersReducedMotion
+            ? { duration: 0 }
+            : { type: "spring", stiffness: 260, damping: 30, mass: 0.9 }
+        }
+      >
+        <ul className="nav-dock-list">
+          {navigation.map((item) => {
+            const id = item.href.slice(1);
+            const isActive = activeSection === id;
+            const Icon = NAV_ICONS[item.href] ?? Home;
+            const displayLabel = SHORT_LABELS[item.label] ?? item.label;
 
-        <div className="navbar-desktop">
-          <ul className="navbar-links" role="menubar">
-            {navigation.map((item, index) => (
-              <li key={item.label} role="none">
-                <motion.a
+            return (
+              <li key={item.href} className="nav-dock-item">
+                <a
                   href={item.href}
-                  role="menuitem"
-                  className={`nav-link ${activeSection === item.href.slice(1) ? "active" : ""}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(item.href);
-                  }}
-                  variants={navLinkVariants}
-                  initial="hidden"
-                  animate="visible"
-                  transition={{ delay: index * 0.05 }}
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.98 }}
+                  className={`nav-dock-link${isActive ? " is-active" : ""}`}
+                  aria-current={isActive ? "location" : undefined}
+                  aria-label={item.label}
+                  data-label={displayLabel}
+                  onClick={(event) => navigateToSection(event, item.href)}
                 >
-                  {item.label}
-                </motion.a>
+                  {isActive && (
+                    <motion.span
+                      className="nav-dock-indicator"
+                      layoutId="nav-dock-indicator"
+                      transition={indicatorTransition}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <Icon
+                    className="nav-dock-icon"
+                    size={18}
+                    strokeWidth={1.9}
+                    aria-hidden="true"
+                  />
+                  <span className="nav-dock-label">{displayLabel}</span>
+                </a>
               </li>
-            ))}
-          </ul>
-        </div>
-
-        <button
-          className="navbar-toggle"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-expanded={isMobileMenuOpen}
-          aria-controls="mobile-menu"
-          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-        >
-          {isMobileMenuOpen ? <X size={24} strokeWidth={2.5} /> : <Menu size={24} strokeWidth={2.5} />}
-        </button>
-      </nav>
-
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            id="mobile-menu"
-            className="navbar-mobile"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-            role="navigation"
-            aria-label="Mobile menu"
-          >
-            <ul className="navbar-mobile-links">
-              {navigation.map((item, index) => (
-                <li key={item.label}>
-                  <motion.a
-                    href={item.href}
-                    className={`nav-link ${activeSection === item.href.slice(1) ? "active" : ""}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollToSection(item.href);
-                    }}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.1 + index * 0.05, duration: 0.3 }}
-                  >
-                    {item.label}
-                  </motion.a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+            );
+          })}
+        </ul>
+      </motion.nav>
+    </div>
   );
 }

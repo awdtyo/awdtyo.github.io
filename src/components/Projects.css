@@ -341,7 +341,22 @@
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   color: var(--color-text-subtle);
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Below the two-column breakpoint the category can no longer sit on one line
+   without widening the page, so let it wrap inside its own column. */
+@media (max-width: 767px) {
+  .index-category {
+    white-space: normal;
+  }
+}
+
+@media (min-width: 768px) {
+  .index-category {
+    white-space: nowrap;
+  }
 }
 
 .index-description {
