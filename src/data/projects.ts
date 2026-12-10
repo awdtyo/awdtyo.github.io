@@ -8,6 +8,7 @@ export interface Project {
   technologies: string[];
   tags: string[];
   githubUrl: string;
+  caseStudyUrl?: string;
   visualType: "rocket-trajectory" | "satellite-query" | "apollo-dsky" | "orbital-scheduling" | "diffusion-process" | "agent-workflow";
 }
 
@@ -20,15 +21,16 @@ export const projects: Project[] = [
     description:
       "An unsupervised video anomaly detection system for rocket ascent footage. Trained exclusively on normal launch videos, it learns typical plume, debris and vehicle behaviour, then identifies anomalous footage through reconstruction error without requiring labelled failure examples.",
     highlights: [
-      "GRU Autoencoder trained on 13 normal launches",
+      "GRU autoencoder trained on 10 normal launches, with 3 held out for validation",
       "33-dimensional plume and motion feature extraction via optical flow and ROI tracking",
-      "Temporal anomaly scoring flagged 2 of 3 held-out failures",
-      "CRS-7 error peak reached ~16× normal 95th-percentile error",
+      "Alarm fires on CRS-7; Challenger peaks above the normal range but stays under its own threshold",
+      "CRS-7 error peak reaches ~16× the pooled normal 95th-percentile error",
       "Documented blind spot: immediate-liftoff failures (e.g., Antares Orb-3)",
     ],
     technologies: ["Python", "PyTorch", "OpenCV", "PySceneDetect", "NumPy"],
     tags: ["Computer Vision", "PyTorch", "Unsupervised Learning", "Anomaly Detection", "GRU", "Video Analysis"],
     githubUrl: "https://github.com/awdtyo/Rocket-Launch-Anomaly-Detection-using-CV",
+    caseStudyUrl: "/projects/rocket-launch-anomaly-detection",
     visualType: "rocket-trajectory",
   },
   {

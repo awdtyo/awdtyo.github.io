@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion } from "motion/react";
-import { ArrowUpRight, Code } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code } from "lucide-react";
 import { projects } from "../data/projects";
 import { ProjectVisual } from "./ProjectVisual";
 import { fadeInUp, staggerContainer, staggerItem, slideInLeft } from "../animations/transitions";
@@ -83,17 +83,28 @@ export function Projects() {
                   <span key={tag} className="featured-tech-tag">{tag}</span>
                 ))}
               </div>
-              <a
-                href={featuredProject.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="featured-github-link"
-                aria-label={`View ${featuredProject.title} on GitHub`}
-              >
-                <Code size={18} strokeWidth={2} aria-hidden="true" />
-                <span>View on GitHub</span>
-                <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
-              </a>
+              <div className="featured-actions">
+                {featuredProject.caseStudyUrl && (
+                  <a
+                    href={featuredProject.caseStudyUrl}
+                    className="featured-action featured-action--primary"
+                  >
+                    <span>Read the case study</span>
+                    <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                  </a>
+                )}
+                <a
+                  href={featuredProject.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="featured-action"
+                  aria-label={`View ${featuredProject.title} on GitHub`}
+                >
+                  <Code size={17} strokeWidth={2} aria-hidden="true" />
+                  <span>View on GitHub</span>
+                  <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </motion.div>
 
