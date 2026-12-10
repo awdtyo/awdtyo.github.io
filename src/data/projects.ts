@@ -50,6 +50,7 @@ export const projects: Project[] = [
     technologies: ["Python", "PyTorch", "Qwen2-VL", "QLoRA", "FastAPI", "React", "TypeScript", "Gradio", "Rasterio"],
     tags: ["Remote Sensing", "Agentic AI", "Vision-Language Models", "Qwen2-VL", "QLoRA", "Satellite Imagery", "FastAPI"],
     githubUrl: "https://github.com/awdtyo/SatQueryAI-SIH26",
+    caseStudyUrl: "/projects/satquery-ai",
     visualType: "satellite-query",
   },
   {

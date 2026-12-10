@@ -10,6 +10,8 @@ import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { RocketLaunchCaseStudy } from "./case-studies/rocket-launch/RocketLaunchCaseStudy";
 import { CASE_STUDY_PATH } from "./case-studies/rocket-launch/content";
+import { SatQueryCaseStudy } from "./case-studies/satquery/SatQueryCaseStudy";
+import { CASE_STUDY_PATH as SATQUERY_PATH } from "./case-studies/satquery/content";
 
 function normalizePath(pathname: string): string {
   const trimmed = pathname.replace(/\/+$/, "");
@@ -17,8 +19,10 @@ function normalizePath(pathname: string): string {
 }
 
 function App() {
-  const isCaseStudy =
-    normalizePath(window.location.pathname) === CASE_STUDY_PATH;
+  const path = normalizePath(window.location.pathname);
+  const isRocketCaseStudy = path === CASE_STUDY_PATH;
+  const isSatQueryCaseStudy = path === SATQUERY_PATH;
+  const isCaseStudy = isRocketCaseStudy || isSatQueryCaseStudy;
 
   useEffect(() => {
     if (isCaseStudy || !window.location.hash) return;
@@ -36,10 +40,19 @@ function App() {
     return () => window.cancelAnimationFrame(frame);
   }, [isCaseStudy]);
 
-  if (isCaseStudy) {
+  if (isRocketCaseStudy) {
     return (
       <>
         <RocketLaunchCaseStudy />
+        <Footer />
+      </>
+    );
+  }
+
+  if (isSatQueryCaseStudy) {
+    return (
+      <>
+        <SatQueryCaseStudy />
         <Footer />
       </>
     );

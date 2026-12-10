@@ -4,13 +4,59 @@ import type { Plugin } from 'vite'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
-const CASE_STUDY_PATH = '/projects/rocket-launch-anomaly-detection'
 const SITE_ORIGIN = 'https://awdtyo.github.io'
-const CASE_STUDY_URL = `${SITE_ORIGIN}${CASE_STUDY_PATH}`
-const CASE_STUDY_TITLE = 'Rocket Launch Anomaly Detection — Case Study | Aditya Sarkar'
-const CASE_STUDY_DESCRIPTION =
-  'An unsupervised computer-vision case study: a GRU autoencoder trained only on normal rocket ascent footage, evaluated against CRS-7, Challenger STS-51L and Antares Orb-3.'
-const REPO_URL = 'https://github.com/awdtyo/Rocket-Launch-Anomaly-Detection-using-CV'
+
+interface CaseStudyMeta {
+  path: string
+  url: string
+  title: string
+  description: string
+  headline: string
+  jsonLdId: string
+  about: string[]
+  repoUrl: string
+  image?: string
+}
+
+const CASE_STUDIES: CaseStudyMeta[] = [
+  {
+    path: '/projects/rocket-launch-anomaly-detection',
+    url: `${SITE_ORIGIN}/projects/rocket-launch-anomaly-detection`,
+    title: 'Rocket Launch Anomaly Detection — Case Study | Aditya Sarkar',
+    description:
+      'An unsupervised computer-vision case study: a GRU autoencoder trained only on normal rocket ascent footage, evaluated against CRS-7, Challenger STS-51L and Antares Orb-3.',
+    headline: 'Rocket Launch Anomaly Detection using Computer Vision',
+    jsonLdId: 'rocket-launch-case-study-jsonld',
+    about: [
+      'Computer vision',
+      'Video anomaly detection',
+      'Unsupervised learning',
+      'GRU autoencoder',
+      'Rocket launch footage',
+    ],
+    repoUrl: 'https://github.com/awdtyo/Rocket-Launch-Anomaly-Detection-using-CV',
+  },
+  {
+    path: '/projects/satquery-ai',
+    url: `${SITE_ORIGIN}/projects/satquery-ai`,
+    title: 'SatQuery AI — Geospatial Vision-Language Case Study | Aditya Sarkar',
+    description:
+      'A case study of SatQuery AI: a controller-routed vision-language assistant for Earth observation, built on Qwen2-VL-2B with a three-stage QLoRA curriculum, Sentinel-2/Sentinel-1 retrieval, and first-class execution traces.',
+    headline: 'SatQuery AI — Geospatial Vision-Language Assistant',
+    jsonLdId: 'satquery-case-study-jsonld',
+    about: [
+      'Vision-language models',
+      'Remote sensing',
+      'Earth observation',
+      'QLoRA fine-tuning',
+      'Qwen2-VL',
+      'Sentinel-2',
+      'Sentinel-1',
+    ],
+    repoUrl: 'https://github.com/awdtyo/SatQueryAI-SIH26',
+    image: `${SITE_ORIGIN}/case-studies/satquery/hero-aoi.jpg`,
+  },
+]
 
 function escapeHtml(value: string): string {
   return value
@@ -20,53 +66,51 @@ function escapeHtml(value: string): string {
     .replaceAll('>', '&gt;')
 }
 
-function withCaseStudyMeta(html: string): string {
+function withCaseStudyMeta(html: string, meta: CaseStudyMeta): string {
   const structuredData = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
-    headline: 'Rocket Launch Anomaly Detection using Computer Vision',
-    description: CASE_STUDY_DESCRIPTION,
-    url: CASE_STUDY_URL,
+    headline: meta.headline,
+    description: meta.description,
+    url: meta.url,
     inLanguage: 'en',
     author: {
       '@type': 'Person',
       name: 'Aditya Sarkar',
       url: `${SITE_ORIGIN}/`,
     },
-    about: [
-      'Computer vision',
-      'Video anomaly detection',
-      'Unsupervised learning',
-      'GRU autoencoder',
-      'Rocket launch footage',
-    ],
-    isBasedOn: REPO_URL,
+    about: meta.about,
+    isBasedOn: meta.repoUrl,
   }).replaceAll('<', '\\u003c')
 
   const headTags = [
-    `<link rel="canonical" href="${CASE_STUDY_URL}" />`,
+    `<link rel="canonical" href="${meta.url}" />`,
     '<meta property="og:type" content="article" />',
-    `<meta property="og:title" content="${escapeHtml(CASE_STUDY_TITLE)}" />`,
-    `<meta property="og:description" content="${escapeHtml(CASE_STUDY_DESCRIPTION)}" />`,
-    `<meta property="og:url" content="${CASE_STUDY_URL}" />`,
+    `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
+    `<meta property="og:url" content="${meta.url}" />`,
     '<meta property="og:site_name" content="Aditya Sarkar" />',
+    ...(meta.image ? [`<meta property="og:image" content="${meta.image}" />`] : []),
     '<meta name="twitter:card" content="summary_large_image" />',
-    `<meta name="twitter:title" content="${escapeHtml(CASE_STUDY_TITLE)}" />`,
-    `<meta name="twitter:description" content="${escapeHtml(CASE_STUDY_DESCRIPTION)}" />`,
-    `<script type="application/ld+json" id="rocket-launch-case-study-jsonld">${structuredData}</script>`,
+    `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
+    ...(meta.image
+      ? [`<meta name="twitter:image" content="${meta.image}" />`]
+      : []),
+    `<script type="application/ld+json" id="${meta.jsonLdId}">${structuredData}</script>`,
   ].join('\n    ')
 
   return html
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(CASE_STUDY_TITLE)}</title>`)
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(meta.title)}</title>`)
     .replace(
       /<meta name="description" content="[^"]*"\s*\/?>/,
-      `<meta name="description" content="${escapeHtml(CASE_STUDY_DESCRIPTION)}" />`,
+      `<meta name="description" content="${escapeHtml(meta.description)}" />`,
     )
     .replace('</head>', `    ${headTags}\n  </head>`)
 }
 
 /**
- * GitHub Pages serves static files. Copy the built SPA shell into the case
+ * GitHub Pages serves static files. Copy the built SPA shell into each case
  * study's directory so a direct visit or refresh works without a router, and
  * add a root 404 fallback for unknown paths.
  */
@@ -77,21 +121,25 @@ function caseStudyRoutes(): Plugin {
     async closeBundle() {
       const outDir = path.resolve(process.cwd(), 'dist')
       const html = await readFile(path.join(outDir, 'index.html'), 'utf8')
-      const routeDir = path.join(
-        outDir,
-        ...CASE_STUDY_PATH.split('/').filter(Boolean),
-      )
 
-      await mkdir(routeDir, { recursive: true })
-      const routeHtml = withCaseStudyMeta(html)
-      await writeFile(path.join(routeDir, 'index.html'), routeHtml, 'utf8')
-      // Also emit the extensionless sibling so hosts that resolve `/route`
-      // to `/route.html` before a directory index still serve the page.
-      await writeFile(
-        path.join(outDir, `${CASE_STUDY_PATH}.html`),
-        routeHtml,
-        'utf8',
-      )
+      for (const meta of CASE_STUDIES) {
+        const routeDir = path.join(
+          outDir,
+          ...meta.path.split('/').filter(Boolean),
+        )
+        const routeHtml = withCaseStudyMeta(html, meta)
+
+        await mkdir(routeDir, { recursive: true })
+        await writeFile(path.join(routeDir, 'index.html'), routeHtml, 'utf8')
+        // Also emit the extensionless sibling so hosts that resolve `/route`
+        // to `/route.html` before a directory index still serve the page.
+        await writeFile(
+          path.join(outDir, `${meta.path}.html`),
+          routeHtml,
+          'utf8',
+        )
+      }
+
       await writeFile(path.join(outDir, '404.html'), html, 'utf8')
     },
   }

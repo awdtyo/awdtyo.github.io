@@ -470,6 +470,44 @@
   outline-offset: 2px;
 }
 
+/* Only the SatQuery row carries a second, explicit action. The row opts into a
+   wider auto-sized action column so the editorial grid for every other entry
+   is untouched. */
+@media (min-width: 768px) {
+  .index-row--with-case {
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  }
+}
+
+.index-case-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 36px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-accent);
+  background-color: var(--color-accent-muted);
+  transition: all var(--transition-fast);
+}
+
+.index-case-link:hover {
+  color: var(--color-bg);
+  background-color: var(--color-accent);
+}
+
+.index-case-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 .index-arrow {
   color: var(--color-text-subtle);
   transition: all var(--transition-base);

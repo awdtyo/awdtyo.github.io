@@ -125,7 +125,7 @@ export function Projects() {
               {indexProjects.map((project, index) => (
                 <motion.article
                   key={project.id}
-                  className="index-row"
+                  className={`index-row${project.caseStudyUrl ? " index-row--with-case" : ""}`}
                   variants={staggerItem}
                   initial="hidden"
                   whileInView="visible"
@@ -170,12 +170,23 @@ export function Projects() {
                     >
                       <Code size={16} strokeWidth={2} aria-hidden="true" />
                     </a>
-                    <ArrowUpRight
-                      size={18}
-                      strokeWidth={2}
-                      className="index-arrow"
-                      aria-hidden="true"
-                    />
+                    {project.caseStudyUrl ? (
+                      <a
+                        href={project.caseStudyUrl}
+                        className="index-case-link"
+                        aria-label={`Read the ${project.title} case study`}
+                      >
+                        <span>Case study</span>
+                        <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <ArrowUpRight
+                        size={18}
+                        strokeWidth={2}
+                        className="index-arrow"
+                        aria-hidden="true"
+                      />
+                    )}
                   </div>
                 </motion.article>
               ))}
