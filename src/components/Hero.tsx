@@ -16,7 +16,7 @@ const RESEARCH_DOMAINS = [
   "Edge AI and TinyML",
 ];
 
-const STATIC_PREFIX = "I do ";
+const STATIC_PREFIX = "I build ";
 
 function RotatingTypedLine({ speed = 70, pauseDuration = 1400, deleteSpeed = 40 }: { speed?: number; pauseDuration?: number; deleteSpeed?: number }) {
   const [displayText, setDisplayText] = useState("");
