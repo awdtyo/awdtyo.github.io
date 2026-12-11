@@ -1,0 +1,70 @@
+{
+  "query": "Is this image mostly vegetation?",
+  "captured_at": "2026-12-11T14:23:58Z",
+  "source": "SatQuery AI Gradio API /predict",
+  "image": "/case-studies/satquery/hero-aoi.jpg",
+  "response": [
+    "- vegetation: 75.6%\n- other (e.g., buildings, roads): 24.3% (not specified in the image)\n- urban (economy, infrastructure): 0.1%",
+    0.941,
+    {
+      "task": "vqa",
+      "models_used": [
+        {
+          "name": "imadityasarkar/satquery-phase2-vrsbench",
+          "role": "vqa",
+          "parameters": {
+            "input_mode": "single",
+            "image_count": 1,
+            "adapter_path": "imadityasarkar/satquery-phase2-vrsbench",
+            "base_model": "Qwen/Qwen2-VL-2B-Instruct"
+          },
+          "latency_ms": 4365,
+          "is_real": true,
+          "is_stub": false
+        }
+      ],
+      "parameters": {
+        "input_mode": "single",
+        "image_count": 1,
+        "band_subset": "RGB",
+        "spatial_resolution_m": 10,
+        "coverage_percentages": {
+          "other": 86.4,
+          "bare": 9.2,
+          "urban": 4.4
+        },
+        "spatial_grid": [],
+        "spatial_method": "coarse_3x3_grid_heuristic"
+      },
+      "confidence": 0.9412162423726224,
+      "evidence_refs": [
+        {
+          "type": "image_ref",
+          "description": "Input image for task=vqa",
+          "coordinates": null,
+          "image_index": 0
+        }
+      ],
+      "total_latency_ms": 10946,
+      "_gradio_wall_ms": 10946,
+      "_chart": [
+        {
+          "label": "other",
+          "value": 86.4
+        },
+        {
+          "label": "bare",
+          "value": 9.2
+        },
+        {
+          "label": "urban",
+          "value": 4.4
+        }
+      ],
+      "_chart_type": "distribution"
+    },
+    "\u25a3 **IMAGE REF** \u2014 Input image for task=vqa",
+    null,
+    []
+  ]
+}

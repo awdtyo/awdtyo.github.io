@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./SocialIcons";
-import { Orb } from "@yogesharc/thinking-orbs";
+import { PerceptionField } from "./PerceptionField";
 import { profile } from "../data/profile";
 import { links } from "../data/links";
 import { staggerContainer, staggerItem, textRevealVariants } from "../animations/transitions";
@@ -227,16 +227,16 @@ export function Hero() {
 
           <motion.div className="hero-orb" variants={staggerItem}>
             <div className="orb-wrapper">
-              <Orb
+              <PerceptionField
                 state="working"
                 variant="default"
                 size={420}
                 speed={0.9}
                 density={1}
-                dotSize={0.85}
+                dotSize={1}
                 tilt={20}
-                label="Thinking"
-                className="thinking-orb"
+                label="Living Perception Field"
+                className="perception-field"
               />
             </div>
           </motion.div>

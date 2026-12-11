@@ -87,7 +87,7 @@ export function Projects() {
                 {featuredProject.caseStudyUrl && (
                   <a
                     href={featuredProject.caseStudyUrl}
-                    className="btn btn--primary featured-action"
+                    className="btn btn--primary featured-action featured-action--primary"
                   >
                     <span>Read the case study</span>
                     <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
@@ -97,7 +97,7 @@ export function Projects() {
                   href={featuredProject.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn--secondary featured-action"
+                  className="btn btn--secondary featured-action featured-action--secondary"
                   aria-label={`View ${featuredProject.title} on GitHub`}
                 >
                   <Code size={17} strokeWidth={2} aria-hidden="true" />
@@ -107,6 +107,13 @@ export function Projects() {
               </div>
             </div>
           </motion.div>
+
+          {/* Divider between featured and index */}
+          <div className="index-divider-wrapper">
+            <div className="index-divider">
+              <h3 className="index-label">More Projects.</h3>
+            </div>
+          </div>
 
           {/* Editorial Project Index */}
           <motion.div
@@ -118,9 +125,6 @@ export function Projects() {
             role="list"
             aria-label="More projects"
           >
-            <div className="index-divider">
-              <h3 className="index-label">More Projects.</h3>
-            </div>
             <div className="index-rows" role="list">
               {indexProjects.map((project, index) => (
                 <motion.article

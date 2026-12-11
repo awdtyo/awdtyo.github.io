@@ -27,8 +27,6 @@
   right: 0;
   bottom: 0;
   background:
-    radial-gradient(ellipse 80% 60% at 85% 20%, rgba(145, 184, 242, 0.06) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 15% 80%, rgba(145, 184, 242, 0.04) 0%, transparent 50%),
     linear-gradient(180deg, transparent 0%, var(--color-bg) 100%);
   pointer-events: none;
   z-index: 0;
@@ -286,7 +284,8 @@
 }
 
 /* --------------------------------------------------------------------------
-   Particle portrait
+   Perception Field
+   Canvas-based volumetric point cloud. The canvas is the sizing element.
    -------------------------------------------------------------------------- */
 
 .hero-orb {
@@ -308,13 +307,7 @@
   max-width: min(300px, 72vw);
 }
 
-.thinking-orb {
-  color: var(--color-accent);
-  filter:
-    drop-shadow(0 0 16px rgba(145, 184, 242, 0.18))
-    drop-shadow(0 0 32px rgba(145, 184, 242, 0.08));
-  will-change: filter;
-  transform: translateZ(0);
+.perception-field {
   display: block;
   width: 100%;
   max-width: min(300px, 72vw);
@@ -322,7 +315,7 @@
   aspect-ratio: 1 / 1;
 }
 
-.thinking-orb:focus-visible {
+.perception-field:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 4px;
   border-radius: 50%;
@@ -347,7 +340,7 @@
   }
 
   .orb-wrapper,
-  .thinking-orb {
+  .perception-field {
     max-width: clamp(280px, 40vw, 360px);
   }
 }
@@ -368,7 +361,7 @@
   }
 
   .orb-wrapper,
-  .thinking-orb {
+  .perception-field {
     max-width: 410px;
   }
 }
@@ -424,14 +417,8 @@
   /* Fluid portrait: fills the text column on narrow phones, capped so it
      never dominates the composition. Square aspect ratio is preserved. */
   .orb-wrapper,
-  .thinking-orb {
+  .perception-field {
     max-width: clamp(200px, 62vw, 300px);
-  }
-
-  .thinking-orb {
-    filter:
-      drop-shadow(0 0 12px rgba(145, 184, 242, 0.15))
-      drop-shadow(0 0 24px rgba(145, 184, 242, 0.06));
   }
 }
 
@@ -440,8 +427,7 @@
     display: none;
   }
 
-  .thinking-orb {
-    color: var(--color-accent);
+  .perception-field {
     filter: none;
     will-change: auto;
     transform: none;
