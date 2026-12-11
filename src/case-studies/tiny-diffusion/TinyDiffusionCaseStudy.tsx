@@ -68,18 +68,18 @@ export function TinyDiffusionCaseStudy() {
               </p>
 
               <div className="td-hero-actions">
-                <a className="td-btn td-btn--primary" href="#hardware">
+                <a className="btn btn--primary td-btn" href="#hardware">
                   <TriangleAlert size={17} strokeWidth={1.9} aria-hidden="true" />
                   Read the failure
                   <ArrowDown size={15} strokeWidth={2} aria-hidden="true" />
                 </a>
-                <a className="td-btn td-btn--ghost" href="#diffusion">
+                <a className="btn btn--ghost td-btn" href="#diffusion">
                   <Cpu size={17} strokeWidth={1.9} aria-hidden="true" />
                   Explore the sampler
                   <ArrowDown size={15} strokeWidth={2} aria-hidden="true" />
                 </a>
                 <a
-                  className="td-btn td-btn--ghost"
+                  className="btn btn--ghost td-btn"
                   href={REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -558,7 +558,7 @@ export function TinyDiffusionCaseStudy() {
 
             <div className="td-closing-actions">
               <a
-                className="td-btn td-btn--primary"
+                className="btn btn--primary td-btn"
                 href={REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -567,7 +567,7 @@ export function TinyDiffusionCaseStudy() {
                 Source on GitHub
                 <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
               </a>
-              <a className="td-btn td-btn--ghost" href={PROJECTS_URL}>
+              <a className="btn btn--ghost td-btn" href={PROJECTS_URL}>
                 <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" />
                 Back to projects
               </a>

@@ -18,9 +18,9 @@ import {
 type ModeId = (typeof queryModes)[number]["id"];
 
 function confidenceBand(value: number): { label: string; tone: string } {
-  if (value >= 0.75) return { label: "HIGH", tone: "high" };
-  if (value >= 0.5) return { label: "MEDIUM", tone: "medium" };
-  return { label: "LOW", tone: "low" };
+  if (value >= 0.75) return { label: "High", tone: "high" };
+  if (value >= 0.5) return { label: "Medium", tone: "medium" };
+  return { label: "Low", tone: "low" };
 }
 
 function Bullets({ bullets }: { bullets: ConsoleBullet[] }) {
@@ -49,7 +49,7 @@ function Chart({
     <div className="sq-chart">
       <div className="sq-chart-head">
         <span>{title}</span>
-        <span>MEASURED</span>
+        <span>Measured</span>
       </div>
       <div className="sq-chart-rows">
         {data.map((entry) => {
@@ -129,7 +129,7 @@ function TracePanel({
           <span
             className={`sq-badge sq-badge--${isStub ? "stub" : "real"}`}
           >
-            {isStub ? "STUB" : "REAL"}
+            {isStub ? "Stub" : "Real"}
           </span>
           <span className="sq-trace-model-latency">{prompt.latency}</span>
         </div>
@@ -193,7 +193,7 @@ export function IntelligenceConsole() {
           {
             src: "/case-studies/satquery/s2-2026-11-23.jpg",
             alt: "Sentinel-2 true-colour crop of the Bengaluru area of interest, 23 November 2026.",
-            caption: "OPTICAL · 23 NOV 2026",
+            caption: "Optical · 23 Nov 2026",
           },
         ]
       : (scenario?.sources ?? []);
@@ -304,7 +304,7 @@ export function IntelligenceConsole() {
           <div className="sq-viewer-foot">
             <span>
               <ImageIcon size={13} strokeWidth={2} aria-hidden="true" />
-              AOI 2 KM · T43PGQ
+              AOI 2 km · T43PGQ
             </span>
             <span>
               <ScanSearch size={13} strokeWidth={2} aria-hidden="true" />
@@ -319,7 +319,7 @@ export function IntelligenceConsole() {
             <span className="sq-zone-index">03</span>
             <span className="sq-zone-title">Intelligence result</span>
             <span className={`sq-badge sq-badge--${prompt.status === "stub" ? "stub" : "real"}`}>
-              {prompt.status === "stub" ? "STUB" : prompt.status === "pending" ? "PENDING" : "REAL"}
+              {prompt.status === "stub" ? "Stub" : prompt.status === "pending" ? "Pending" : "Real"}
             </span>
           </div>
 
@@ -386,7 +386,7 @@ export function IntelligenceConsole() {
             <div className="sq-chart sq-chart--empty">
               <div className="sq-chart-head">
                 <span>{prompt.chartTitle}</span>
-                <span>NOT MEASURED</span>
+                <span>Not measured</span>
               </div>
               <p className="sq-chart-note">{prompt.chartNote}</p>
             </div>

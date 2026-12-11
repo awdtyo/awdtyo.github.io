@@ -22,7 +22,7 @@ export function SpecialistRoster() {
               <div className="sq-roster-card-head">
                 <h3>{specialist.name}</h3>
                 <span className={`sq-badge sq-badge--${incomplete ? "stub" : "real"}`}>
-                  {incomplete ? "INCOMPLETE" : "REAL"}
+                  {incomplete ? "Incomplete" : "Real"}
                 </span>
               </div>
               <p className="sq-roster-role">{specialist.role}</p>

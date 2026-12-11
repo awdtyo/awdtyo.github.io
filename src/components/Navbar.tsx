@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   BriefcaseBusiness,
@@ -19,7 +25,7 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   "#contact": Mail,
 };
 
-/* The dock is compact, so the long destination keeps its full accessible
+/* The dock stays compact, so the long destination keeps its full accessible
    name while using its shorter display name. */
 const SHORT_LABELS: Record<string, string> = {
   "Research Interests": "Research",
@@ -28,7 +34,22 @@ const SHORT_LABELS: Record<string, string> = {
 const SECTION_IDS = navigation.map((item) => item.href.slice(1));
 const ACTIVE_PROBE = 0.38;
 const ANCHOR_GAP = 24;
-const SCROLL_LOCK_MS = 1000;
+const SCROLL_LOCK_MS = 1200;
+const INITIAL_HASH_LOCK_MS = 2200;
+const ACTIVE_SETTLE_MS = 90;
+
+type IndicatorStyle = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  opacity: number;
+};
+
+function getInitialSection(): string {
+  const hash = decodeURIComponent(window.location.hash.slice(1));
+  return SECTION_IDS.includes(hash) ? hash : SECTION_IDS[0];
+}
 
 function getActiveSection(): string {
   let active = SECTION_IDS[0];
@@ -52,21 +73,108 @@ function getActiveSection(): string {
 
 export function Navbar() {
   const prefersReducedMotion = useReducedMotion() ?? false;
-  const [activeSection, setActiveSection] = useState(SECTION_IDS[0]);
+  const [activeSection, setActiveSection] = useState(getInitialSection);
   const [isScrolling, setIsScrolling] = useState(false);
-  const scrollLockRef = useRef<{ id: string; until: number } | null>(null);
+  const [indicatorStyle, setIndicatorStyle] = useState<IndicatorStyle>({
+    x: 0,
+    y: 0,
+    width: 0,
+    height: 0,
+    opacity: 0,
+  });
+
+  const activeRef = useRef(activeSection);
+  const pendingRef = useRef<string | null>(null);
+  const settleTimerRef = useRef<number | null>(null);
+  /* A direct link to a section should keep that destination highlighted while
+     the initial hash scroll glides into place. User input releases the lock. */
+  const scrollLockRef = useRef<{ id: string; until: number } | null>(
+    activeSection !== SECTION_IDS[0]
+      ? { id: activeSection, until: performance.now() + INITIAL_HASH_LOCK_MS }
+      : null
+  );
   const scrollTimerRef = useRef<number | null>(null);
   const frameRef = useRef<number | null>(null);
   const tickingRef = useRef(false);
+  const itemRefs = useRef<Map<string, HTMLAnchorElement>>(new Map());
+  const navRef = useRef<HTMLElement>(null);
 
+  const clearPendingActive = useCallback(() => {
+    pendingRef.current = null;
+    if (settleTimerRef.current !== null) {
+      window.clearTimeout(settleTimerRef.current);
+      settleTimerRef.current = null;
+    }
+  }, []);
+
+  const commitActiveSection = useCallback((id: string) => {
+    if (activeRef.current === id) return;
+    activeRef.current = id;
+    setActiveSection(id);
+  }, []);
+
+  /* A short settle delay keeps the indicator from flickering when a section
+     boundary hovers directly on the probe line during slow scrolling. */
   const updateActiveSection = useCallback(() => {
     const lock = scrollLockRef.current;
     if (lock && performance.now() < lock.until) return;
     if (lock) scrollLockRef.current = null;
 
     const next = getActiveSection();
-    setActiveSection((current) => (current === next ? current : next));
+    if (next === activeRef.current) {
+      clearPendingActive();
+      return;
+    }
+    if (pendingRef.current === next) return;
+
+    pendingRef.current = next;
+    if (settleTimerRef.current !== null) {
+      window.clearTimeout(settleTimerRef.current);
+    }
+    settleTimerRef.current = window.setTimeout(() => {
+      settleTimerRef.current = null;
+      if (pendingRef.current === next) {
+        pendingRef.current = null;
+        commitActiveSection(next);
+      }
+    }, ACTIVE_SETTLE_MS);
+  }, [clearPendingActive, commitActiveSection]);
+
+  const measureActiveItem = useCallback(() => {
+    const activeItem = itemRefs.current.get(activeRef.current);
+    const nav = navRef.current;
+    if (!activeItem || !nav) return;
+
+    const itemRect = activeItem.getBoundingClientRect();
+    const navRect = nav.getBoundingClientRect();
+
+    setIndicatorStyle((current) => {
+      const next: IndicatorStyle = {
+        opacity: 1,
+        width: itemRect.width,
+        height: itemRect.height,
+        // The indicator is positioned against the dock's padding box, so
+        // compensate for the dock border to keep it perfectly aligned.
+        x: itemRect.left - navRect.left - nav.clientLeft,
+        y: itemRect.top - navRect.top - nav.clientTop,
+      };
+
+      if (
+        current.opacity === next.opacity &&
+        current.width === next.width &&
+        current.height === next.height &&
+        current.x === next.x &&
+        current.y === next.y
+      ) {
+        return current;
+      }
+      return next;
+    });
   }, []);
+
+  useLayoutEffect(() => {
+    measureActiveItem();
+  }, [activeSection, measureActiveItem]);
 
   useEffect(() => {
     const scheduleUpdate = () => {
@@ -89,12 +197,16 @@ export function Navbar() {
       scheduleUpdate();
     };
 
-    const handleResize = () => scheduleUpdate();
+    const handleResize = () => {
+      scheduleUpdate();
+      measureActiveItem();
+    };
     const releaseLock = () => {
       scrollLockRef.current = null;
     };
 
     updateActiveSection();
+    measureActiveItem();
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize);
     window.addEventListener("wheel", releaseLock, { passive: true });
@@ -113,8 +225,29 @@ export function Navbar() {
       if (frameRef.current !== null) {
         window.cancelAnimationFrame(frameRef.current);
       }
+      clearPendingActive();
     };
-  }, [updateActiveSection]);
+  }, [updateActiveSection, measureActiveItem, clearPendingActive]);
+
+  /* Fonts and breakpoint changes alter label widths. Re-measure whenever the
+     dock itself changes size, not only on window resize. */
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav || typeof ResizeObserver === "undefined") return;
+
+    const observer = new ResizeObserver(() => measureActiveItem());
+    observer.observe(nav);
+
+    let cancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!cancelled) measureActiveItem();
+    });
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
+  }, [measureActiveItem]);
 
   const navigateToSection = (
     event: React.MouseEvent<HTMLAnchorElement>,
@@ -130,11 +263,12 @@ export function Navbar() {
         ? 0
         : window.scrollY + element.getBoundingClientRect().top - ANCHOR_GAP;
 
+    clearPendingActive();
     scrollLockRef.current = {
       id,
       until: performance.now() + SCROLL_LOCK_MS,
     };
-    setActiveSection(id);
+    commitActiveSection(id);
     setIsScrolling(false);
     window.scrollTo({
       top: Math.max(0, top),
@@ -144,11 +278,12 @@ export function Navbar() {
 
   const indicatorTransition = prefersReducedMotion
     ? { duration: 0 }
-    : { type: "spring" as const, stiffness: 420, damping: 38, mass: 0.8 };
+    : { type: "spring" as const, stiffness: 480, damping: 42, mass: 0.85 };
 
   return (
     <div className="nav-dock-layer">
       <motion.nav
+        ref={navRef}
         className={`nav-dock${isScrolling ? " is-scrolling" : ""}`}
         aria-label="Primary"
         initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
@@ -169,25 +304,20 @@ export function Navbar() {
             return (
               <li key={item.href} className="nav-dock-item">
                 <a
+                  ref={(el) => {
+                    if (el) itemRefs.current.set(id, el);
+                    else itemRefs.current.delete(id);
+                  }}
                   href={item.href}
                   className={`nav-dock-link${isActive ? " is-active" : ""}`}
                   aria-current={isActive ? "location" : undefined}
                   aria-label={item.label}
-                  data-label={displayLabel}
                   onClick={(event) => navigateToSection(event, item.href)}
                 >
-                  {isActive && (
-                    <motion.span
-                      className="nav-dock-indicator"
-                      layoutId="nav-dock-indicator"
-                      transition={indicatorTransition}
-                      aria-hidden="true"
-                    />
-                  )}
                   <Icon
                     className="nav-dock-icon"
                     size={18}
-                    strokeWidth={1.9}
+                    strokeWidth={1.8}
                     aria-hidden="true"
                   />
                   <span className="nav-dock-label">{displayLabel}</span>
@@ -196,6 +326,18 @@ export function Navbar() {
             );
           })}
         </ul>
+        <motion.span
+          className="nav-dock-indicator"
+          style={{
+            width: indicatorStyle.width,
+            height: indicatorStyle.height,
+            x: indicatorStyle.x,
+            y: indicatorStyle.y,
+            opacity: indicatorStyle.opacity,
+          }}
+          transition={indicatorTransition}
+          aria-hidden="true"
+        />
       </motion.nav>
     </div>
   );

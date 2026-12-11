@@ -335,7 +335,7 @@ export function Contact() {
 
                   <button
                     type="submit"
-                    className="btn btn-primary form-submit"
+                    className="btn btn--primary form-submit"
                     disabled={status === "loading"}
                     aria-busy={status === "loading"}
                   >

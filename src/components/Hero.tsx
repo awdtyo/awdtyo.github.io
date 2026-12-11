@@ -188,7 +188,7 @@ export function Hero() {
             <motion.div className="hero-actions" variants={staggerItem}>
               <button
                 onClick={() => scrollToSection("#projects")}
-                className="btn btn-primary scroll-indicator"
+                className="btn btn--secondary scroll-indicator"
                 aria-label="Scroll to projects"
               >
                 <span>View Work</span>

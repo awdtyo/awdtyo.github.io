@@ -51,7 +51,7 @@ export function Projects() {
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
           >
-            <span className="section-eyebrow">SELECTED WORK / 2025–26</span>
+            <span className="section-eyebrow">Selected work / 2025–26</span>
             <h2 id="projects-heading" className="section-heading">
               Projects.
             </h2>
@@ -87,7 +87,7 @@ export function Projects() {
                 {featuredProject.caseStudyUrl && (
                   <a
                     href={featuredProject.caseStudyUrl}
-                    className="featured-action featured-action--primary"
+                    className="btn btn--primary featured-action"
                   >
                     <span>Read the case study</span>
                     <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
@@ -97,7 +97,7 @@ export function Projects() {
                   href={featuredProject.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="featured-action"
+                  className="btn btn--secondary featured-action"
                   aria-label={`View ${featuredProject.title} on GitHub`}
                 >
                   <Code size={17} strokeWidth={2} aria-hidden="true" />
@@ -165,7 +165,7 @@ export function Projects() {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="index-github-link"
+                      className="btn btn--icon index-github-link"
                       aria-label={`View ${project.title} on GitHub`}
                     >
                       <Code size={16} strokeWidth={2} aria-hidden="true" />
@@ -173,7 +173,7 @@ export function Projects() {
                     {project.caseStudyUrl ? (
                       <a
                         href={project.caseStudyUrl}
-                        className="index-case-link"
+                        className="btn btn--secondary index-case-link"
                         aria-label={`Read the ${project.title} case study`}
                       >
                         <span>Case study</span>

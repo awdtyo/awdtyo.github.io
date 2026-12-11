@@ -6,9 +6,9 @@ export function HeroPanel() {
       <div className="sq-panel-bar">
         <span className="sq-panel-bar-group">
           <span className="sq-pulse" aria-hidden="true" />
-          SATQUERY / LIVE AOI
+          SatQuery / Live AOI
         </span>
-        <span>OPTICAL · S2 L2A</span>
+        <span>Optical · S2 L2A</span>
       </div>
 
       <div className="sq-frame">
@@ -25,13 +25,13 @@ export function HeroPanel() {
         <span className="sq-grid" aria-hidden="true" />
 
         <span className="sq-frame-label sq-frame-label--tl">
-          T43PGQ · 2 KM AOI
+          T43PGQ · 2 km AOI
         </span>
-        <span className="sq-frame-label sq-frame-label--tr">T2 · 23 NOV 2026</span>
+        <span className="sq-frame-label sq-frame-label--tr">T2 · 23 Nov 2026</span>
         <span className="sq-frame-label sq-frame-label--bl">
           {bengaluruAoi.lat.toFixed(4)}°N · {bengaluruAoi.lon.toFixed(4)}°E
         </span>
-        <span className="sq-frame-label sq-frame-label--br">CLOUD ≈0%</span>
+        <span className="sq-frame-label sq-frame-label--br">Cloud ≈0%</span>
 
         <span className="sq-crosshair" aria-hidden="true">
           <span />
@@ -40,9 +40,9 @@ export function HeroPanel() {
       </div>
 
       <div className="sq-panel-foot">
-        <span>SENTINEL-2 L2A · 10 M</span>
-        <span>2 KM SQUARE</span>
-        <span className="sq-panel-foot-accent">REAL IMAGERY</span>
+        <span>Sentinel-2 L2A · 10 m</span>
+        <span>2 km square</span>
+        <span className="sq-panel-foot-accent">Real imagery</span>
       </div>
     </div>
   );

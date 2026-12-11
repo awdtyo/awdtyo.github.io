@@ -71,7 +71,7 @@ export function SatQueryCaseStudy() {
 
               <div className="sq-hero-actions">
                 <a
-                  className="sq-btn sq-btn--primary"
+                  className="btn btn--primary sq-btn"
                   href={LIVE_APP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -81,7 +81,7 @@ export function SatQueryCaseStudy() {
                   <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
                 </a>
                 <a
-                  className="sq-btn sq-btn--ghost"
+                  className="btn btn--ghost sq-btn"
                   href="#capabilities"
                 >
                   <ScanLine size={17} strokeWidth={1.9} aria-hidden="true" />
@@ -89,7 +89,7 @@ export function SatQueryCaseStudy() {
                   <ArrowDown size={15} strokeWidth={2} aria-hidden="true" />
                 </a>
                 <a
-                  className="sq-btn sq-btn--ghost"
+                  className="btn btn--ghost sq-btn"
                   href={REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -422,7 +422,7 @@ export function SatQueryCaseStudy() {
                 </ul>
                 <div className="sq-inline-actions">
                   <a
-                    className="sq-btn sq-btn--primary"
+                    className="btn btn--primary sq-btn"
                     href={LIVE_APP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -432,7 +432,7 @@ export function SatQueryCaseStudy() {
                     <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
                   </a>
                   <a
-                    className="sq-btn sq-btn--ghost"
+                    className="btn btn--ghost sq-btn"
                     href={SPACE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -589,7 +589,7 @@ export function SatQueryCaseStudy() {
 
             <div className="sq-closing-actions">
               <a
-                className="sq-btn sq-btn--primary"
+                className="btn btn--primary sq-btn"
                 href={REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -598,7 +598,7 @@ export function SatQueryCaseStudy() {
                 Source on GitHub
                 <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
               </a>
-              <a className="sq-btn sq-btn--ghost" href={PROJECTS_URL}>
+              <a className="btn btn--ghost sq-btn" href={PROJECTS_URL}>
                 <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" />
                 Back to projects
               </a>

@@ -1,62 +1,53 @@
-import { motion } from "motion/react";
-import { Eye, Zap, Globe, Cpu, Microscope, GitGraph } from "lucide-react";
-import { fadeInUp, staggerContainer, staggerItem } from "../animations/transitions";
+import { motion, useReducedMotion } from "motion/react";
+import { fadeInUp } from "../animations/transitions";
 import "./Research.css";
 
 interface ResearchArea {
   id: number;
   title: string;
   description: string;
-  icon: React.ReactNode;
-  topics: string[];
 }
 
 const researchAreas: ResearchArea[] = [
   {
     id: 1,
     title: "Computer Vision",
-    description: "Deep learning for visual understanding, segmentation, detection, and representation learning across medical and general domains.",
-    icon: <Eye size={24} strokeWidth={1.5} />,
-    topics: ["Segmentation", "Detection", "Classification", "Self-Supervised Learning", "Medical Imaging"],
+    description: "Visual recognition, feature extraction and image understanding.",
   },
   {
     id: 2,
-    title: "Video Understanding",
-    description: "Temporal reasoning, action recognition, and hallucination mitigation in video-language models.",
-    icon: <Zap size={24} strokeWidth={1.5} />,
-    topics: ["Temporal Segmentation", "Video QA", "Hallucination Reduction", "Action Recognition", "Moment Localization"],
+    title: "Deep Neural Networks",
+    description: "Representation learning, neural architectures and optimization.",
   },
   {
     id: 3,
-    title: "Remote Sensing & Earth Observation",
-    description: "Multispectral, SAR, and multitemporal analysis for environmental monitoring and geospatial intelligence.",
-    icon: <Globe size={24} strokeWidth={1.5} />,
-    topics: ["Multispectral Analysis", "SAR Processing", "Change Detection", "Land Cover Classification", "Time Series Analysis"],
+    title: "Video Understanding",
+    description: "Temporal reasoning, video retrieval and multimodal analysis.",
   },
   {
     id: 4,
-    title: "Edge AI and Tiny ML",
-    description: "Developing lightweight machine learning systems for resource-constrained devices, focusing on efficient inference, model optimisation and on-device intelligence.",
-    icon: <Cpu size={24} strokeWidth={1.5} />,
-    topics: ["Edge Computing", "TinyML", "Model Quantization", "On-device AI"],
+    title: "Medical Image Processing",
+    description: "Biomedical imaging, segmentation and anomaly detection.",
   },
   {
     id: 5,
-    title: "Medical Image Processing",
-    description: "Exploring computational methods for analysing medical imagery, with an emphasis on image enhancement, segmentation, feature extraction and AI-assisted diagnostics.",
-    icon: <Microscope size={24} strokeWidth={1.5} />,
-    topics: ["Image Segmentation", "Computer Vision", "Medical Imaging", "Deep Learning"],
+    title: "Edge AI & TinyML",
+    description: "Model efficiency, quantization and embedded inference.",
   },
   {
     id: 6,
     title: "Knowledge Graphs",
-    description: "Investigating structured knowledge representation and semantic relationships to enable contextual reasoning, information retrieval and intelligent systems.",
-    icon: <GitGraph size={24} strokeWidth={1.5} />,
-    topics: ["Knowledge Representation", "Graph Databases", "Semantic Reasoning", "Graph RAG"],
+    description: "Knowledge representation, graph structures and reasoning.",
   },
 ];
 
+function padIndex(id: number): string {
+  return String(id).padStart(2, "0");
+}
+
 export function Research() {
+  const prefersReducedMotion = useReducedMotion() ?? false;
+
   return (
     <section id="research" className="research section section-sm" aria-labelledby="research-heading">
       <div className="container-custom">
@@ -72,42 +63,40 @@ export function Research() {
             Research Interests
           </h2>
           <p className="section-description">
-            Focus areas spanning computer vision, video understanding, remote sensing, and the foundations of reliable intelligent systems.
+            Six interconnected areas spanning visual intelligence, representation
+            learning and efficient, structured systems.
           </p>
         </motion.div>
 
-        <motion.div
-          className="research-grid"
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          role="list"
-          aria-label="Research areas"
-        >
-          {researchAreas.map((area) => (
+        <div className="research-grid" role="list" aria-label="Research interest areas">
+          {researchAreas.map((area, index) => (
             <motion.article
               key={area.id}
               className="research-card"
-              variants={staggerItem}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
               role="listitem"
+              tabIndex={0}
+              aria-labelledby={`research-area-${area.id}`}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.5,
+                delay: prefersReducedMotion ? 0 : index * 0.06,
+                ease: [0.4, 0, 0.2, 1],
+              }}
             >
-              <div className="research-icon" aria-hidden="true">
-                {area.icon}
+              <span className="research-card-number" aria-hidden="true">
+                {padIndex(area.id)}
+              </span>
+              <div className="research-card-body">
+                <h3 id={`research-area-${area.id}`} className="research-card-title">
+                  {area.title}
+                </h3>
+                <p className="research-card-description">{area.description}</p>
               </div>
-              <h3 className="research-title">{area.title}</h3>
-              <p className="research-description">{area.description}</p>
-              <ul className="research-topics" role="list">
-                {area.topics.map((topic) => (
-                  <li key={topic} className="topic-tag">{topic}</li>
-                ))}
-              </ul>
             </motion.article>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

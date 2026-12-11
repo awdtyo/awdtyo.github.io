@@ -36,9 +36,9 @@ export function HeroSignalPanel() {
       <div className="cs-panel-bar">
         <span className="cs-panel-bar-group">
           <span className="cs-status-dot" aria-hidden="true" />
-          CRS-7 / ASCENT
+          CRS-7 / Ascent
         </span>
-        <span className="cs-panel-bar-meta">OFFLINE ANALYSIS</span>
+        <span className="cs-panel-bar-meta">Offline analysis</span>
       </div>
 
       <div className="cs-frame">
@@ -169,17 +169,17 @@ export function HeroSignalPanel() {
           />
         </svg>
 
-        <span className="cs-frame-label cs-frame-label--tl">ROI · PLUME</span>
+        <span className="cs-frame-label cs-frame-label--tl">ROI · Plume</span>
         <span className="cs-frame-label cs-frame-label--tr">T+1206.0 s</span>
-        <span className="cs-frame-label cs-frame-label--bl">FRAME 02412 / 03213</span>
-        <span className="cs-frame-label cs-frame-label--br">SCORE 7.74</span>
-        <span className="cs-frame-schematic">SCHEMATIC ANALYSIS FRAME</span>
+        <span className="cs-frame-label cs-frame-label--bl">Frame 02412 / 03213</span>
+        <span className="cs-frame-label cs-frame-label--br">Score 7.74</span>
+        <span className="cs-frame-schematic">Schematic analysis frame</span>
       </div>
 
       <div className="cs-signal">
         <div className="cs-signal-head">
           <span>Reconstruction error / elapsed seconds</span>
-          <span className="cs-signal-peak">PEAK {formatScore(7.7429)}</span>
+          <span className="cs-signal-peak">Peak {formatScore(7.7429)}</span>
         </div>
         <div className="cs-signal-plot">
           <svg
@@ -271,9 +271,9 @@ export function HeroSignalPanel() {
       </div>
 
       <div className="cs-panel-foot">
-        <span>NORMAL P95 · 0.49</span>
-        <span>ALARM THRESHOLD · 2.79</span>
-        <span className="cs-panel-foot-accent">2 FPS SAMPLING</span>
+        <span>Normal p95 · 0.49</span>
+        <span>Alarm threshold · 2.79</span>
+        <span className="cs-panel-foot-accent">2 fps sampling</span>
       </div>
     </div>
   );

@@ -94,7 +94,7 @@ export function ArchitectureExplorer() {
           Select a stage to inspect what enters it, what it does, and what it
           hands to the next stage.
         </p>
-        <span className="cs-explorer-count">VIDEO PIPELINE · 7 STAGES</span>
+        <span className="cs-explorer-count">Video pipeline · 7 stages</span>
       </div>
 
       <div

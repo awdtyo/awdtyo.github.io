@@ -30,7 +30,7 @@ export function OpticalSarCompare() {
         <Frame
           src="/case-studies/satquery/s2-2026-11-23.jpg"
           alt="Sentinel-2 optical true-colour crop of the Bengaluru AOI on 23 November 2026."
-          tag="OPTICAL · S2 L2A"
+          tag="Optical · S2 L2A"
           caption="True colour, 23 Nov 2026. Colour carries land cover and moisture."
         />
         <Frame
@@ -72,13 +72,13 @@ export function BiTemporalCompare() {
         <Frame
           src="/case-studies/satquery/s2-2026-03-28.jpg"
           alt="Sentinel-2 true-colour crop of the Bengaluru AOI on 28 March 2026."
-          tag="T1 · 28 MAR 2026"
+          tag="T1 · 28 Mar 2026"
           caption="T1 · cloud 4.66%. Haze and a lower sun angle soften the scene."
         />
         <Frame
           src="/case-studies/satquery/s2-2026-11-23.jpg"
           alt="Sentinel-2 true-colour crop of the Bengaluru AOI on 23 November 2026."
-          tag="T2 · 23 NOV 2026"
+          tag="T2 · 23 Nov 2026"
           caption="T2 · cloud ≈0%. Clearer air and a higher sun angle."
         />
       </div>

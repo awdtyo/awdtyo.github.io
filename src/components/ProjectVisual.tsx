@@ -80,9 +80,9 @@ function SatelliteQuery({ isFeatured, isPreview }: { isFeatured?: boolean; isPre
         <circle cx="0" cy="-20" r="3" fill="#91B8F2" />
       </g>
       {/* Labels */}
-      <text x="100" y="15" fontFamily="monospace" fontSize="7" fill="#91B8F2" textAnchor="middle" opacity="0.6">SATELLITE QUERY ROUTING</text>
+      <text x="100" y="15" fontFamily="monospace" fontSize="7" fill="#91B8F2" textAnchor="middle" opacity="0.6">Satellite query routing</text>
       <text x="160" y="10" fontFamily="monospace" fontSize="6" fill="#91B8F2" textAnchor="middle" opacity="0.5">VLM</text>
-      <text x="40" y="105" fontFamily="monospace" fontSize="5" fill="#91B8F2" textAnchor="middle" opacity="0.4">GROUND</text>
+      <text x="40" y="105" fontFamily="monospace" fontSize="5" fill="#91B8F2" textAnchor="middle" opacity="0.4">Ground</text>
     </svg>
   );
 }
@@ -141,7 +141,7 @@ function ApolloDSKY({ isFeatured, isPreview }: { isFeatured?: boolean; isPreview
         </g>
       </g>
       {/* Title */}
-      <text x="100" y="5" fontFamily="monospace" fontSize="6" fill="#91B8F2" textAnchor="middle" opacity="0.5">APOLLO GUIDANCE COMPUTER DSKY</text>
+      <text x="100" y="5" fontFamily="monospace" fontSize="6" fill="#91B8F2" textAnchor="middle" opacity="0.5">Apollo guidance computer DSKY</text>
       {/* Tap indicator */}
       <circle cx="170" cy="110" r="8" fill="none" stroke="#91B8F2" strokeWidth="1" strokeDasharray="2,3" opacity="0.4">
         <motion.animate attributeName="r" from="6" to="12" dur="1.5s" repeatCount="indefinite" />
@@ -196,19 +196,19 @@ function OrbitalScheduling({ isFeatured, isPreview }: { isFeatured?: boolean; is
       {/* Decision indicator */}
       <g transform="translate(130, 10)">
         <motion.rect x="-12" y="0" width="24" height="8" rx="2" fill="#2D7A2E" animate={{ opacity: [1, 0.5, 1] }} transition={{ duration: 1, repeat: Infinity }} />
-        <text x="0" y="6" fontFamily="monospace" fontSize="6" fill="#5DE85D" textAnchor="middle" fontWeight="bold"><motion.text animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1, repeat: Infinity }}>IMAGE</motion.text></text>
+        <text x="0" y="6" fontFamily="monospace" fontSize="6" fill="#5DE85D" textAnchor="middle" fontWeight="bold"><motion.text animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1, repeat: Infinity }}>Image</motion.text></text>
       </g>
       {/* Resource bars */}
       <g transform="translate(15, 15)">
-        <text x="0" y="0" fontFamily="monospace" fontSize="6" fill="#91B8F2">STORAGE</text>
+        <text x="0" y="0" fontFamily="monospace" fontSize="6" fill="#91B8F2">Storage</text>
         <rect x="0" y="5" width="60" height="6" rx="1" fill="#1A1A2E" stroke="#2A2A3A" strokeWidth="0.5" />
         <motion.rect x="0" y="5" width="42" height="6" rx="1" fill="#91B8F2" animate={{ width: [42, 55, 42] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} />
-        <text x="0" y="22" fontFamily="monospace" fontSize="6" fill="#E8A84D">BATTERY</text>
+        <text x="0" y="22" fontFamily="monospace" fontSize="6" fill="#E8A84D">Battery</text>
         <rect x="0" y="27" width="60" height="6" rx="1" fill="#1A1A2E" stroke="#2A2A3A" strokeWidth="0.5" />
         <motion.rect x="0" y="27" width="48" height="6" rx="1" fill="#E8A84D" animate={{ width: [48, 30, 48] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} />
       </g>
       {/* Title */}
-      <text x="100" y="5" fontFamily="monospace" fontSize="6" fill="#91B8F2" textAnchor="middle" opacity="0.5">AUTONOMOUS SATELLITE TASK SCHEDULING</text>
+      <text x="100" y="5" fontFamily="monospace" fontSize="6" fill="#91B8F2" textAnchor="middle" opacity="0.5">Autonomous satellite task scheduling</text>
     </svg>
   );
 }
@@ -271,7 +271,7 @@ function DiffusionProcess({ isFeatured, isPreview }: { isFeatured?: boolean; isP
         <text x="149" y="115" fontFamily="monospace" fontSize="5" fill="#91B8F2" textAnchor="middle" opacity="0.5">t=0 (MNIST)</text>
       </g>
       {/* Process labels */}
-      <text x="100" y="5" fontFamily="monospace" fontSize="6" fill="#91B8F2" textAnchor="middle" opacity="0.5">DDPM → DDIM SAMPLING → INT8 QUANTIZATION</text>
+      <text x="100" y="5" fontFamily="monospace" fontSize="6" fill="#91B8F2" textAnchor="middle" opacity="0.5">DDPM → DDIM sampling → INT8 quantization</text>
       {/* ESP32 indicator */}
       <g transform="translate(165, 10)">
         <rect x="0" y="0" width="30" height="18" rx="2" fill="#1A1A2E" stroke="#91B8F2" strokeWidth="0.5" />
@@ -303,7 +303,7 @@ function AgentWorkflow({ isFeatured, isPreview }: { isFeatured?: boolean; isPrev
         {/* SEARCH */}
         <g transform="translate(10, 30)">
           <motion.rect x="0" y="0" width="40" height="50" rx="3" fill="#1A2A3E" stroke="#91B8F2" strokeWidth="1.5" filter="url(#agentGlow)" animate={{ strokeWidth: [1.5, 2.5, 1.5], opacity: [1, 0.8, 1] }} transition={{ duration: 2, repeat: Infinity }} />
-          <text x="20" y="15" fill="#91B8F2" textAnchor="middle" fontWeight="bold">SEARCH</text>
+          <text x="20" y="15" fill="#91B8F2" textAnchor="middle" fontWeight="bold">Search</text>
           <text x="20" y="25" fill="#888" textAnchor="middle" fontSize="5">Tavily</text>
           <text x="20" y="33" fill="#888" textAnchor="middle" fontSize="5">Search</text>
           <motion.circle cx="20" cy="43" r="3" fill="#5DE85D" animate={{ r: [3, 6, 3], opacity: [1, 0.4, 1] }} transition={{ duration: 1, repeat: Infinity }} />
@@ -316,7 +316,7 @@ function AgentWorkflow({ isFeatured, isPreview }: { isFeatured?: boolean; isPrev
         {/* READER */}
         <g transform="translate(75, 30)">
           <motion.rect x="0" y="0" width="40" height="50" rx="3" fill="#1A2A3E" stroke="#E8A84D" strokeWidth="1.5" filter="url(#agentGlow)" animate={{ strokeWidth: [1.5, 2.5, 1.5], opacity: [1, 0.8, 1] }} transition={{ duration: 2, repeat: Infinity, delay: 0.3 }} />
-          <text x="20" y="15" fill="#E8A84D" textAnchor="middle" fontWeight="bold">READER</text>
+          <text x="20" y="15" fill="#E8A84D" textAnchor="middle" fontWeight="bold">Reader</text>
           <text x="20" y="25" fill="#888" textAnchor="middle" fontSize="5">BeautifulSoup</text>
           <text x="20" y="33" fill="#888" textAnchor="middle" fontSize="5">Extract</text>
           <motion.circle cx="20" cy="43" r="3" fill="#E8A84D" animate={{ r: [3, 6, 3], opacity: [1, 0.4, 1] }} transition={{ duration: 1, repeat: Infinity, delay: 0.3 }} />
@@ -329,7 +329,7 @@ function AgentWorkflow({ isFeatured, isPreview }: { isFeatured?: boolean; isPrev
         {/* WRITER */}
         <g transform="translate(140, 30)">
           <motion.rect x="0" y="0" width="40" height="50" rx="3" fill="#1A2A3E" stroke="#91B8F2" strokeWidth="1.5" filter="url(#agentGlow)" animate={{ strokeWidth: [1.5, 2.5, 1.5], opacity: [1, 0.8, 1] }} transition={{ duration: 2, repeat: Infinity, delay: 0.6 }} />
-          <text x="20" y="15" fill="#91B8F2" textAnchor="middle" fontWeight="bold">WRITER</text>
+          <text x="20" y="15" fill="#91B8F2" textAnchor="middle" fontWeight="bold">Writer</text>
           <text x="20" y="25" fill="#888" textAnchor="middle" fontSize="5">Draft</text>
           <text x="20" y="33" fill="#888" textAnchor="middle" fontSize="5">Report</text>
           <motion.circle cx="20" cy="43" r="3" fill="#91B8F2" animate={{ r: [3, 6, 3], opacity: [1, 0.4, 1] }} transition={{ duration: 1, repeat: Infinity, delay: 0.6 }} />
@@ -342,7 +342,7 @@ function AgentWorkflow({ isFeatured, isPreview }: { isFeatured?: boolean; isPrev
         {/* CRITIC */}
         <g transform="translate(195, 30)">
           <motion.rect x="0" y="0" width="40" height="50" rx="3" fill="#1A2A3E" stroke="#E84D4D" strokeWidth="1.5" filter="url(#agentGlow)" animate={{ strokeWidth: [1.5, 2.5, 1.5], opacity: [1, 0.8, 1] }} transition={{ duration: 2, repeat: Infinity, delay: 0.9 }} />
-          <text x="20" y="15" fill="#E84D4D" textAnchor="middle" fontWeight="bold">CRITIC</text>
+          <text x="20" y="15" fill="#E84D4D" textAnchor="middle" fontWeight="bold">Critic</text>
           <text x="20" y="25" fill="#888" textAnchor="middle" fontSize="5">Review</text>
           <text x="20" y="33" fill="#888" textAnchor="middle" fontSize="5">Verify</text>
           <motion.circle cx="20" cy="43" r="3" fill="#E84D4D" animate={{ r: [3, 6, 3], opacity: [1, 0.4, 1] }} transition={{ duration: 1, repeat: Infinity, delay: 0.9 }} />
@@ -352,11 +352,11 @@ function AgentWorkflow({ isFeatured, isPreview }: { isFeatured?: boolean; isPrev
       <path d="M235,55 Q240,65 240,80 Q240,100 190,100 Q140,100 80,80 Q30,80 30,55" fill="none" stroke="#91B8F2" strokeWidth="1.5" strokeDasharray="6,4" opacity="0.4" markerEnd="url(#arrowHead)">
         <motion.animate attributeName="stroke-dashoffset" from="100" to="0" dur="4s" repeatCount="indefinite" />
       </path>
-      <text x="100" y="5" fontFamily="monospace" fontSize="6" fill="#91B8F2" textAnchor="middle" opacity="0.5">MULTI-AGENT RESEARCH PIPELINE (LANGGRAPH)</text>
+      <text x="100" y="5" fontFamily="monospace" fontSize="6" fill="#91B8F2" textAnchor="middle" opacity="0.5">Multi-agent research pipeline (LangGraph)</text>
       {/* SSE indicator */}
       <g transform="translate(100, 105)">
         <motion.rect x="-30" y="0" width="60" height="12" rx="2" fill="#1A1A2E" stroke="#91B8F2" strokeWidth="0.5" animate={{ opacity: [1, 0.6, 1] }} transition={{ duration: 1.5, repeat: Infinity }} />
-        <text x="0" y="8" fontFamily="monospace" fontSize="5" fill="#91B8F2" textAnchor="middle"><motion.text animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1, repeat: Infinity }}>SSE STREAMING</motion.text></text>
+        <text x="0" y="8" fontFamily="monospace" fontSize="5" fill="#91B8F2" textAnchor="middle"><motion.text animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1, repeat: Infinity }}>SSE streaming</motion.text></text>
       </g>
     </svg>
   );

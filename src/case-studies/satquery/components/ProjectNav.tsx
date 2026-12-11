@@ -106,23 +106,23 @@ export function ProjectNav() {
         </a>
 
         <a
-          className="sq-subnav-action sq-subnav-action--repo"
+          className="btn btn--icon sq-subnav-action sq-subnav-action--repo"
           href={REPO_URL}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Open the SatQuery AI repository on GitHub"
         >
-          <Code size={15} strokeWidth={2} aria-hidden="true" />
-          <span>Repo</span>
+          <Code size={18} strokeWidth={2} aria-hidden="true" />
+          <span className="sr-only">Repo</span>
         </a>
 
         <a
-          className="sq-subnav-top"
+          className="btn btn--icon sq-subnav-top"
           href="#top"
           aria-label="Back to top"
           title="Back to top"
         >
-          <ArrowUp size={15} strokeWidth={2} aria-hidden="true" />
+          <ArrowUp size={18} strokeWidth={2} aria-hidden="true" />
         </a>
       </div>
       <div className="sq-progress" aria-hidden="true">

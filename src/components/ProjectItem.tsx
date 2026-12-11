@@ -85,7 +85,7 @@ export function ProjectItem({ project, variants }: ProjectItemProps) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="detail-link"
+                  className="btn btn--secondary detail-link"
                   aria-label={`View ${project.title} on GitHub`}
                 >
                   <Code size={16} strokeWidth={2} aria-hidden="true" />
@@ -99,7 +99,7 @@ export function ProjectItem({ project, variants }: ProjectItemProps) {
       </AnimatePresence>
 
       <button
-        className="project-toggle"
+        className="btn btn--ghost project-toggle"
         onClick={toggleExpand}
         aria-expanded={isExpanded}
         aria-controls={`project-details-${project.id}`}

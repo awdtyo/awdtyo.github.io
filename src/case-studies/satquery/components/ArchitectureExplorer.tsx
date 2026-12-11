@@ -53,7 +53,7 @@ export function ArchitectureExplorer() {
           registry is the only importer of specialist modules; the controller is
           the only caller of the registry.
         </p>
-        <span className="sq-explorer-count">9 BLOCKS · 5 SPECIALISTS</span>
+        <span className="sq-explorer-count">9 blocks · 5 specialists</span>
       </div>
 
       <div className="sq-arch-map" aria-label="Architecture diagram">

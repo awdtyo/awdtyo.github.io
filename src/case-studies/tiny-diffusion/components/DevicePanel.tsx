@@ -72,9 +72,9 @@ export function DevicePanel() {
             <span className="td-oled-glass" aria-hidden="true" />
           </div>
           <div className="td-oled-meta">
-            <span>MONOCHROME</span>
-            <span>{view === "startup" ? "BOOT" : "56 × 56 VIEW"}</span>
-            <span>{view === "startup" ? "4 LINES" : "DIGIT 7"}</span>
+            <span>Monochrome</span>
+            <span>{view === "startup" ? "Boot" : "56 × 56 view"}</span>
+            <span>{view === "startup" ? "4 lines" : "Digit 7"}</span>
           </div>
         </div>
 
@@ -94,7 +94,7 @@ export function DevicePanel() {
       <div className="td-console">
         <div className="td-console-bar">
           <span>serial · 115200 baud · Phase 8.3</span>
-          <span className="td-console-live">VERBATIM</span>
+          <span className="td-console-live">Verbatim</span>
         </div>
         <pre className="td-console-body" tabIndex={0} aria-label="Verbatim serial log excerpt from the Phase 8.3 hardware test">
           {serialLog.map((line) => (

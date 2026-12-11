@@ -159,13 +159,13 @@ export function RocketLaunchCaseStudy() {
               </p>
 
               <div className="cs-hero-actions">
-                <a className="cs-btn cs-btn--primary" href="#evaluation">
+                <a className="btn btn--primary cs-btn" href="#evaluation">
                   <ScanLine size={17} strokeWidth={1.9} aria-hidden="true" />
                   Read the evaluation
                   <ArrowDown size={16} strokeWidth={2} aria-hidden="true" />
                 </a>
                 <a
-                  className="cs-btn cs-btn--ghost"
+                  className="btn btn--ghost cs-btn"
                   href={REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -702,7 +702,7 @@ export function RocketLaunchCaseStudy() {
 
             <div className="cs-closing-actions">
               <a
-                className="cs-btn cs-btn--primary"
+                className="btn btn--primary cs-btn"
                 href={REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -711,7 +711,7 @@ export function RocketLaunchCaseStudy() {
                 Source on GitHub
                 <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
               </a>
-              <a className="cs-btn cs-btn--ghost" href={PROJECTS_URL}>
+              <a className="btn btn--ghost cs-btn" href={PROJECTS_URL}>
                 <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" />
                 Back to projects
               </a>

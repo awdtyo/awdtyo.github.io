@@ -44,9 +44,9 @@ export function HeroDenoise() {
       <div className="td-panel-bar">
         <span className="td-panel-bar-group">
           <span className="td-pulse" aria-hidden="true" />
-          FORWARD MARGINAL · READ RIGHT
+          Forward marginal · Read right
         </span>
-        <span>DDIM 8 STEPS</span>
+        <span>DDIM 8 steps</span>
       </div>
 
       <div className="td-hero-strip">
@@ -62,9 +62,9 @@ export function HeroDenoise() {
       </div>
 
       <div className="td-panel-foot">
-        <span>DIGIT 3 · FIXED GLYPH</span>
-        <span>LINEAR β 1e-4 → 0.02</span>
-        <span className="td-panel-foot-accent">COMPUTED, NOT SAMPLED</span>
+        <span>Digit 3 · Fixed glyph</span>
+        <span>Linear β 1e-4 → 0.02</span>
+        <span className="td-panel-foot-accent">Computed, not sampled</span>
       </div>
     </div>
   );

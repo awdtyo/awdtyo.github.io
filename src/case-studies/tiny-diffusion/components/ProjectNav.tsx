@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowUp, ArrowUpRight, Code } from "lucide-react";
+import { ArrowLeft, ArrowUp, Code } from "lucide-react";
 import {
   caseStudySections,
   PROJECTS_URL,
@@ -94,24 +94,23 @@ export function ProjectNav() {
         </nav>
 
         <a
-          className="td-subnav-action"
+          className="btn btn--icon td-subnav-action"
           href={REPO_URL}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Open the TinyDiffusion repository on GitHub"
         >
-          <Code size={15} strokeWidth={2} aria-hidden="true" />
-          <span>Repo</span>
-          <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
+          <Code size={18} strokeWidth={2} aria-hidden="true" />
+          <span className="sr-only">Repo</span>
         </a>
 
         <a
-          className="td-subnav-top"
+          className="btn btn--icon td-subnav-top"
           href="#top"
           aria-label="Back to top"
           title="Back to top"
         >
-          <ArrowUp size={15} strokeWidth={2} aria-hidden="true" />
+          <ArrowUp size={18} strokeWidth={2} aria-hidden="true" />
         </a>
       </div>
       <div className="td-progress" aria-hidden="true">

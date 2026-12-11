@@ -222,55 +222,20 @@
 }
 
 .scroll-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.875rem 1.75rem;
-  font-size: var(--text-sm);
-  font-weight: 500;
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--color-text);
-  background-color: var(--glass-surface);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md);
-  transition: all var(--transition-base);
-  cursor: pointer;
-  position: relative;
-}
-
-.scroll-indicator::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(145, 184, 242, 0.08), transparent);
-  border-radius: inherit;
-  opacity: 0;
-  transition: opacity var(--transition-base);
+  /* Uses .btn--secondary from global button system */
+  min-height: 48px;
 }
 
 .scroll-indicator:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-  border-color: var(--color-accent);
-  transform: translateY(-1px);
-  gap: 0.75rem;
-  box-shadow: 0 4px 20px -4px var(--orb-glow);
-}
-
-.scroll-indicator:hover::before {
-  opacity: 1;
+  /* Uses .btn--secondary:hover from global button system */
 }
 
 .scroll-indicator:active {
-  transform: translateY(0) scale(0.98);
-  transition: transform 50ms ease;
+  /* Uses .btn:active from global button system */
 }
 
 .scroll-indicator:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
+  /* Uses .btn:focus-visible from global button system */
 }
 
 .scroll-indicator span {

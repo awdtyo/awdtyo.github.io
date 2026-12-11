@@ -85,7 +85,7 @@ export function Writing() {
                   href={entry.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="writing-cta"
+                  className="btn btn--secondary writing-cta"
                   aria-label={`Visit ${entry.title}`}
                 >
                   Read on Substack

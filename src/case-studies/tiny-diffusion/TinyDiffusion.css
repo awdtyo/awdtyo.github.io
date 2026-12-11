@@ -70,21 +70,19 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  font-weight: var(--weight-semibold);
   line-height: 1.4;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
   color: var(--td-cyan);
 }
 
 .td-eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
   color: var(--td-accent);
 }
 
@@ -154,11 +152,10 @@
   gap: 0.35rem;
   flex: none;
   min-height: 36px;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
   color: var(--color-text-muted);
   transition: color var(--transition-fast);
 }
@@ -169,11 +166,16 @@
   color: var(--td-cyan);
 }
 
+.td-subnav-action {
+  /* Text + icon actions use default link styling */
+}
+
+.td-subnav-action:hover {
+  color: var(--td-cyan);
+}
+
 .td-subnav-top {
-  width: 34px;
-  justify-content: center;
-  border: 1px solid var(--divider-subtle);
-  border-radius: var(--radius-md);
+  /* Icon-only back-to-top button uses .btn--icon */
 }
 
 .td-subnav-sections {
@@ -203,11 +205,10 @@
   min-height: 34px;
   padding: 0 0.58rem;
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
   color: var(--color-text-subtle);
   transition:
     color var(--transition-fast),
@@ -296,7 +297,6 @@
   font-size: 0.625rem;
   font-weight: 500;
   letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--color-text-subtle);
 }
 
@@ -367,56 +367,41 @@
 }
 
 .td-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+  /* Uses global .btn system */
   min-height: 44px;
-  padding: 0.7rem 1.05rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  transition:
-    color var(--transition-base),
-    background-color var(--transition-base),
-    border-color var(--transition-base),
-    transform var(--transition-base),
-    box-shadow var(--transition-base);
+}
+
+.td-btn--primary {
+  /* Uses .btn--primary from global button system */
+  background-color: var(--td-ice);
+  border-color: var(--td-ice);
+  color: #050b12;
+}
+
+.td-btn--primary:hover {
+  /* Uses .btn--primary:hover from global button system */
+  background-color: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 10px 30px -12px rgba(180, 214, 255, 0.55);
+}
+
+.td-btn--ghost {
+  /* Uses .btn--ghost from global button system */
+}
+
+.td-btn--ghost:hover {
+  /* Uses .btn--ghost:hover from global button system */
+  color: var(--td-cyan);
+  border-color: var(--glass-border-strong);
+  background-color: rgba(255, 255, 255, 0.055);
 }
 
 .td-btn svg {
   flex: none;
 }
 
-.td-btn--primary {
-  color: #050b12;
-  background-color: var(--td-ice);
-  border-color: var(--td-ice);
-}
-
-.td-btn--primary:hover {
-  color: #050b12;
-  background-color: #ffffff;
-  border-color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 10px 30px -12px rgba(180, 214, 255, 0.55);
-}
-
-.td-btn--ghost {
-  color: var(--color-text);
-  background-color: var(--glass-surface);
-  border-color: var(--glass-border);
-}
-
-.td-btn--ghost:hover {
-  color: var(--td-cyan);
-  border-color: var(--glass-border-strong);
-  background-color: rgba(255, 255, 255, 0.055);
+.td-btn:focus-visible {
+  /* Uses .btn:focus-visible from global button system */
 }
 
 .td-hero-meta {
@@ -429,11 +414,10 @@
 
 .td-hero-meta dt {
   margin-bottom: 0.3rem;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
   color: var(--color-text-subtle);
 }
 
@@ -463,11 +447,10 @@
   padding: 0.65rem 0.9rem;
   border-bottom: 1px solid var(--td-line);
   background-color: rgba(255, 255, 255, 0.012);
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wider);
   color: var(--color-text-subtle);
 }
 
@@ -522,7 +505,7 @@
   flex-direction: column;
   gap: 0.1rem;
   margin-top: 0.32rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: clamp(0.4rem, 0.66vw, 0.5rem);
   line-height: 1.3;
   letter-spacing: 0.02em;
@@ -545,7 +528,6 @@
   font-family: var(--font-mono);
   font-size: 0.5rem;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--color-text-subtle);
 }
 
@@ -562,12 +544,11 @@
   gap: 0.35rem 0.9rem;
   align-items: center;
   justify-content: space-between;
-  padding: 0.6rem 0.9rem;
+  padding: 0.55rem 0.9rem;
   border-top: 1px solid var(--td-line);
-  font-family: var(--font-mono);
-  font-size: 0.5rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  letter-spacing: var(--tracking-wider);
   color: var(--color-text-subtle);
 }
 
@@ -591,9 +572,9 @@
 }
 
 .td-facts-note {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.03em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  letter-spacing: var(--tracking-wide);
   color: var(--color-text-subtle);
 }
 
@@ -615,11 +596,10 @@
 
 .td-fact dt {
   margin-bottom: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wider);
   color: var(--color-text-subtle);
 }
 
@@ -684,11 +664,10 @@
 }
 
 .td-rail-label {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wider);
   color: var(--color-text-subtle);
 }
 
@@ -753,11 +732,10 @@
   align-items: center;
   gap: 0.45rem;
   margin-bottom: 0.85rem;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
   color: var(--td-warn);
 }
 
@@ -886,7 +864,6 @@
   font-size: 0.5625rem;
   font-weight: 600;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--color-text-subtle);
 }
 
@@ -927,18 +904,17 @@
 }
 
 .td-explorer-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
   color: var(--td-cyan);
 }
 
 .td-explorer-count {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.03em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  letter-spacing: var(--tracking-wide);
   color: var(--color-text-subtle);
 }
 
@@ -1023,11 +999,10 @@
 
 .td-control-label {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
   color: var(--color-text-subtle);
 }
 
@@ -1040,8 +1015,8 @@
 }
 
 .td-control-value {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
   color: var(--td-cyan);
 }
 
@@ -1060,7 +1035,7 @@
   min-width: 0;
   border: 1px solid var(--td-line);
   border-radius: 4px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   color: var(--color-text-muted);
   background-color: rgba(255, 255, 255, 0.015);
@@ -1143,8 +1118,8 @@
   min-height: 36px;
   border: 1px solid var(--td-line);
   border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
   background-color: rgba(255, 255, 255, 0.015);
   transition:
@@ -1181,15 +1156,14 @@
 
 .td-readouts dt {
   margin-bottom: 0.18rem;
-  font-family: var(--font-mono);
-  font-size: 0.5rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  letter-spacing: var(--tracking-wider);
   color: var(--color-text-subtle);
 }
 
 .td-readouts dd {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   color: var(--td-ice);
   overflow-wrap: anywhere;
@@ -1209,7 +1183,6 @@
   font-family: var(--font-mono);
   font-size: 0.5625rem;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-text-subtle);
 }
 
@@ -1450,8 +1423,8 @@
   display: flex;
   flex-direction: column;
   gap: 0.18rem;
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
   line-height: 1.45;
   color: var(--color-text-subtle);
   overflow-wrap: anywhere;
@@ -1485,20 +1458,19 @@
 }
 
 .td-equation-index {
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  letter-spacing: var(--tracking-wider);
   color: var(--color-text-subtle);
 }
 
 .td-equation-label {
   display: block;
   margin-bottom: 0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
   color: var(--color-text-subtle);
 }
 
@@ -1552,18 +1524,17 @@
 }
 
 .td-model-tag {
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
   color: var(--td-cyan);
 }
 
 .td-model-status {
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  letter-spacing: 0.04em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  letter-spacing: var(--tracking-wider);
   color: var(--color-text-subtle);
 }
 
@@ -1590,7 +1561,6 @@
   font-weight: 400;
   letter-spacing: 0.04em;
   color: var(--color-text-subtle);
-  text-transform: uppercase;
 }
 
 .td-model-card ul {
@@ -1665,7 +1635,6 @@
   font-size: 0.5625rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-text-subtle);
   background-color: #0a111b;
 }
@@ -1849,10 +1818,9 @@
   gap: 0.4rem 1rem;
   flex-wrap: wrap;
   margin-top: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  letter-spacing: var(--tracking-wider);
   color: var(--color-text-subtle);
 }
 
@@ -1930,7 +1898,6 @@
   font-family: var(--font-mono);
   font-size: 0.5rem;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--color-text-subtle);
 }
 
@@ -1997,10 +1964,10 @@
 
 .td-timeline-index {
   padding-top: 0.55rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
   color: var(--color-text-subtle);
 }
 
@@ -2035,10 +2002,9 @@
 .td-timeline-phase {
   display: block;
   margin-bottom: 0.2rem;
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  letter-spacing: var(--tracking-wider);
   color: var(--color-text-subtle);
 }
 
@@ -2053,11 +2019,10 @@
   padding: 0.2rem 0.42rem;
   border: 1px solid var(--td-line-strong);
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.5rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
   color: var(--color-text-muted);
 }
 
@@ -2078,10 +2043,10 @@
 
 .td-timeline-meta {
   margin: 0.4rem 0 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
   line-height: 1.5;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--tracking-normal);
   color: var(--td-ice);
   opacity: 0.8;
 }
@@ -2123,16 +2088,16 @@
 }
 
 .td-quant-tab span {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
   color: var(--color-text-muted);
 }
 
 .td-quant-tab small {
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs-tight);
   color: var(--color-text-subtle);
 }
 
@@ -2191,7 +2156,6 @@
   font-size: 0.625rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .td-quant-verdict--neutral {
@@ -2229,7 +2193,6 @@
   font-family: var(--font-mono);
   font-size: 0.5rem;
   letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--color-text-subtle);
 }
 
@@ -2396,7 +2359,6 @@
   font-family: var(--font-mono);
   font-size: 0.5rem;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--color-text-subtle);
 }
 
@@ -2565,7 +2527,6 @@
   font-family: var(--font-mono);
   font-size: 0.5rem;
   letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--color-text-subtle);
 }
 
@@ -2722,7 +2683,6 @@
   font-size: 0.5rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-text-subtle);
   background-color: var(--td-panel-2);
 }
@@ -2951,7 +2911,6 @@
   font-family: var(--font-mono);
   font-size: 0.5rem;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--color-text-subtle);
   background-color: rgba(255, 255, 255, 0.012);
 }
@@ -3178,7 +3137,6 @@
   font-family: var(--font-mono);
   font-size: 0.5625rem;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--color-text-subtle);
 }
 

@@ -24,9 +24,9 @@
 }
 
 .brand-text {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-wider);
   color: var(--color-text);
 }
