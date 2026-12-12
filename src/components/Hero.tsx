@@ -39,11 +39,11 @@ function RotatingTypedLine({ speed = 70, pauseDuration = 1400, deleteSpeed = 40 
     return () => mediaQuery.removeEventListener("change", handler);
   }, []);
 
-  const typeNextCharRef = useRef<() => void>(() => {});
-  
+  const typeNextCharRef = useRef<() => void>(() => { });
+
   const typeNextChar = useCallback(() => {
     const currentPhrase = ROTATING_PHRASES[phraseIndex];
-    
+
     if (isDeleting) {
       if (displayText.length > 0) {
         setDisplayText(currentPhrase.slice(0, displayText.length - 1));
@@ -197,7 +197,7 @@ export function Hero() {
                 size="lg"
                 icon={<ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />}
               >
-                View Work
+                View My Work
               </GlassButton>
               <GlassButton
                 asChild
@@ -206,7 +206,7 @@ export function Hero() {
                 material="clear"
                 icon={<BookOpen size={18} strokeWidth={2.5} aria-hidden="true" />}
               >
-                <a href="/archive">The Archive ↗</a>
+                <a href="/archive">See the archive ↗</a>
               </GlassButton>
             </motion.div>
 
