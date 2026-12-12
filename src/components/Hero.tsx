@@ -10,10 +10,10 @@ import { GlassButton } from "./liquid-glass";
 import "./Hero.css";
 
 const ROTATING_PHRASES = [
-  "Vision Systems.",
+  "Computer Vision Systems.",
   "Research Tools.",
   "AI at the Edge.",
-  "Medical Imaging Systems.",
+  "Medical Imaging Models.",
   "VideoQA Systems.",
   "Autonomous Agents.",
 ];
