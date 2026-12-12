@@ -330,10 +330,10 @@ export function Archive() {
           <BackNavigation />
           <div className="archive-intro">
             <h1 id="archive-heading" className="archive-title">
-              Things that stay with me.
+              Museum of things I love.
             </h1>
             <p className="archive-subtitle">
-              A small collection of stories, ideas and worlds I've enjoyed.
+              A small collection of books, movies and shows I've enjoyed.
             </p>
           </div>
         </div>
@@ -344,24 +344,24 @@ export function Archive() {
         />
 
         <AnimatePresence mode="wait">
-            <motion.div
-              key={activeCategory}
-              className="archive-grid"
-              ref={gridRef}
-              role="list"
-              aria-label={`${activeCategory.charAt(0).toUpperCase() + activeCategory.slice(1)} collection`}
-              initial={prefersReducedMotion ? undefined : { opacity: 0 }}
-              animate={prefersReducedMotion ? undefined : { opacity: 1 }}
-              exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-            >
+          <motion.div
+            key={activeCategory}
+            className="archive-grid"
+            ref={gridRef}
+            role="list"
+            aria-label={`${activeCategory.charAt(0).toUpperCase() + activeCategory.slice(1)} collection`}
+            initial={prefersReducedMotion ? undefined : { opacity: 0 }}
+            animate={prefersReducedMotion ? undefined : { opacity: 1 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+          >
             {filteredEntries.map((entry, index) => (
               <ArchiveArtwork
                 key={entry.id}
                 entry={entry}
                 index={index}
                 isActive={activeCategory !== "all" && filteredEntries.length === 1}
-                onClick={() => {}}
+                onClick={() => { }}
               />
             ))}
             {filteredEntries.length === 0 && (
