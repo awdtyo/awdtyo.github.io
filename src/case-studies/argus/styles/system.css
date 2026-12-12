@@ -1,0 +1,885 @@
+/* ==========================================================================
+   Argus — resource dynamics, pipeline, structure, scope
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Resource dynamics
+   -------------------------------------------------------------------------- */
+
+.arg-dynamics {
+  margin-top: clamp(1.8rem, 3vw, 2.6rem);
+  padding: clamp(1rem, 2vw, 1.4rem);
+  border: 1px solid var(--arg-line);
+  border-radius: var(--arg-radius);
+  background:
+    radial-gradient(90% 100% at 75% 0%, rgba(40, 82, 130, 0.1), transparent 60%),
+    linear-gradient(180deg, rgba(14, 24, 38, 0.68), rgba(9, 16, 27, 0.84));
+}
+
+.arg-resource-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.5rem;
+}
+
+.arg-resource-toolbar > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.arg-resource-sub {
+  font-family: var(--arg-mono);
+  font-size: 0.56rem;
+  line-height: 1.5;
+  color: var(--arg-faint);
+}
+
+.arg-resource-modes {
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.18rem;
+  border: 1px solid var(--arg-line-soft);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.arg-resource-modes button {
+  min-height: 27px;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  color: var(--arg-faint);
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.arg-resource-modes button:hover {
+  color: var(--arg-muted);
+}
+
+.arg-resource-modes button.is-active {
+  color: var(--arg-text);
+  background: rgba(106, 167, 255, 0.12);
+}
+
+.arg-resource-rule {
+  margin: 0.7rem 0 0;
+  font-size: 0.66rem;
+  color: var(--arg-subtle);
+}
+
+.arg-resource-chart-wrap {
+  margin-top: 0.6rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.arg-resource-chart {
+  display: block;
+  width: 100%;
+  min-width: 600px;
+  height: auto;
+}
+
+.arg-resource-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.1rem;
+  margin-top: 0.25rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--arg-line-soft);
+}
+
+.arg-resource-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.58rem;
+  color: var(--arg-faint);
+}
+
+.arg-resource-swatch {
+  width: 12px;
+  height: 2px;
+  background: var(--arg-faint);
+}
+
+.arg-resource-swatch--immediate {
+  background: var(--arg-amber);
+}
+
+.arg-resource-swatch--reserve {
+  background: var(--arg-teal);
+}
+
+.arg-resource-swatch--storage {
+  background: var(--arg-blue);
+}
+
+.arg-resource-swatch--battery {
+  background: var(--arg-amber);
+}
+
+.arg-resource-scrub {
+  margin-top: 0.8rem;
+}
+
+.arg-resource-scrub label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.3rem;
+  font-family: var(--arg-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.03em;
+  color: var(--arg-faint);
+}
+
+.arg-resource-scrub-value {
+  color: var(--arg-muted);
+}
+
+.arg-resource-scrub input[type="range"] {
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.arg-resource-scrub input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(106, 167, 255, 0.35), rgba(103, 199, 173, 0.5));
+}
+
+.arg-resource-scrub input[type="range"]::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(106, 167, 255, 0.35), rgba(103, 199, 173, 0.5));
+}
+
+.arg-resource-scrub input[type="range"]::-webkit-slider-thumb {
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+  appearance: none;
+  border: 2px solid #071018;
+  border-radius: 50%;
+  background: var(--arg-teal);
+  box-shadow: 0 0 0 1px rgba(103, 199, 173, 0.55);
+}
+
+.arg-resource-scrub input[type="range"]::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 2px solid #071018;
+  border-radius: 50%;
+  background: var(--arg-teal);
+}
+
+.arg-resource-readout {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.25rem;
+  margin-top: 0.55rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--arg-line-soft);
+  border-radius: 6px;
+  background: rgba(6, 11, 19, 0.35);
+}
+
+.arg-resource-readout-step {
+  font-family: var(--arg-mono);
+  font-size: 0.66rem;
+  color: var(--arg-teal);
+}
+
+.arg-resource-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.arg-resource-metric-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-family: var(--arg-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--arg-faint);
+}
+
+.arg-resource-metric strong {
+  font-family: var(--arg-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--arg-muted);
+}
+
+.arg-resource-metric.is-battery strong {
+  color: var(--arg-amber);
+}
+
+.arg-resource-metric.is-value strong {
+  color: var(--arg-teal-soft);
+}
+
+.arg-resource-readout-note {
+  margin-left: auto;
+  font-family: var(--arg-mono);
+  font-size: 0.55rem;
+  color: var(--arg-subtle);
+}
+
+.arg-resource-summaries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.arg-resource-summary {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--arg-line-soft);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.016);
+}
+
+.arg-resource-summary-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.64rem;
+  color: var(--arg-muted);
+}
+
+.arg-resource-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.arg-resource-summary-grid span {
+  display: block;
+  font-family: var(--arg-mono);
+  font-size: 0.48rem;
+  color: var(--arg-faint);
+}
+
+.arg-resource-summary-grid strong {
+  display: block;
+  margin-top: 0.12rem;
+  font-family: var(--arg-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  color: var(--arg-text);
+}
+
+.arg-resource-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  padding: 0.6rem 0.7rem;
+  border-left: 2px solid var(--arg-amber);
+  font-size: 0.62rem;
+  line-height: 1.6;
+  color: var(--arg-faint);
+  background: rgba(217, 162, 92, 0.035);
+}
+
+.arg-resource-note svg {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--arg-amber);
+}
+
+.arg-resource-note p {
+  margin: 0;
+}
+
+.arg-resource-note strong {
+  font-weight: 500;
+  color: var(--arg-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Pipeline
+   -------------------------------------------------------------------------- */
+
+.arg-pipeline {
+  margin-top: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.arg-pipeline-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.2rem, 2.5vw, 2rem);
+  align-items: start;
+}
+
+.arg-pipeline-list-wrap {
+  min-width: 0;
+}
+
+.arg-pipeline-list-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.55rem;
+}
+
+.arg-pipeline-count {
+  font-family: var(--arg-mono);
+  font-size: 0.54rem;
+  color: var(--arg-faint);
+}
+
+.arg-pipeline-list {
+  display: grid;
+}
+
+.arg-pipeline-node {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  align-items: stretch;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  border-radius: 4px;
+  transition: background-color 150ms ease;
+}
+
+.arg-pipeline-node:hover {
+  background: rgba(255, 255, 255, 0.022);
+}
+
+.arg-pipeline-node.is-active {
+  background: rgba(106, 167, 255, 0.045);
+}
+
+.arg-pipeline-node-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 1.35rem;
+  padding-top: 0.55rem;
+}
+
+.arg-pipeline-node-index {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 1px solid var(--arg-line);
+  border-radius: 50%;
+  font-family: var(--arg-mono);
+  font-size: 0.48rem;
+  color: var(--arg-faint);
+  background: var(--arg-bg);
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.arg-pipeline-node.is-active .arg-pipeline-node-index {
+  border-color: rgba(103, 199, 173, 0.5);
+  color: var(--arg-teal);
+}
+
+.arg-pipeline-node-line {
+  flex: 1;
+  width: 1px;
+  min-height: 1.05rem;
+  background: var(--arg-line-soft);
+}
+
+.arg-pipeline-node-body {
+  min-width: 0;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--arg-line-soft);
+}
+
+.arg-pipeline-node-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.arg-pipeline-node-top code {
+  overflow: hidden;
+  font-size: 0.66rem;
+  color: var(--arg-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arg-pipeline-node.is-active .arg-pipeline-node-top code {
+  color: var(--arg-text);
+}
+
+.arg-pipeline-node-stage {
+  flex: none;
+  font-family: var(--arg-mono);
+  font-size: 0.48rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--arg-faint);
+}
+
+.arg-pipeline-node-role {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.6rem;
+  color: var(--arg-faint);
+}
+
+.arg-pipeline-node-arrow {
+  align-self: center;
+  color: var(--arg-faint);
+  opacity: 0;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.arg-pipeline-node.is-active .arg-pipeline-node-arrow {
+  opacity: 1;
+  color: var(--arg-teal);
+  transform: translateX(2px);
+}
+
+.arg-pipeline-detail {
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.35rem);
+  border: 1px solid var(--arg-line);
+  border-radius: var(--arg-radius);
+  background:
+    radial-gradient(80% 100% at 100% 0%, rgba(40, 82, 130, 0.1), transparent 60%),
+    linear-gradient(170deg, rgba(15, 26, 41, 0.66), rgba(9, 16, 27, 0.84));
+}
+
+.arg-pipeline-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.arg-pipeline-detail-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--arg-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--arg-teal);
+}
+
+.arg-pipeline-detail-index {
+  font-family: var(--arg-mono);
+  font-size: 0.54rem;
+  color: var(--arg-faint);
+}
+
+.arg-pipeline-detail-file {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--arg-line-soft);
+  border-radius: 3px;
+  font-size: 0.68rem;
+  color: var(--arg-blue-soft);
+  background: rgba(106, 167, 255, 0.05);
+}
+
+.arg-pipeline-detail h3 {
+  margin: 0.55rem 0 0.45rem;
+  font-size: clamp(1rem, 1.6vw, 1.22rem);
+  font-weight: 500;
+  color: var(--arg-text);
+}
+
+.arg-pipeline-detail > p {
+  max-width: 64ch;
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.7;
+  color: var(--arg-muted);
+}
+
+.arg-pipeline-io {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--arg-line-soft);
+}
+
+.arg-pipeline-io dt {
+  margin-bottom: 0.2rem;
+  font-family: var(--arg-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--arg-faint);
+}
+
+.arg-pipeline-io dd {
+  font-family: var(--arg-mono);
+  font-size: 0.6rem;
+  line-height: 1.6;
+  color: var(--arg-subtle);
+  overflow-wrap: anywhere;
+}
+
+.arg-pipeline-detail-foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  font-size: 0.6rem;
+  line-height: 1.6;
+  color: var(--arg-faint);
+}
+
+.arg-pipeline-detail-foot svg {
+  flex: none;
+  margin-top: 0.12rem;
+  color: var(--arg-subtle);
+}
+
+.arg-pipeline-next {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--arg-line-soft);
+  font-family: var(--arg-mono);
+  font-size: 0.54rem;
+  color: var(--arg-faint);
+}
+
+.arg-pipeline-next code {
+  color: var(--arg-muted);
+}
+
+.arg-pipeline-provenance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--arg-line);
+  border-bottom: 1px solid var(--arg-line);
+}
+
+.arg-provenance {
+  min-width: 0;
+  padding: 0.85rem 1rem 1rem 0;
+}
+
+.arg-provenance + .arg-provenance {
+  padding-left: 1rem;
+  border-left: 1px solid var(--arg-line-soft);
+}
+
+.arg-provenance-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.3rem;
+  font-family: var(--arg-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--arg-faint);
+}
+
+.arg-provenance-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--arg-faint);
+}
+
+.arg-provenance--source .arg-provenance-dot {
+  background: var(--arg-teal);
+}
+
+.arg-provenance--generated .arg-provenance-dot {
+  background: var(--arg-amber);
+}
+
+.arg-provenance--presentation .arg-provenance-dot {
+  background: var(--arg-blue);
+}
+
+.arg-provenance code {
+  display: block;
+  font-size: 0.56rem;
+  line-height: 1.6;
+  color: var(--arg-subtle);
+  overflow-wrap: anywhere;
+}
+
+.arg-provenance p {
+  margin: 0.35rem 0 0;
+  font-size: 0.6rem;
+  line-height: 1.6;
+  color: var(--arg-faint);
+}
+
+.arg-pipeline-honesty {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgba(106, 167, 255, 0.18);
+  border-radius: 6px;
+  font-size: 0.64rem;
+  line-height: 1.65;
+  color: var(--arg-muted);
+  background: rgba(106, 167, 255, 0.035);
+}
+
+.arg-pipeline-honesty svg {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--arg-blue-soft);
+}
+
+.arg-pipeline-honesty p {
+  margin: 0;
+}
+
+.arg-pipeline-honesty strong {
+  font-weight: 500;
+  color: var(--arg-text);
+}
+
+/* --------------------------------------------------------------------------
+   Repository structure
+   -------------------------------------------------------------------------- */
+
+.arg-structure-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.2rem, 2.5vw, 2rem);
+  margin-top: 1.2rem;
+  align-items: start;
+}
+
+.arg-structure-tree,
+.arg-structure-commands {
+  min-width: 0;
+}
+
+.arg-structure-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.arg-structure-tag {
+  font-family: var(--arg-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--arg-faint);
+}
+
+.arg-structure-tree pre,
+.arg-structure-commands pre {
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  border: 1px solid var(--arg-line-soft);
+  border-radius: 6px;
+  background: rgba(5, 9, 16, 0.55);
+}
+
+.arg-structure-tree pre {
+  padding: 0.85rem 0.9rem;
+}
+
+.arg-structure-commands pre {
+  padding: 0.85rem 0.9rem;
+}
+
+.arg-structure-tree code,
+.arg-structure-commands code {
+  font-size: 0.6rem;
+  line-height: 1.75;
+  color: var(--arg-subtle);
+  white-space: pre;
+}
+
+.arg-structure-commands p {
+  margin: 0.55rem 0 0;
+  font-size: 0.62rem;
+  line-height: 1.6;
+  color: var(--arg-faint);
+}
+
+/* --------------------------------------------------------------------------
+   Scope: motivation, claims, limitations
+   -------------------------------------------------------------------------- */
+
+.arg-motivation {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: clamp(1.8rem, 3vw, 2.6rem);
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--arg-line);
+}
+
+.arg-motivation-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 0.65rem;
+  border: 1px solid var(--arg-line);
+  border-radius: 50%;
+  color: var(--arg-blue-soft);
+  background: rgba(106, 167, 255, 0.05);
+}
+
+.arg-motivation h3 {
+  margin-bottom: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--arg-text);
+}
+
+.arg-motivation p {
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.65;
+  color: var(--arg-faint);
+}
+
+.arg-claims {
+  margin-top: 1.5rem;
+}
+
+.arg-claims-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.55rem;
+}
+
+.arg-claims-head > span:last-child {
+  font-family: var(--arg-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--arg-faint);
+}
+
+.arg-claims article {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.15fr) minmax(0, 0.9fr) minmax(0, 0.9fr);
+  gap: 0.9rem 1.4rem;
+  align-items: start;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--arg-line-soft);
+}
+
+.arg-claim-index {
+  font-family: var(--arg-mono);
+  font-size: 0.56rem;
+  color: var(--arg-blue);
+}
+
+.arg-claims h3 {
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--arg-text);
+}
+
+.arg-claims p {
+  margin: 0;
+  font-size: 0.62rem;
+  line-height: 1.6;
+  color: var(--arg-faint);
+}
+
+.arg-claims p span {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: var(--arg-mono);
+  font-size: 0.48rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--arg-subtle);
+}
+
+.arg-limitations {
+  margin-top: 1.8rem;
+}
+
+.arg-limitations-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.arg-limitations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--arg-line);
+}
+
+.arg-limitations article {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.65rem;
+  padding: 1rem 1.2rem 1.1rem 0;
+  border-bottom: 1px solid var(--arg-line-soft);
+}
+
+.arg-limitations article:nth-child(even) {
+  padding-left: 1.2rem;
+  border-left: 1px solid var(--arg-line-soft);
+}
+
+.arg-limitation-index {
+  font-family: var(--arg-mono);
+  font-size: 0.52rem;
+  color: var(--arg-red);
+}
+
+.arg-limitations h3 {
+  margin-bottom: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--arg-text);
+}
+
+.arg-limitations p {
+  margin: 0;
+  font-size: 0.64rem;
+  line-height: 1.6;
+  color: var(--arg-faint);
+}

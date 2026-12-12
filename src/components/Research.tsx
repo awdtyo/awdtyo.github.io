@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { fadeInUp } from "../animations/transitions";
+import { GlassCard } from "./liquid-glass";
 import "./Research.css";
 
 interface ResearchArea {
@@ -70,31 +71,36 @@ export function Research() {
 
         <div className="research-grid" role="list" aria-label="Research interest areas">
           {researchAreas.map((area, index) => (
-            <motion.article
+            <GlassCard
               key={area.id}
               className="research-card"
-              role="listitem"
-              tabIndex={0}
-              aria-labelledby={`research-area-${area.id}`}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{
-                duration: prefersReducedMotion ? 0 : 0.5,
-                delay: prefersReducedMotion ? 0 : index * 0.06,
-                ease: [0.4, 0, 0.2, 1],
-              }}
+              material="clear"
+              live={false}
             >
-              <span className="research-card-number" aria-hidden="true">
-                {padIndex(area.id)}
-              </span>
-              <div className="research-card-body">
-                <h3 id={`research-area-${area.id}`} className="research-card-title">
-                  {area.title}
-                </h3>
-                <p className="research-card-description">{area.description}</p>
-              </div>
-            </motion.article>
+              <motion.div
+                role="listitem"
+                tabIndex={0}
+                aria-labelledby={`research-area-${area.id}`}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.5,
+                  delay: prefersReducedMotion ? 0 : index * 0.06,
+                  ease: [0.4, 0, 0.2, 1],
+                }}
+              >
+                <span className="research-card-number" aria-hidden="true">
+                  {padIndex(area.id)}
+                </span>
+                <div className="research-card-body">
+                  <h3 id={`research-area-${area.id}`} className="research-card-title">
+                    {area.title}
+                  </h3>
+                  <p className="research-card-description">{area.description}</p>
+                </div>
+              </motion.div>
+            </GlassCard>
           ))}
         </div>
       </div>

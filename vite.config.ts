@@ -20,6 +20,27 @@ interface CaseStudyMeta {
 
 const CASE_STUDIES: CaseStudyMeta[] = [
   {
+    path: '/projects/moonknight',
+    url: `${SITE_ORIGIN}/projects/moonknight`,
+    title: 'MoonKnight — Apollo 11 Lunar Descent DSKY on ESP32 | Aditya Sarkar',
+    description:
+      'A case study of MoonKnight: an ESP32-based reconstruction of the Apollo Guidance Computer’s DSKY interface and the Apollo 11 descent program sequence, using an MPU6050, an SSD1306 OLED and tap-gesture input.',
+    headline: 'MoonKnight — Apollo 11 Lunar Descent DSKY on ESP32',
+    jsonLdId: 'moonknight-case-study-jsonld',
+    about: [
+      'Embedded systems',
+      'Apollo Guidance Computer',
+      'DSKY',
+      'ESP32',
+      'MPU6050',
+      'SSD1306',
+      'I2C',
+      'Lunar descent simulation',
+    ],
+    repoUrl: 'https://github.com/awdtyo/MoonKnight',
+    image: `${SITE_ORIGIN}/case-studies/moonknight/oled-closeup.jpg`,
+  },
+  {
     path: '/projects/rocket-launch-anomaly-detection',
     url: `${SITE_ORIGIN}/projects/rocket-launch-anomaly-detection`,
     title: 'Rocket Launch Anomaly Detection — Case Study | Aditya Sarkar',
@@ -55,6 +76,24 @@ const CASE_STUDIES: CaseStudyMeta[] = [
     ],
     repoUrl: 'https://github.com/awdtyo/SatQueryAI-SIH26',
     image: `${SITE_ORIGIN}/case-studies/satquery/hero-aoi.jpg`,
+  },
+  {
+    path: '/projects/argus',
+    url: `${SITE_ORIGIN}/projects/argus`,
+    title: 'Argus — Autonomous Satellite Scheduling with Reinforcement Learning | Aditya Sarkar',
+    description:
+      'A case study of Argus: a PPO agent for autonomous Earth-observation satellite scheduling, built on a custom Gymnasium MDP and evaluated against Greedy, Random and FCFS baselines over 20 shared-seed episodes.',
+    headline: 'Argus — Autonomous Satellite Scheduling with Reinforcement Learning',
+    jsonLdId: 'argus-case-study-jsonld',
+    about: [
+      'Reinforcement learning',
+      'Proximal Policy Optimization',
+      'Earth observation',
+      'Satellite task scheduling',
+      'Gymnasium',
+      'Autonomous systems',
+    ],
+    repoUrl: 'https://github.com/awdtyo/Argus',
   },
   {
     path: '/projects/tiny-diffusion',
@@ -167,6 +206,11 @@ function caseStudyRoutes(): Plugin {
 export default defineConfig({
   plugins: [react(), caseStudyRoutes()],
   base: '/',
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    },
+  },
   build: {
     outDir: 'dist',
     assetsDir: 'assets',

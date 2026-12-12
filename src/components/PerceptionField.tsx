@@ -503,10 +503,12 @@ export function PerceptionField({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext("2d", {
-      alpha: true,
-      desynchronized: true,
-    });
+    // Do not request a low-latency (desynchronized) context. On some Android
+    // GPUs Chrome composites that path without the canvas alpha, which turns
+    // the whole orb square black. The hint only benefits latency-sensitive
+    // input drawing; this field is rAF-driven, so the normal compositing path
+    // is both correct and sufficient.
+    const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
     const still =

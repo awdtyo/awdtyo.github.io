@@ -62,7 +62,7 @@ export const projects: Project[] = [
       "An ESP32-based hardware simulation of the Apollo Guidance Computer's DSKY interface and the final descent programs of the Apollo 11 lunar landing. Recreates the verb/noun display convention, descent-program sequence and crew PRO (Proceed) interaction using an SSD1306 OLED display and MPU6050 motion sensor. Tap gestures detected through the accelerometer control the interface instead of physical buttons. This is a behavioural simulation, not a port of the original AGC assembly code.",
     highlights: [
       "DSKY verb/noun display convention on SSD1306 OLED",
-      "Apollo 11 descent program sequence (P63/P64/P66/P67)",
+      "Apollo 11 descent program sequence (P63/P64/P66/P68)",
       "MPU6050 tap-gesture interaction replacing physical keys",
       "I2C communication with embedded C/C++ on ESP32",
       "Behavioural simulation of AGC descent logic",
@@ -70,6 +70,7 @@ export const projects: Project[] = [
     technologies: ["C/C++", "ESP32", "MPU6050", "SSD1306", "I2C", "Arduino Framework"],
     tags: ["Embedded Systems", "ESP32", "Aerospace", "Microcontrollers", "Hardware", "Simulation"],
     githubUrl: "https://github.com/awdtyo/MoonKnight",
+    caseStudyUrl: "/projects/moonknight",
     visualType: "apollo-dsky",
   },
   {
@@ -83,12 +84,13 @@ export const projects: Project[] = [
       "Custom Gymnasium environment for satellite scheduling",
       "PPO agent with resource-constrained decision making",
       "Real-time orbital visualization with ground track rendering",
-      "Comparative evaluation against greedy and oracle baselines",
+      "Comparative evaluation against Greedy, Random and FCFS baselines",
       "Storage and battery constraint modeling",
     ],
     technologies: ["Python", "PyTorch", "Gymnasium", "Stable Baselines3", "Matplotlib", "NumPy"],
     tags: ["Reinforcement Learning", "PPO", "Space Technology", "Satellite Scheduling", "Gymnasium", "Simulation"],
     githubUrl: "https://github.com/awdtyo/Argus",
+    caseStudyUrl: "/projects/argus",
     visualType: "orbital-scheduling",
   },
   {

@@ -14,6 +14,10 @@ import { SatQueryCaseStudy } from "./case-studies/satquery/SatQueryCaseStudy";
 import { CASE_STUDY_PATH as SATQUERY_PATH } from "./case-studies/satquery/content";
 import { TinyDiffusionCaseStudy } from "./case-studies/tiny-diffusion/TinyDiffusionCaseStudy";
 import { CASE_STUDY_PATH as TINYDIFFUSION_PATH } from "./case-studies/tiny-diffusion/content";
+import { MoonKnightCaseStudy } from "./case-studies/moonknight/MoonKnightCaseStudy";
+import { CASE_STUDY_PATH as MOONKNIGHT_PATH } from "./case-studies/moonknight/content";
+import { ArgusCaseStudy } from "./case-studies/argus/ArgusCaseStudy";
+import { CASE_STUDY_PATH as ARGUS_PATH } from "./case-studies/argus/content";
 
 function normalizePath(pathname: string): string {
   const trimmed = pathname.replace(/\/+$/, "");
@@ -25,8 +29,14 @@ function App() {
   const isRocketCaseStudy = path === CASE_STUDY_PATH;
   const isSatQueryCaseStudy = path === SATQUERY_PATH;
   const isTinyDiffusionCaseStudy = path === TINYDIFFUSION_PATH;
+  const isMoonKnightCaseStudy = path === MOONKNIGHT_PATH;
+  const isArgusCaseStudy = path === ARGUS_PATH;
   const isCaseStudy =
-    isRocketCaseStudy || isSatQueryCaseStudy || isTinyDiffusionCaseStudy;
+    isRocketCaseStudy ||
+    isSatQueryCaseStudy ||
+    isTinyDiffusionCaseStudy ||
+    isMoonKnightCaseStudy ||
+    isArgusCaseStudy;
 
   useEffect(() => {
     if (isCaseStudy || !window.location.hash) return;
@@ -66,6 +76,24 @@ function App() {
     return (
       <>
         <TinyDiffusionCaseStudy />
+        <Footer />
+      </>
+    );
+  }
+
+  if (isMoonKnightCaseStudy) {
+    return (
+      <>
+        <MoonKnightCaseStudy />
+        <Footer />
+      </>
+    );
+  }
+
+  if (isArgusCaseStudy) {
+    return (
+      <>
+        <ArgusCaseStudy />
         <Footer />
       </>
     );

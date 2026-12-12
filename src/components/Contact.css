@@ -104,12 +104,7 @@
   text-overflow: ellipsis;
 }
 
-.contact-form-wrapper {
-  background-color: var(--glass-surface);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
+.contact-form-wrapper-card {
   padding: 2rem;
 }
 
@@ -230,7 +225,10 @@
   justify-content: center;
   gap: 0.5rem;
   margin-top: 0.5rem;
-  padding: 0.875rem 2rem;
+  width: 100%;
+}
+
+.form-submit [data-glass-host] {
   width: 100%;
 }
 
@@ -268,7 +266,7 @@
 }
 
 @media (max-width: 768px) {
-  .contact-form-wrapper {
+  .contact-form-wrapper-card {
     padding: 1.5rem;
   }
 

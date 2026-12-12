@@ -61,19 +61,12 @@
 }
 
 .experience-content {
-  background-color: var(--glass-surface);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
   padding: 1.5rem;
-  transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
 }
 
-.experience-content:hover {
+.experience-content:hover .tech-tag {
+  color: var(--color-text);
   border-color: var(--glass-border-strong);
-  box-shadow: var(--shadow-glass);
-  transform: translateX(4px);
 }
 
 .experience-header {

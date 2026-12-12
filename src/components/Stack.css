@@ -20,22 +20,10 @@
 }
 
 .stack-category {
-  background-color: var(--glass-surface);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
-}
-
-.stack-category:hover {
-  border-color: var(--glass-border-strong);
-  box-shadow: var(--shadow-glass);
-  transform: translateY(-2px);
 }
 
 .stack-category-title {

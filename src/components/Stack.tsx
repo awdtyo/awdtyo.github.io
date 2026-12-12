@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { fadeInUp, staggerContainer, staggerItem, scaleIn } from "../animations/transitions";
+import { GlassCard } from "./liquid-glass";
 import "./Stack.css";
 
 interface StackCategory {
@@ -57,32 +58,36 @@ export function Stack() {
           aria-label="Technology categories"
         >
           {stackCategories.map((category) => (
-            <motion.div
+            <GlassCard
               key={category.title}
               className="stack-category"
-              variants={staggerItem}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              role="listitem"
+              material="clear"
             >
-              <h3 className="stack-category-title">{category.title}</h3>
-              <ul className="stack-items" role="list">
-                {category.items.map((item, i) => (
-                  <motion.li
-                    key={item}
-                    className="stack-item"
-                    variants={scaleIn}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    style={{ transitionDelay: `${i * 50}ms` }}
-                  >
-                    {item}
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
+              <motion.div
+                variants={staggerItem}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                role="listitem"
+              >
+                <h3 className="stack-category-title">{category.title}</h3>
+                <ul className="stack-items" role="list">
+                  {category.items.map((item, i) => (
+                    <motion.li
+                      key={item}
+                      className="stack-item"
+                      variants={scaleIn}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true }}
+                      style={{ transitionDelay: `${i * 50}ms` }}
+                    >
+                      {item}
+                    </motion.li>
+                  ))}
+                </ul>
+              </motion.div>
+            </GlassCard>
           ))}
         </motion.div>
       </div>

@@ -1,6 +1,7 @@
 import {
   ArrowDown,
   ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   Code,
   ExternalLink,
@@ -12,7 +13,6 @@ import { AnomalyChart } from "./components/AnomalyChart";
 import { ArchitectureExplorer } from "./components/ArchitectureExplorer";
 import { HeroSignalPanel } from "./components/HeroSignalPanel";
 import { ModelDiagram } from "./components/ModelDiagram";
-import { ProjectNav } from "./components/ProjectNav";
 import { Reveal } from "./components/Reveal";
 import {
   antaresCurve,
@@ -34,7 +34,10 @@ import {
 } from "./content";
 import { useCaseStudyMeta } from "./useCaseStudyMeta";
 import { formatScore } from "./utils";
+import { GlassHero, GlassSection, GlassCallout } from "@/components/case-studies/liquid-glass";
+import { GlassSubnav, type SubnavSection } from "@/components/case-studies/liquid-glass";
 import "./CaseStudy.css";
+import "@/components/case-studies/liquid-glass/case-study-glass.css";
 
 const CURVES: Record<ResultSummary["id"], AnomalyCurve> = {
   crs7: crs7Curve,
@@ -127,564 +130,424 @@ function ScoreComparisonRow({
   );
 }
 
+const caseStudySections: SubnavSection[] = [
+  { id: "overview", label: "Overview" },
+  { id: "pipeline", label: "Pipeline" },
+  { id: "model", label: "Model" },
+  { id: "evaluation", label: "Evaluation" },
+  { id: "limitations", label: "Limits" },
+];
+
 export function RocketLaunchCaseStudy() {
   useCaseStudyMeta();
 
   return (
     <main id="main-content" className="cs-root">
-      <ProjectNav />
+      <GlassSubnav
+        sections={caseStudySections}
+        projectsUrl={PROJECTS_URL}
+        repoUrl={REPO_URL}
+        repoLabel="Project repository"
+      />
 
       <article className="cs-article">
-        <header className="cs-hero">
-          <div className="cs-container cs-hero-inner">
-            <div className="cs-hero-copy">
-              <div className="cs-hero-eyebrow-row">
-                <span className="cs-eyebrow">Case study / Computer vision</span>
-                <span className="cs-hero-status">
-                  <span className="cs-status-dot" aria-hidden="true" />
-                  Offline research prototype
+        <GlassHero
+          eyebrow="Case study / Computer vision"
+          status="Offline research prototype"
+          title="Rocket Launch"
+          titleAccent="Anomaly Detection"
+          lede="A GRU autoencoder learns what a normal rocket ascent looks like from unlabelled launch footage, then scores the moments it cannot reconstruct. Evaluated offline against three known failures, the result is a useful signal with clearly documented limits."
+          actions={[
+            {
+              label: "Read the evaluation",
+              href: "#evaluation",
+              variant: "primary",
+              icon: <ScanLine size={17} strokeWidth={1.9} aria-hidden="true" />,
+              scrollTo: "evaluation",
+            },
+            {
+              label: "Repository",
+              href: REPO_URL,
+              variant: "ghost",
+              icon: <Code size={17} strokeWidth={1.9} aria-hidden="true" />,
+              external: true,
+            },
+          ]}
+          meta={[
+            { label: "Role", value: "Pipeline, model, evaluation" },
+            { label: "Stack", value: "Python · PyTorch · OpenCV" },
+            { label: "Mode", value: "Recorded video, offline" },
+          ]}
+          facts={projectFacts}
+          visual={<HeroSignalPanel />}
+          visualClassName="cs-hero-visual"
+        />
+
+        <GlassSection id="overview" index="01" label="Overview" bordered={false}>
+          <Reveal>
+            <h2 id="overview-title" className="cs-h2">
+              A detector trained on <em>nothing going wrong.</em>
+            </h2>
+          </Reveal>
+
+          <div className="cs-prose-split">
+            <div className="cs-prose">
+              <p className="cs-lede">
+                Launch failures are rare, which makes supervised detection
+                awkward: there are never enough labelled failure examples to
+                train against. This project takes the inverse route. It learns
+                the structure of normal ascent footage and treats a failure
+                as a sequence that no longer reconstructs.
+              </p>
+              <p>
+                The build is an end-to-end offline pipeline: download launch
+                webcasts, find usable ascent shots, track the plume region,
+                extract interpretable visual features, train a temporal
+                autoencoder on normal footage only, and score every sampled
+                frame. The evaluation then asks a simpler question — what does
+                that score actually do on three known failures?
+              </p>
+            </div>
+
+            <GlassCallout
+              kicker={<><TriangleAlert size={15} strokeWidth={2} aria-hidden="true" /> Scope and constraints</> }
+            >
+              <li>No labelled failure examples are used in training.</li>
+              <li>
+                Scoring runs after the fact on recorded video, not in a
+                live stream.
+              </li>
+              <li>
+                The normal pool is narrow: mostly Falcon 9 Starlink
+                footage.
+              </li>
+              <li>
+                The audio branch is feature extraction only and is not part
+                of these results.
+              </li>
+            </GlassCallout>
+          </div>
+
+          <div className="cs-outcome-strip">
+            <div className="cs-outcome-intro">
+              <span className="cs-kicker">The short version</span>
+              <p>
+                One clear alarm, one signal that stays below its own
+                threshold, and one miss. The page keeps all three.
+              </p>
+            </div>
+            <div className="cs-outcome-items">
+              <div className="cs-outcome-item cs-outcome-item--detected">
+                <span className="cs-outcome-badge">Alarm fires</span>
+                <strong>CRS-7</strong>
+                <span>Peak 7.74 · threshold 2.79</span>
+              </div>
+              <div className="cs-outcome-item cs-outcome-item--partial">
+                <span className="cs-outcome-badge">Signal, no alarm</span>
+                <strong>Challenger</strong>
+                <span>Peak 4.37 · threshold 9.67</span>
+              </div>
+              <div className="cs-outcome-item cs-outcome-item--missed">
+                <span className="cs-outcome-badge">Missed</span>
+                <strong>Antares Orb-3</strong>
+                <span>Peak 0.85 · threshold 2.42</span>
+              </div>
+            </div>
+          </div>
+        </GlassSection>
+
+        <GlassSection id="pipeline" index="02" label="Pipeline" bordered>
+          <span className="cs-kicker">From webcast to score</span>
+          <h2 id="pipeline-title" className="cs-h2">
+            Seven stages, <em>one direction.</em>
+          </h2>
+          <p className="cs-section-lede">
+            Each stage has a concrete input, output and source file. Select a
+            node to inspect the hand-off instead of reading a vague system
+            diagram.
+          </p>
+
+          <ArchitectureExplorer />
+        </GlassSection>
+
+        <GlassSection id="model" index="03" label="Model" bordered>
+          <span className="cs-kicker">Temporal autoencoder</span>
+          <h2 id="model-title" className="cs-h2">
+            Learn normality. <em>Score the exception.</em>
+          </h2>
+          <p className="cs-section-lede">
+            The model sees 16-frame windows of a 33-dimensional visual
+            feature sequence. It compresses each window into a 32-dimensional
+            latent vector and reconstructs the sequence. Training rewards
+            accurate reconstruction of normal footage — and nothing else.
+          </p>
+
+          <ModelDiagram />
+
+          <div className="cs-model-grid">
+            <div className="cs-prose">
+              <h3 className="cs-h3">Why reconstruction error?</h3>
+              <p>
+                A normal window should land close to the manifold of ascent
+                behaviour the model has seen. An unusual window has no good
+                reconstruction, so its mean squared error rises. No failure
+                label is needed at training time, and the score is available
+                at every sampled frame.
+              </p>
+              <p>
+                Frames are covered by overlapping windows — window 16, stride
+                4 — and each window's error is averaged back onto the frames
+                it spans. The result is one continuous error curve per video,
+                not one score for the whole launch.
+              </p>
+
+              <div className="cs-formula">
+                <span className="cs-kicker">Alarm rule in the overlay</span>
+                <code>threshold = 3 × p95(score of the same video)</code>
+                <p>
+                  This is video-relative, not absolute. A noisier recording
+                  inflates its own p95, which raises its own alarm threshold.
+                </p>
+              </div>
+            </div>
+
+            <GlassCallout
+              kicker={<><FileText size={15} strokeWidth={1.8} aria-hidden="true" /> Training record</> }
+            >
+              <li>Fit on: 10 normal videos</li>
+              <li>Held out: 3 normal videos</li>
+              <li>Pooled frames: 29,597 normal-footage frames</li>
+              <li>Optimiser: Adam · lr 1e-3</li>
+              <li>Objective: MSE reconstruction</li>
+              <li>Batch: 256 windows</li>
+              <li>Schedule: 60 epochs max · patience 8</li>
+              <li>Feature scaling: Fit on training footage only</li>
+            </GlassCallout>
+          </div>
+        </GlassSection>
+
+        <GlassSection id="evaluation" index="04" label="Evaluation" bordered>
+          <span className="cs-kicker">Three known failures</span>
+          <h2 id="evaluation-title" className="cs-h2">
+            The result is <em>not one number.</em>
+          </h2>
+          <p className="cs-section-lede">
+            Every curve below was recomputed from the repository's tracked
+            feature sequences and trained checkpoint at the sampled frame
+            rate. The reference line is the largest error observed on normal
+            footage: {formatScore(NORMAL_MAX)}. The pooled normal p95 is{" "}
+            {formatScore(NORMAL_P95)}.
+          </p>
+
+          <div className="cs-result-stack">
+            {resultSummaries.map((result) => (
+              <Reveal key={result.id}>
+                <article
+                  className={`cs-result cs-result--${result.outcome}`}
+                  aria-labelledby={`cs-result-${result.id}-title`}
+                >
+                  <div className="cs-result-head">
+                    <span className="cs-result-index" aria-hidden="true">
+                      {result.number}
+                    </span>
+                    <div className="cs-result-title-wrap">
+                      <span className="cs-outcome-badge">
+                        {result.outcomeLabel}
+                      </span>
+                      <h3
+                        id={`cs-result-${result.id}-title`}
+                        className="cs-result-title"
+                      >
+                        {result.name}
+                        <span>{result.year}</span>
+                      </h3>
+                    </div>
+                    <dl className="cs-result-stats">
+                      <div>
+                        <dt>Peak</dt>
+                        <dd>{formatScore(result.peak)}</dd>
+                      </div>
+                      <div>
+                        <dt>Alarm at</dt>
+                        <dd>{formatScore(result.threshold)}</dd>
+                      </div>
+                      <div>
+                        <dt>Peak time</dt>
+                        <dd>
+                          {formatScore(result.peakTime, 1)}
+                          <span> s</span>
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <AnomalyChart
+                    id={`cs-chart-${result.id}`}
+                    times={CURVES[result.id].times}
+                    errors={CURVES[result.id].errors}
+                    peakTime={result.peakTime}
+                    peakError={result.peak}
+                    references={[
+                      {
+                        value: NORMAL_MAX,
+                        label: "Largest normal peak",
+                        kind: "reference",
+                      },
+                      {
+                        value: result.threshold,
+                        label: "Alarm threshold",
+                        kind: "threshold",
+                      },
+                    ]}
+                    tone={result.outcome}
+                    ariaDescription={CHART_DESCRIPTIONS[result.id]}
+                    caption={`${CHART_CAPTIONS[result.id]} Shaded area: reconstruction error. Dashed grey: ${formatScore(NORMAL_MAX)} largest normal peak. Dashed amber: ${formatScore(result.threshold)} alarm threshold.`}
+                  />
+
+                  <p className="cs-result-note">{result.note}</p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="cs-compare-block">
+            <div className="cs-compare-head">
+              <div>
+                <span className="cs-kicker">Score scale</span>
+                <h3 className="cs-h3">What each peak is compared against</h3>
+              </div>
+              <div className="cs-compare-legend" aria-hidden="true">
+                <span className="cs-compare-legend-item">
+                  <span className="cs-legend-swatch cs-legend-swatch--line" />
+                  Peak error
+                </span>
+                <span className="cs-compare-legend-item">
+                  <span className="cs-legend-swatch cs-legend-swatch--threshold" />
+                  Video-relative alarm
                 </span>
               </div>
-
-              <h1 id="cs-title" className="cs-hero-title">
-                Rocket Launch
-                <span>Anomaly Detection</span>
-              </h1>
-
-              <p className="cs-hero-lede">
-                A GRU autoencoder learns what a normal rocket ascent looks like
-                from unlabelled launch footage, then scores the moments it cannot
-                reconstruct. Evaluated offline against three known failures, the
-                result is a useful signal with clearly documented limits.
-              </p>
-
-              <div className="cs-hero-actions">
-                <a className="btn btn--primary cs-btn" href="#evaluation">
-                  <ScanLine size={17} strokeWidth={1.9} aria-hidden="true" />
-                  Read the evaluation
-                  <ArrowDown size={16} strokeWidth={2} aria-hidden="true" />
-                </a>
-                <a
-                  className="btn btn--ghost cs-btn"
-                  href={REPO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Code size={17} strokeWidth={1.9} aria-hidden="true" />
-                  Repository
-                  <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
-                </a>
-              </div>
-
-              <dl className="cs-hero-meta">
-                <div>
-                  <dt>Role</dt>
-                  <dd>Pipeline, model, evaluation</dd>
-                </div>
-                <div>
-                  <dt>Stack</dt>
-                  <dd>Python · PyTorch · OpenCV</dd>
-                </div>
-                <div>
-                  <dt>Mode</dt>
-                  <dd>Recorded video, offline</dd>
-                </div>
-              </dl>
             </div>
 
-            <div className="cs-hero-visual">
-              <HeroSignalPanel />
-            </div>
-          </div>
-
-          <div className="cs-container cs-hero-facts-wrap">
-            <div className="cs-facts-head">
-              <span className="cs-kicker">Project facts</span>
-              <span className="cs-facts-note">
-                Verified from the repository's tracked artifacts
-              </span>
-            </div>
-            <dl className="cs-facts-grid">
-              {projectFacts.map((fact) => (
-                <div className="cs-fact" key={fact.label}>
-                  <dt>{fact.label}</dt>
-                  <dd>
-                    <strong>{fact.value}</strong>
-                    <span>{fact.note}</span>
-                  </dd>
-                </div>
+            <div className="cs-score-chart">
+              <ScoreComparisonRow
+                label="Largest normal peak"
+                value={NORMAL_MAX}
+                tone="normal"
+                meta="Across normal footage"
+              />
+              {resultSummaries.map((result) => (
+                <ScoreComparisonRow
+                  key={result.id}
+                  label={result.name}
+                  value={result.peak}
+                  threshold={result.threshold}
+                  tone={result.outcome}
+                  meta={
+                    result.outcome === "detected"
+                      ? "Alarm crossed"
+                      : result.outcome === "partial"
+                        ? "Above normal peak, below own alarm"
+                        : "Inside normal range"
+                  }
+                />
               ))}
-            </dl>
+            </div>
+
+            <p className="cs-fineprint">
+              Rows do not share a decision boundary. Each alarm marker is
+              three times that video's own p95 error, so a noisy recording
+              moves its own threshold — which is exactly what happens on
+              Challenger.
+            </p>
           </div>
-        </header>
 
-        <section
-          id="overview"
-          className="cs-section"
-          aria-labelledby="overview-title"
-        >
-          <div className="cs-container cs-section-inner">
-            <div className="cs-rail" aria-hidden="true">
-              <span className="cs-rail-index">01</span>
-              <span className="cs-rail-label">Overview</span>
-            </div>
-
-            <div className="cs-section-body">
-              <Reveal>
-                <h2 id="overview-title" className="cs-h2">
-                  A detector trained on <em>nothing going wrong.</em>
-                </h2>
-              </Reveal>
-
-              <div className="cs-prose-split">
-                <div className="cs-prose">
-                  <p className="cs-lede">
-                    Launch failures are rare, which makes supervised detection
-                    awkward: there are never enough labelled failure examples to
-                    train against. This project takes the inverse route. It learns
-                    the structure of normal ascent footage and treats a failure
-                    as a sequence that no longer reconstructs.
-                  </p>
-                  <p>
-                    The build is an end-to-end offline pipeline: download launch
-                    webcasts, find usable ascent shots, track the plume region,
-                    extract interpretable visual features, train a temporal
-                    autoencoder on normal footage only, and score every sampled
-                    frame. The evaluation then asks a simpler question — what does
-                    that score actually do on three known failures?
-                  </p>
-                </div>
-
-                <aside className="cs-callout" aria-label="Project constraints">
-                  <span className="cs-callout-kicker">
-                    <TriangleAlert size={15} strokeWidth={2} aria-hidden="true" />
-                    Scope and constraints
-                  </span>
-                  <ul>
-                    <li>No labelled failure examples are used in training.</li>
-                    <li>
-                      Scoring runs after the fact on recorded video, not in a
-                      live stream.
-                    </li>
-                    <li>
-                      The normal pool is narrow: mostly Falcon 9 Starlink
-                      footage.
-                    </li>
-                    <li>
-                      The audio branch is feature extraction only and is not part
-                      of these results.
-                    </li>
-                  </ul>
-                </aside>
-              </div>
-
-              <div className="cs-outcome-strip">
-                <div className="cs-outcome-intro">
-                  <span className="cs-kicker">The short version</span>
-                  <p>
-                    One clear alarm, one signal that stays below its own
-                    threshold, and one miss. The page keeps all three.
-                  </p>
-                </div>
-                <div className="cs-outcome-items">
-                  <div className="cs-outcome-item cs-outcome-item--detected">
-                    <span className="cs-outcome-badge">Alarm fires</span>
-                    <strong>CRS-7</strong>
-                    <span>Peak 7.74 · threshold 2.79</span>
-                  </div>
-                  <div className="cs-outcome-item cs-outcome-item--partial">
-                    <span className="cs-outcome-badge">Signal, no alarm</span>
-                    <strong>Challenger</strong>
-                    <span>Peak 4.37 · threshold 9.67</span>
-                  </div>
-                  <div className="cs-outcome-item cs-outcome-item--missed">
-                    <span className="cs-outcome-badge">Missed</span>
-                    <strong>Antares Orb-3</strong>
-                    <span>Peak 0.85 · threshold 2.42</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="pipeline"
-          className="cs-section cs-section--bordered"
-          aria-labelledby="pipeline-title"
-        >
-          <div className="cs-container cs-section-inner">
-            <div className="cs-rail" aria-hidden="true">
-              <span className="cs-rail-index">02</span>
-              <span className="cs-rail-label">Pipeline</span>
-            </div>
-
-            <div className="cs-section-body">
-              <span className="cs-kicker">From webcast to score</span>
-              <h2 id="pipeline-title" className="cs-h2">
-                Seven stages, <em>one direction.</em>
-              </h2>
-              <p className="cs-section-lede">
-                Each stage has a concrete input, output and source file. Select a
-                node to inspect the hand-off instead of reading a vague system
-                diagram.
+          <details className="cs-artifacts">
+            <summary>
+              <span>
+                <FileText size={17} strokeWidth={1.9} aria-hidden="true" />
+                Original repository artifacts
+              </span>
+              <span>
+                03 matplotlib plots
+                <ArrowDown size={15} strokeWidth={2} aria-hidden="true" />
+              </span>
+            </summary>
+            <div className="cs-artifact-body">
+              <p className="cs-artifact-intro">
+                The plots below are the repository's original
+                white-background outputs, included for provenance rather than
+                restyled as evidence. The charts above are the same scores
+                recomputed from the tracked features and checkpoint.
               </p>
-
-              <ArchitectureExplorer />
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="model"
-          className="cs-section cs-section--bordered"
-          aria-labelledby="model-title"
-        >
-          <div className="cs-container cs-section-inner">
-            <div className="cs-rail" aria-hidden="true">
-              <span className="cs-rail-index">03</span>
-              <span className="cs-rail-label">Model</span>
-            </div>
-
-            <div className="cs-section-body">
-              <span className="cs-kicker">Temporal autoencoder</span>
-              <h2 id="model-title" className="cs-h2">
-                Learn normality. <em>Score the exception.</em>
-              </h2>
-              <p className="cs-section-lede">
-                The model sees 16-frame windows of a 33-dimensional visual
-                feature sequence. It compresses each window into a 32-dimensional
-                latent vector and reconstructs the sequence. Training rewards
-                accurate reconstruction of normal footage — and nothing else.
-              </p>
-
-              <ModelDiagram />
-
-              <div className="cs-model-grid">
-                <div className="cs-prose">
-                  <h3 className="cs-h3">Why reconstruction error?</h3>
-                  <p>
-                    A normal window should land close to the manifold of ascent
-                    behaviour the model has seen. An unusual window has no good
-                    reconstruction, so its mean squared error rises. No failure
-                    label is needed at training time, and the score is available
-                    at every sampled frame.
-                  </p>
-                  <p>
-                    Frames are covered by overlapping windows — window 16, stride
-                    4 — and each window's error is averaged back onto the frames
-                    it spans. The result is one continuous error curve per video,
-                    not one score for the whole launch.
-                  </p>
-
-                  <div className="cs-formula">
-                    <span className="cs-kicker">Alarm rule in the overlay</span>
-                    <code>threshold = 3 × p95(score of the same video)</code>
-                    <p>
-                      This is video-relative, not absolute. A noisier recording
-                      inflates its own p95, which raises its own alarm threshold.
-                    </p>
-                  </div>
-                </div>
-
-                <aside className="cs-spec-card" aria-label="Training specification">
-                  <div className="cs-spec-head">
-                    <span className="cs-kicker">Training record</span>
-                    <span className="cs-spec-tag">Final checkpoint</span>
-                  </div>
-                  <dl className="cs-spec-list">
-                    <div>
-                      <dt>Fit on</dt>
-                      <dd>10 normal videos</dd>
-                    </div>
-                    <div>
-                      <dt>Held out</dt>
-                      <dd>3 normal videos</dd>
-                    </div>
-                    <div>
-                      <dt>Pooled frames</dt>
-                      <dd>29,597 normal-footage frames</dd>
-                    </div>
-                    <div>
-                      <dt>Optimiser</dt>
-                      <dd>Adam · lr 1e-3</dd>
-                    </div>
-                    <div>
-                      <dt>Objective</dt>
-                      <dd>MSE reconstruction</dd>
-                    </div>
-                    <div>
-                      <dt>Batch</dt>
-                      <dd>256 windows</dd>
-                    </div>
-                    <div>
-                      <dt>Schedule</dt>
-                      <dd>60 epochs max · patience 8</dd>
-                    </div>
-                    <div>
-                      <dt>Feature scaling</dt>
-                      <dd>Fit on training footage only</dd>
-                    </div>
-                  </dl>
-                  <p className="cs-spec-note">
-                    The three held-out normal videos were used for validation and
-                    early stopping, so the final checkpoint is fit on the other
-                    ten.
-                  </p>
-                </aside>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="evaluation"
-          className="cs-section cs-section--bordered"
-          aria-labelledby="evaluation-title"
-        >
-          <div className="cs-container cs-section-inner">
-            <div className="cs-rail" aria-hidden="true">
-              <span className="cs-rail-index">04</span>
-              <span className="cs-rail-label">Evaluation</span>
-            </div>
-
-            <div className="cs-section-body">
-              <span className="cs-kicker">Three known failures</span>
-              <h2 id="evaluation-title" className="cs-h2">
-                The result is <em>not one number.</em>
-              </h2>
-              <p className="cs-section-lede">
-                Every curve below was recomputed from the repository's tracked
-                feature sequences and trained checkpoint at the sampled frame
-                rate. The reference line is the largest error observed on normal
-                footage: {formatScore(NORMAL_MAX)}. The pooled normal p95 is{" "}
-                {formatScore(NORMAL_P95)}.
-              </p>
-
-              <div className="cs-result-stack">
-                {resultSummaries.map((result) => (
-                  <Reveal key={result.id}>
-                    <article
-                      className={`cs-result cs-result--${result.outcome}`}
-                      aria-labelledby={`cs-result-${result.id}-title`}
+              <div className="cs-artifact-grid">
+                {ORIGINAL_PLOTS.map((plot) => (
+                  <figure className="cs-artifact" key={plot.src}>
+                    <a
+                      href={plot.src}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${plot.title} original plot`}
                     >
-                      <div className="cs-result-head">
-                        <span className="cs-result-index" aria-hidden="true">
-                          {result.number}
-                        </span>
-                        <div className="cs-result-title-wrap">
-                          <span className="cs-outcome-badge">
-                            {result.outcomeLabel}
-                          </span>
-                          <h3
-                            id={`cs-result-${result.id}-title`}
-                            className="cs-result-title"
-                          >
-                            {result.name}
-                            <span>{result.year}</span>
-                          </h3>
-                        </div>
-                        <dl className="cs-result-stats">
-                          <div>
-                            <dt>Peak</dt>
-                            <dd>{formatScore(result.peak)}</dd>
-                          </div>
-                          <div>
-                            <dt>Alarm at</dt>
-                            <dd>{formatScore(result.threshold)}</dd>
-                          </div>
-                          <div>
-                            <dt>Peak time</dt>
-                            <dd>
-                              {formatScore(result.peakTime, 1)}
-                              <span> s</span>
-                            </dd>
-                          </div>
-                        </dl>
-                      </div>
-
-                      <AnomalyChart
-                        id={`cs-chart-${result.id}`}
-                        times={CURVES[result.id].times}
-                        errors={CURVES[result.id].errors}
-                        peakTime={result.peakTime}
-                        peakError={result.peak}
-                        references={[
-                          {
-                            value: NORMAL_MAX,
-                            label: "Largest normal peak",
-                            kind: "reference",
-                          },
-                          {
-                            value: result.threshold,
-                            label: "Alarm threshold",
-                            kind: "threshold",
-                          },
-                        ]}
-                        tone={result.outcome}
-                        ariaDescription={CHART_DESCRIPTIONS[result.id]}
-                        caption={`${CHART_CAPTIONS[result.id]} Shaded area: reconstruction error. Dashed grey: ${formatScore(NORMAL_MAX)} largest normal peak. Dashed amber: ${formatScore(result.threshold)} alarm threshold.`}
+                      <img
+                        src={plot.src}
+                        alt={plot.alt}
+                        loading="lazy"
+                        decoding="async"
                       />
-
-                      <p className="cs-result-note">{result.note}</p>
-                    </article>
-                  </Reveal>
+                    </a>
+                    <figcaption>
+                      <strong>{plot.title}</strong>
+                      <span>{plot.note}</span>
+                    </figcaption>
+                  </figure>
                 ))}
               </div>
-
-              <div className="cs-compare-block">
-                <div className="cs-compare-head">
-                  <div>
-                    <span className="cs-kicker">Score scale</span>
-                    <h3 className="cs-h3">What each peak is compared against</h3>
-                  </div>
-                  <div className="cs-compare-legend" aria-hidden="true">
-                    <span className="cs-compare-legend-item">
-                      <span className="cs-legend-swatch cs-legend-swatch--line" />
-                      Peak error
-                    </span>
-                    <span className="cs-compare-legend-item">
-                      <span className="cs-legend-swatch cs-legend-swatch--threshold" />
-                      Video-relative alarm
-                    </span>
-                  </div>
-                </div>
-
-                <div className="cs-score-chart">
-                  <ScoreComparisonRow
-                    label="Largest normal peak"
-                    value={NORMAL_MAX}
-                    tone="normal"
-                    meta="Across normal footage"
-                  />
-                  {resultSummaries.map((result) => (
-                    <ScoreComparisonRow
-                      key={result.id}
-                      label={result.name}
-                      value={result.peak}
-                      threshold={result.threshold}
-                      tone={result.outcome}
-                      meta={
-                        result.outcome === "detected"
-                          ? "Alarm crossed"
-                          : result.outcome === "partial"
-                            ? "Above normal peak, below own alarm"
-                            : "Inside normal range"
-                      }
-                    />
-                  ))}
-                </div>
-
-                <p className="cs-fineprint">
-                  Rows do not share a decision boundary. Each alarm marker is
-                  three times that video's own p95 error, so a noisy recording
-                  moves its own threshold — which is exactly what happens on
-                  Challenger.
-                </p>
-              </div>
-
-              <details className="cs-artifacts">
-                <summary>
-                  <span>
-                    <FileText size={17} strokeWidth={1.9} aria-hidden="true" />
-                    Original repository artifacts
-                  </span>
-                  <span>
-                    03 matplotlib plots
-                    <ArrowDown size={15} strokeWidth={2} aria-hidden="true" />
-                  </span>
-                </summary>
-                <div className="cs-artifact-body">
-                  <p className="cs-artifact-intro">
-                    The plots below are the repository's original
-                    white-background outputs, included for provenance rather than
-                    restyled as evidence. The charts above are the same scores
-                    recomputed from the tracked features and checkpoint.
-                  </p>
-                  <div className="cs-artifact-grid">
-                    {ORIGINAL_PLOTS.map((plot) => (
-                      <figure className="cs-artifact" key={plot.src}>
-                        <a
-                          href={plot.src}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Open ${plot.title} original plot`}
-                        >
-                          <img
-                            src={plot.src}
-                            alt={plot.alt}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </a>
-                        <figcaption>
-                          <strong>{plot.title}</strong>
-                          <span>{plot.note}</span>
-                        </figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                  <a
-                    className="cs-inline-link"
-                    href={REPO_PLOTS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Browse the plot directory in the repository
-                    <ExternalLink size={14} strokeWidth={2} aria-hidden="true" />
-                  </a>
-                </div>
-              </details>
+              <a
+                className="cs-inline-link"
+                href={REPO_PLOTS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Browse the plot directory in the repository
+                <ExternalLink size={14} strokeWidth={2} aria-hidden="true" />
+              </a>
             </div>
+          </details>
+        </GlassSection>
+
+        <GlassSection id="limitations" index="05" label="Limits" bordered>
+          <span className="cs-kicker">Read the edges</span>
+          <h2 id="limitations-title" className="cs-h2">
+            What this result <em>does not prove.</em>
+          </h2>
+          <p className="cs-section-lede">
+            The honest reading matters more than the headline. These are the
+            limits documented alongside the build, not afterthoughts.
+          </p>
+
+          <div className="cs-limitations">
+            {limitations.map((limitation) => (
+              <article className="cs-limitation" key={limitation.number}>
+                <span className="cs-limitation-number" aria-hidden="true">
+                  {limitation.number}
+                </span>
+                <div>
+                  <h3>{limitation.title}</h3>
+                  <p>{limitation.body}</p>
+                </div>
+              </article>
+            ))}
           </div>
-        </section>
 
-        <section
-          id="limitations"
-          className="cs-section cs-section--bordered"
-          aria-labelledby="limitations-title"
-        >
-          <div className="cs-container cs-section-inner">
-            <div className="cs-rail" aria-hidden="true">
-              <span className="cs-rail-index">05</span>
-              <span className="cs-rail-label">Limitations</span>
-            </div>
-
-            <div className="cs-section-body">
-              <span className="cs-kicker">Read the edges</span>
-              <h2 id="limitations-title" className="cs-h2">
-                What this result <em>does not prove.</em>
-              </h2>
-              <p className="cs-section-lede">
-                The honest reading matters more than the headline. These are the
-                limits documented alongside the build, not afterthoughts.
-              </p>
-
-              <div className="cs-limitations">
-                {limitations.map((limitation) => (
-                  <article className="cs-limitation" key={limitation.number}>
-                    <span className="cs-limitation-number" aria-hidden="true">
-                      {limitation.number}
-                    </span>
-                    <div>
-                      <h3>{limitation.title}</h3>
-                      <p>{limitation.body}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-
-              <div className="cs-not-claimed">
-                <span className="cs-kicker">Not claimed</span>
-                <p>
-                  Real-time detection, flight-safety readiness, cross-vehicle
-                  generalization, or a fused video/audio result. The project is
-                  an offline anomaly-scoring study.
-                </p>
-              </div>
-            </div>
+          <div className="cs-not-claimed">
+            <span className="cs-kicker">Not claimed</span>
+            <p>
+              Real-time detection, flight-safety readiness, cross-vehicle
+              generalization, or a fused video/audio result. The project is
+              an offline anomaly-scoring study.
+            </p>
           </div>
-        </section>
+        </GlassSection>
 
         <section className="cs-closing" aria-labelledby="closing-title">
           <div className="cs-container cs-closing-inner">
@@ -746,9 +609,16 @@ export function RocketLaunchCaseStudy() {
                 <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
               </a>
             </div>
+
+            <a className="td-back-top" href="#top">
+              <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+              Back to top
+            </a>
           </div>
         </section>
       </article>
     </main>
   );
 }
+
+export default RocketLaunchCaseStudy

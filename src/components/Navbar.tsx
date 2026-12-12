@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { navigation } from "../data/links";
+import { GlassLayer } from "./liquid-glass";
 import "./Navbar.css";
 
 const NAV_ICONS: Record<string, LucideIcon> = {
@@ -294,6 +295,7 @@ export function Navbar() {
             : { type: "spring", stiffness: 260, damping: 30, mass: 0.9 }
         }
       >
+        <GlassLayer material="clear" swell={false} />
         <ul className="nav-dock-list">
           {navigation.map((item) => {
             const id = item.href.slice(1);

@@ -220,33 +220,11 @@
 }
 
 .scroll-indicator {
-  /* Uses .btn--secondary from global button system */
   min-height: 48px;
 }
 
-.scroll-indicator:hover {
-  /* Uses .btn--secondary:hover from global button system */
-}
-
-.scroll-indicator:active {
-  /* Uses .btn:active from global button system */
-}
-
-.scroll-indicator:focus-visible {
-  /* Uses .btn:focus-visible from global button system */
-}
-
-.scroll-indicator span {
-  position: relative;
-  z-index: 1;
-}
-
-.scroll-indicator .arrow-icon {
-  transition: transform var(--transition-base);
-}
-
-.scroll-indicator:hover .arrow-icon {
-  transform: translateX(4px);
+.scroll-indicator [data-glass-host] {
+  min-height: 48px;
 }
 
 .hero-social {
@@ -261,26 +239,26 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.social-glass-btn {
   width: 44px;
   height: 44px;
+  padding: 0;
+  gap: 0;
   border-radius: var(--radius-md);
-  color: var(--color-text-muted);
-  background-color: var(--glass-surface);
-  border: 1px solid var(--glass-border);
-  transition: all var(--transition-base);
 }
 
-.social-link:hover {
-  color: var(--color-accent);
-  background-color: var(--glass-surface);
-  border-color: var(--glass-border-strong);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px -4px var(--orb-glow);
+.social-glass-btn svg {
+  width: 20px;
+  height: 20px;
 }
 
-.social-link:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
+@media (max-width: 767px) {
+  .social-glass-btn {
+    width: 40px;
+    height: 40px;
+  }
 }
 
 /* --------------------------------------------------------------------------

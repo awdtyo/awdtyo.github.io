@@ -6,6 +6,7 @@ import { PerceptionField } from "./PerceptionField";
 import { profile } from "../data/profile";
 import { links } from "../data/links";
 import { staggerContainer, staggerItem, textRevealVariants } from "../animations/transitions";
+import { GlassButton } from "./liquid-glass";
 import "./Hero.css";
 
 const RESEARCH_DOMAINS = [
@@ -186,14 +187,15 @@ export function Hero() {
             </motion.div>
 
             <motion.div className="hero-actions" variants={staggerItem}>
-              <button
+              <GlassButton
                 onClick={() => scrollToSection("#projects")}
-                className="btn btn--secondary scroll-indicator"
+                className="scroll-indicator"
                 aria-label="Scroll to projects"
+                size="lg"
+                icon={<ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />}
               >
-                <span>View Work</span>
-                <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
-              </button>
+                View Work
+              </GlassButton>
             </motion.div>
 
             <motion.div className="hero-social" variants={staggerItem}>
@@ -204,7 +206,14 @@ export function Hero() {
                 className="social-link"
                 aria-label="GitHub"
               >
-                <GithubIcon size={20} strokeWidth={2} aria-hidden="true" />
+                <GlassButton
+                  material="clear"
+                  size="sm"
+                  className="social-glass-btn"
+                  aria-label="GitHub"
+                >
+                  <GithubIcon size={20} strokeWidth={2} aria-hidden="true" />
+                </GlassButton>
               </a>
               <a
                 href={links.linkedin}
@@ -213,14 +222,28 @@ export function Hero() {
                 className="social-link"
                 aria-label="LinkedIn"
               >
-                <LinkedinIcon size={20} strokeWidth={2} aria-hidden="true" />
+                <GlassButton
+                  material="clear"
+                  size="sm"
+                  className="social-glass-btn"
+                  aria-label="LinkedIn"
+                >
+                  <LinkedinIcon size={20} strokeWidth={2} aria-hidden="true" />
+                </GlassButton>
               </a>
               <a
                 href={links.email}
                 className="social-link"
                 aria-label="Email"
               >
-                <MailIcon size={20} strokeWidth={2} aria-hidden="true" />
+                <GlassButton
+                  material="clear"
+                  size="sm"
+                  className="social-glass-btn"
+                  aria-label="Email"
+                >
+                  <MailIcon size={20} strokeWidth={2} aria-hidden="true" />
+                </GlassButton>
               </a>
             </motion.div>
           </motion.div>

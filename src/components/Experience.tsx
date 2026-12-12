@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { FlaskConical, Calendar, MapPin, Building2 } from "lucide-react";
 import { experiences } from "../data/experience";
 import { fadeInUp, staggerContainer, staggerItem } from "../animations/transitions";
+import { GlassCard } from "./liquid-glass";
 import "./Experience.css";
 
 export function Experience() {
@@ -48,7 +49,7 @@ export function Experience() {
                 <span className="marker-line" />
               </div>
 
-              <div className="experience-content">
+              <GlassCard className="experience-content" material="clear">
                 <div className="experience-header">
                   <div className="experience-type">
                     <FlaskConical size={16} strokeWidth={2} aria-hidden="true" />
@@ -92,7 +93,7 @@ export function Experience() {
                     <span key={tag} className="tech-tag">{tag}</span>
                   ))}
                 </div>
-              </div>
+              </GlassCard>
             </motion.article>
           ))}
         </motion.div>

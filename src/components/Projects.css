@@ -199,11 +199,15 @@
 }
 
 .featured-action--primary {
-  /* Uses .btn--primary from global button system */
+  /* GlassButton handles its own styles */
 }
 
-.featured-action--primary:hover {
-  /* Uses .btn--primary:hover from global button system */
+.featured-action--primary [data-glass-host] {
+  /* GlassButton primary styling */
+}
+
+.featured-action--secondary [data-glass-host] {
+  /* GlassButton secondary styling */
 }
 
 .featured-action svg {
@@ -438,6 +442,14 @@
   height: 44px;
 }
 
+.index-github-link [data-glass-host] {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  gap: 0;
+  border-radius: var(--radius-md);
+}
+
 .index-github-link svg {
   width: 18px;
   height: 18px;
@@ -461,6 +473,12 @@
 }
 
 .index-case-link {
+  height: 44px;
+  padding: 0 1rem;
+  white-space: nowrap;
+}
+
+.index-case-link [data-glass-host] {
   height: 44px;
   padding: 0 1rem;
   white-space: nowrap;

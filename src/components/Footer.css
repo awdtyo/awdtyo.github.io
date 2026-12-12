@@ -44,32 +44,17 @@
   gap: 0.75rem;
 }
 
-.social-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.footer-social-btn {
   width: 40px;
   height: 40px;
+  padding: 0;
+  gap: 0;
   border-radius: var(--radius-md);
-  color: var(--color-text-muted);
-  background-color: var(--glass-surface);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--glass-border);
-  transition: all var(--transition-base);
 }
 
-.social-link:hover {
-  color: var(--color-accent);
-  border-color: var(--glass-border-strong);
-  background-color: var(--glass-surface);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px -4px var(--orb-glow);
-}
-
-.social-link:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
+.footer-social-btn svg {
+  width: 20px;
+  height: 20px;
 }
 
 .footer-divider {
@@ -104,30 +89,20 @@
   position: fixed;
   bottom: 2rem;
   right: 2rem;
+  z-index: 100;
+}
+
+.back-to-top [data-glass-host] {
   width: 48px;
   height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   border-radius: 50%;
-  background-color: var(--color-accent);
-  color: var(--color-bg);
-  border: none;
-  box-shadow: var(--shadow-lg);
-  cursor: pointer;
-  z-index: 100;
-  transition: opacity var(--transition-base), visibility var(--transition-base), transform var(--transition-fast), box-shadow var(--transition-fast);
+  padding: 0;
+  gap: 0;
 }
 
-.back-to-top:hover {
-  background-color: var(--color-accent-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 32px -6px var(--orb-glow-strong);
-}
-
-.back-to-top:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
 }
 
 @media (max-width: 768px) {
@@ -151,6 +126,9 @@
     /* Sits above the mobile dock instead of overlapping it. */
     bottom: calc(6.5rem + env(safe-area-inset-bottom));
     right: var(--container-padding);
+  }
+
+  .back-to-top [data-glass-host] {
     width: 44px;
     height: 44px;
   }

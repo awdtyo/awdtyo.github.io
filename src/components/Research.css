@@ -1,8 +1,4 @@
 .research {
-  --research-card-surface: rgba(255, 255, 255, 0.018);
-  --research-card-surface-alt: rgba(255, 255, 255, 0.024);
-  --research-card-border: rgba(180, 200, 230, 0.1);
-  --research-card-border-hover: rgba(145, 184, 242, 0.34);
   background-color: var(--color-bg);
 }
 
@@ -16,37 +12,8 @@
 }
 
 .research-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
   min-height: 11.5rem;
   padding: 1.5rem 1.5rem 1.65rem;
-  border: 1px solid var(--research-card-border);
-  border-radius: var(--radius-md);
-  background-color: var(--research-card-surface);
-  transition:
-    border-color var(--transition-base),
-    background-color var(--transition-base),
-    translate var(--transition-base);
-}
-
-.research-card:nth-child(even) {
-  background-color: var(--research-card-surface-alt);
-}
-
-.research-card:hover {
-  border-color: var(--research-card-border-hover);
-  background-color: rgba(145, 184, 242, 0.045);
-  translate: 0 -3px;
-}
-
-.research-card:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-  border-color: var(--research-card-border-hover);
-  background-color: rgba(145, 184, 242, 0.045);
-  translate: 0 -3px;
 }
 
 .research-card-number {

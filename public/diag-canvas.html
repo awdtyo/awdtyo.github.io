@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>Canvas compositing diagnostic (temporary)</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --navy: #080b12;
+        --ink: #e9eef8;
+        --muted: #9aa6b8;
+        --line: rgba(255, 255, 255, 0.14);
+        --panel: rgba(10, 15, 25, 0.82);
+        --accent: #91b8f2;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background-color: var(--navy);
+        background-image:
+          linear-gradient(45deg, #151c28 25%, transparent 25%),
+          linear-gradient(-45deg, #151c28 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #151c28 75%),
+          linear-gradient(-45deg, transparent 75%, #151c28 75%);
+        background-size: 24px 24px;
+        background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+        padding: 20px 16px 56px;
+      }
+      main { max-width: 880px; margin: 0 auto; }
+      h1 { font-size: 1.25rem; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.02em; }
+      h2 { font-size: 0.95rem; margin: 28px 0 10px; color: var(--accent); letter-spacing: 0.01em; }
+      p { margin: 0 0 10px; color: var(--muted); font-size: 0.875rem; line-height: 1.55; }
+      code { font-family: ui-monospace, monospace; font-size: 0.82em; color: #cfe0fb; }
+      .notice {
+        margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line);
+        border-radius: 10px; background: var(--panel); backdrop-filter: blur(8px);
+      }
+      .notice strong { color: var(--ink); }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      @media (max-width: 460px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+      .card {
+        border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+        padding: 10px; min-width: 0;
+      }
+      .canvas-wrap {
+        position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden;
+        border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.3);
+        background-color: #c9cfda;
+        background-image:
+          linear-gradient(45deg, #8f98a8 25%, transparent 25%),
+          linear-gradient(-45deg, #8f98a8 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #8f98a8 75%),
+          linear-gradient(-45deg, transparent 75%, #8f98a8 75%);
+        background-size: 20px 20px;
+        background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      }
+      .canvas-wrap.inner-transform { transform: translateZ(0); will-change: transform; }
+      canvas { display: block; width: 100%; height: 100%; }
+      .label { display: flex; gap: 8px; align-items: baseline; margin-bottom: 8px; }
+      .label b { font-size: 0.95rem; }
+      .label span { font-size: 0.75rem; color: var(--muted); line-height: 1.3; }
+      .readout {
+        margin-left: auto; font-family: ui-monospace, monospace; font-size: 0.7rem;
+        color: var(--muted); white-space: nowrap;
+      }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+      button, a.button {
+        appearance: none; border: 1px solid var(--line); background: rgba(145, 184, 242, 0.12);
+        color: var(--ink); font: inherit; font-size: 0.82rem; padding: 9px 13px;
+        border-radius: 8px; text-decoration: none; cursor: pointer;
+      }
+      #report {
+        white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+        font-family: ui-monospace, monospace; font-size: 0.72rem; line-height: 1.55;
+        background: rgba(4, 7, 12, 0.9); border: 1px solid var(--line);
+        border-radius: 10px; padding: 12px; margin: 12px 0 0; color: #c7d3e6;
+        user-select: text;
+      }
+      .legend { font-size: 0.78rem; color: var(--muted); margin: 0; padding-left: 18px; }
+      .legend li { margin: 4px 0; }
+      .navy-strip {
+        margin-top: 14px; border-radius: 12px; padding: 14px; background: var(--navy);
+        border: 1px solid var(--line); display: flex; align-items: center; gap: 14px;
+        flex-wrap: wrap;
+      }
+      .navy-strip .swatch { width: 72px; height: 72px; }
+      .navy-strip p { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Canvas compositing diagnostic</h1>
+      <p>
+        Temporary test page. Each canvas draws only a semi-transparent red circle and never
+        paints its background. The checkerboard must show through every transparent area.
+        A solid black square means that canvas's alpha was discarded during compositing.
+      </p>
+
+      <div class="notice">
+        <p style="margin:0 0 6px"><strong>How to read it</strong></p>
+        <ul class="legend">
+          <li><b>A black, B transparent</b> → the low-latency <code>desynchronized</code> 2D path is discarding alpha. This is the current orb configuration.</li>
+          <li><b>A and B both black</b> → canvas/context transparency itself, not the low-latency hint.</li>
+          <li><b>B black but D transparent</b> → a composited/transformed ancestor is involved.</li>
+          <li><b>E black</b> → WebGL alpha/premultiplied-alpha compositing (the orb does not use WebGL).</li>
+          <li><b>All black</b> → page-level or GPU-wide compositing, not this canvas.</li>
+        </ul>
+      </div>
+
+      <h2>Canvas 2D (the orb's renderer)</h2>
+      <div class="grid" id="grid2d"></div>
+
+      <h2>WebGL (comparison only)</h2>
+      <div class="grid" id="gridgl"></div>
+
+      <h2>On the real page background</h2>
+      <div class="navy-strip">
+        <canvas id="navy" class="swatch" width="144" height="144" aria-label="2D transparent circle over the real page navy"></canvas>
+        <p>
+          Same 2D context over <code>#080B12</code>, the homepage background. A black or
+          lighter rectangle here would confirm the square seen on the phone.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <button id="pause" type="button">Pause animation</button>
+        <button id="reload" type="button">Reload</button>
+        <a class="button" href="/">Open homepage</a>
+      </div>
+
+      <h2>Report</h2>
+      <pre id="report">collecting…</pre>
+    </main>
+
+    <script>
+      (() => {
+        const params = new URLSearchParams(location.search);
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const animate = params.get("static") !== "1" && !reduced;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+
+        const grid2d = document.getElementById("grid2d");
+        const gridgl = document.getElementById("gridgl");
+        const readouts = [];
+        const drawFns = [];
+        let paused = false;
+
+        function makeCard(host, id, title, subtitle) {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML =
+            '<div class="label"><b>' + id + "</b><span>" + title +
+            '</span><span class="readout" data-readout="' + id + '">–</span></div>' +
+            '<div class="canvas-wrap' + (title.indexOf("transformed") >= 0 ? " inner-transform" : "") +
+            '"><canvas></canvas></div>';
+          host.appendChild(card);
+          return card.querySelector("canvas");
+        }
+
+        function sizeCanvas(canvas) {
+          const rect = canvas.getBoundingClientRect();
+          const css = Math.max(1, rect.width);
+          const backing = Math.max(1, Math.round(css * dpr));
+          if (canvas.width !== backing || canvas.height !== backing) {
+            canvas.width = backing;
+            canvas.height = backing;
+          }
+          return { css, backing, scale: backing / css };
+        }
+
+        // ---- Canvas 2D variants -------------------------------------------------
+        function add2d(id, title, subtitle, opts) {
+          const canvas = makeCard(grid2d, id, title, subtitle);
+          const ctx = canvas.getContext("2d", opts);
+          if (!ctx) return;
+          const attrs = ctx.getContextAttributes();
+          const card = canvas.closest(".card");
+          const readout = card.querySelector('[data-readout="' + id + '"]');
+          readout.textContent = attrs.desynchronized ? "desync: on" : "desync: off";
+          readouts.push({ id, kind: "2d", attrs });
+
+          let size = { css: 1, scale: 1 };
+          const measure = () => {
+            size = sizeCanvas(canvas);
+            ctx.setTransform(size.scale, 0, 0, size.scale, 0, 0);
+          };
+          measure();
+          new ResizeObserver(measure).observe(canvas);
+
+          drawFns.push((t) => {
+            const w = size.css;
+            ctx.setTransform(size.scale, 0, 0, size.scale, 0, 0);
+            ctx.clearRect(0, 0, w, w);
+            const cx = w / 2 + Math.sin(t * 1.1) * w * 0.08;
+            const cy = w / 2 + Math.cos(t * 0.9) * w * 0.08;
+            const r = w * 0.3 * (0.92 + 0.08 * Math.sin(t * 1.7));
+            ctx.fillStyle = "rgba(255, 42, 42, 0.55)";
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        add2d(
+          "A",
+          "2D · <code>alpha:true</code> + <code>desynchronized:true</code>",
+          "— exact current orb config",
+          { alpha: true, desynchronized: true },
+        );
+        add2d(
+          "B",
+          "2D · <code>alpha:true</code>, no low-latency hint",
+          "— proposed fix",
+          { alpha: true },
+        );
+        add2d(
+          "C",
+          "2D · desynchronized inside a transformed wrapper",
+          "— composited-ancestor test",
+          { alpha: true, desynchronized: true },
+        );
+        add2d(
+          "D",
+          "2D · normal inside a transformed wrapper",
+          "— parent-element control",
+          { alpha: true },
+        );
+
+        // ---- WebGL variants -----------------------------------------------------
+        const VS = "attribute vec2 p; varying vec2 v; void main(){ v = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }";
+        const FS = "precision mediump float; varying vec2 v; uniform float uScale; void main(){ vec2 q = (v - 0.5) * 2.0; float d = length(q); float a = smoothstep(0.30, 0.27, d) * 0.55; gl_FragColor = vec4(a, 0.0, 0.0, a); }";
+
+        function addGL(id, title, subtitle, opts, premultiplied) {
+          const canvas = makeCard(gridgl, id, title, subtitle);
+          const gl = canvas.getContext("webgl", opts) || canvas.getContext("experimental-webgl", opts);
+          if (!gl) {
+            canvas.closest(".card").querySelector('[data-readout="' + id + '"]').textContent = "no WebGL";
+            return;
+          }
+          const attrs = gl.getContextAttributes();
+          const card = canvas.closest(".card");
+          const readout = card.querySelector('[data-readout="' + id + '"]');
+
+          let renderer = "unknown";
+          const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+          if (dbg) renderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL);
+          readout.textContent = attrs.alpha ? "alpha: on" : "alpha: off";
+          readouts.push({
+            id,
+            kind: "webgl",
+            attrs,
+            premultiplied: premultiplied,
+            renderer,
+          });
+
+          const compile = (type, src) => {
+            const sh = gl.createShader(type);
+            gl.shaderSource(sh, src);
+            gl.compileShader(sh);
+            return sh;
+          };
+          const prog = gl.createProgram();
+          gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+          gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+          gl.linkProgram(prog);
+          gl.useProgram(prog);
+          const buf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+          const loc = gl.getAttribLocation(prog, "p");
+          gl.enableVertexAttribArray(loc);
+          gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+          let size = { css: 1 };
+          const measure = () => {
+            size = sizeCanvas(canvas);
+          };
+          measure();
+          new ResizeObserver(measure).observe(canvas);
+
+          drawFns.push((t) => {
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            gl.clearColor(0, 0, 0, 0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            // Premultiplied output is already in FS; flip blending for the control.
+            if (!premultiplied) {
+              gl.enable(gl.BLEND);
+              gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            } else {
+              gl.disable(gl.BLEND);
+            }
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+          });
+        }
+
+        addGL(
+          "E",
+          "WebGL · <code>alpha:true</code> + <code>premultipliedAlpha:true</code>",
+          "— WebGL transparency control",
+          { alpha: true, premultipliedAlpha: true, antialias: true },
+          true,
+        );
+        addGL(
+          "F",
+          "WebGL · <code>alpha:false</code>",
+          "— expected opaque black square",
+          { alpha: false, antialias: true },
+          true,
+        );
+
+        // ---- Navy strip ---------------------------------------------------------
+        (() => {
+          const canvas = document.getElementById("navy");
+          const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
+          if (!ctx) return;
+          const dpr2 = Math.min(window.devicePixelRatio || 1, 1.75);
+          canvas.width = Math.round(72 * dpr2);
+          canvas.height = Math.round(72 * dpr2);
+          ctx.setTransform(dpr2, 0, 0, dpr2, 0, 0);
+          drawFns.push((t) => {
+            ctx.clearRect(0, 0, 72, 72);
+            ctx.fillStyle = "rgba(255, 42, 42, 0.55)";
+            ctx.beginPath();
+            ctx.arc(36 + Math.sin(t * 1.1) * 5, 36, 21, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        })();
+
+        // ---- Loop / report ------------------------------------------------------
+        let start = performance.now();
+        let elapsed = 0;
+        function frame(now) {
+          if (paused) return;
+          elapsed = (now - start) / 1000;
+          for (const draw of drawFns) draw(elapsed);
+          requestAnimationFrame(frame);
+        }
+        for (const draw of drawFns) draw(0.6);
+        if (animate) requestAnimationFrame(frame);
+
+        document.getElementById("pause").addEventListener("click", (event) => {
+          paused = !paused;
+          event.currentTarget.textContent = paused ? "Resume animation" : "Pause animation";
+          if (!paused) {
+            start = performance.now() - elapsed * 1000;
+            requestAnimationFrame(frame);
+          }
+        });
+        document.getElementById("reload").addEventListener("click", () => location.reload());
+
+        const lines = [];
+        lines.push("UA: " + navigator.userAgent);
+        lines.push(
+          "platform=" + navigator.platform +
+          "  dpr=" + (window.devicePixelRatio || 1) +
+          "  cappedDpr=" + dpr +
+          "  screen=" + screen.width + "x" + screen.height +
+          "  viewport=" + innerWidth + "x" + innerHeight,
+        );
+        lines.push(
+          "reducedMotion=" + reduced +
+          "  forcedColors=" + matchMedia("(forced-colors: active)").matches +
+          "  darkScheme=" + matchMedia("(prefers-color-scheme: dark)").matches +
+          "  coarsePointer=" + matchMedia("(pointer: coarse)").matches,
+        );
+        lines.push("animated=" + animate + "  (append ?static=1 to freeze)");
+        lines.push("");
+        for (const entry of readouts) {
+          if (entry.kind === "2d") {
+            const a = entry.attrs;
+            lines.push(
+              entry.id + " 2D: alpha=" + a.alpha +
+              " desynchronized=" + a.desynchronized +
+              " willReadFrequently=" + a.willReadFrequently,
+            );
+          } else {
+            const a = entry.attrs;
+            lines.push(
+              entry.id + " WebGL: alpha=" + a.alpha +
+              " premultipliedAlpha=" + entry.premultiplied +
+              " antialias=" + a.antialias +
+              " renderer=" + entry.renderer,
+            );
+          }
+        }
+        lines.push("");
+        for (const canvas of document.querySelectorAll("canvas")) {
+          const r = canvas.getBoundingClientRect();
+          lines.push(
+            (canvas.closest(".card")?.querySelector("b")?.textContent || "navy") +
+            ": css=" + r.width.toFixed(1) + "x" + r.height.toFixed(1) +
+            " backing=" + canvas.width + "x" + canvas.height,
+          );
+        }
+        lines.push("");
+        lines.push("pageBackground=" + getComputedStyle(document.body).backgroundColor);
+        lines.push("time=" + new Date().toISOString());
+        document.getElementById("report").textContent = lines.join("\n");
+      })();
+    </script>
+  </body>
+</html>

@@ -5,6 +5,7 @@ import { GithubIcon, LinkedinIcon, MailIcon } from "./SocialIcons";
 import { profile } from "../data/profile";
 import { links } from "../data/links";
 import { fadeInUp, staggerContainer, staggerItem } from "../animations/transitions";
+import { GlassButton, GlassCard } from "./liquid-glass";
 import "./Contact.css";
 
 function validateEmail(email: string): boolean {
@@ -190,12 +191,13 @@ export function Contact() {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <form
-              ref={formRef}
-              className="contact-form"
-              onSubmit={handleSubmit}
-              noValidate
-            >
+            <GlassCard className="contact-form-wrapper-card" material="clear">
+              <form
+                ref={formRef}
+                className="contact-form"
+                onSubmit={handleSubmit}
+                noValidate
+              >
               {status === "success" && (
                 <motion.div
                   className="form-status success"
@@ -333,31 +335,28 @@ export function Contact() {
                     aria-hidden="true"
                   />
 
-                  <button
-                    type="submit"
-                    className="btn btn--primary form-submit"
-                    disabled={status === "loading"}
-                    aria-busy={status === "loading"}
-                  >
-                    {status === "loading" ? (
-                      <>
+                    <GlassButton
+                      type="submit"
+                      className="form-submit"
+                      disabled={status === "loading"}
+                      aria-busy={status === "loading"}
+                      size="lg"
+                      icon={status === "loading" ? (
                         <Loader2 size={18} strokeWidth={2.5} className="spinner" aria-hidden="true" />
-                        <span>Sending...</span>
-                      </>
-                    ) : (
-                      <>
+                      ) : (
                         <Send size={18} strokeWidth={2.5} aria-hidden="true" />
-                        <span>Send Message</span>
-                      </>
-                    )}
-                  </button>
+                      )}
+                    >
+                      {status === "loading" ? "Sending..." : "Send Message"}
+                    </GlassButton>
                 </>
               )}
 
-              <p className="form-note">
-                Or email directly at <a href={links.email}>{profile.email}</a>
-              </p>
-            </form>
+                <p className="form-note">
+                  Or email directly at <a href={links.email}>{profile.email}</a>
+                </p>
+              </form>
+            </GlassCard>
           </motion.div>
         </motion.div>
       </div>

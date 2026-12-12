@@ -5,6 +5,7 @@ import { projects } from "../data/projects";
 import { ProjectVisual } from "./ProjectVisual";
 import { fadeInUp, staggerContainer, staggerItem, slideInLeft } from "../animations/transitions";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { GlassButton } from "./liquid-glass";
 import "./Projects.css";
 
 const featuredProject = projects[0];
@@ -85,25 +86,34 @@ export function Projects() {
               </div>
               <div className="featured-actions">
                 {featuredProject.caseStudyUrl && (
-                  <a
-                    href={featuredProject.caseStudyUrl}
-                    className="btn btn--primary featured-action featured-action--primary"
+                  <GlassButton
+                    asChild
+                    className="featured-action featured-action--primary"
+                    size="md"
+                    icon={<ArrowRight size={16} strokeWidth={2} aria-hidden="true" />}
                   >
-                    <span>Read the case study</span>
-                    <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-                  </a>
+                    <a href={featuredProject.caseStudyUrl}>Read the case study</a>
+                  </GlassButton>
                 )}
-                <a
-                  href={featuredProject.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn--secondary featured-action featured-action--secondary"
-                  aria-label={`View ${featuredProject.title} on GitHub`}
+                <GlassButton
+                  asChild
+                  className="featured-action featured-action--secondary"
+                  size="md"
+                  material="clear"
+                  icon={<>
+                    <Code size={17} strokeWidth={2} aria-hidden="true" />
+                    <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+                  </>}
                 >
-                  <Code size={17} strokeWidth={2} aria-hidden="true" />
-                  <span>View on GitHub</span>
-                  <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
-                </a>
+                  <a
+                    href={featuredProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${featuredProject.title} on GitHub`}
+                  >
+                    View on GitHub
+                  </a>
+                </GlassButton>
               </div>
             </div>
           </motion.div>
@@ -165,24 +175,33 @@ export function Projects() {
                     </div>
                   </div>
                   <div className="index-actions">
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn--icon index-github-link"
-                      aria-label={`View ${project.title} on GitHub`}
+                    <GlassButton
+                      asChild
+                      className="index-github-link"
+                      size="sm"
+                      material="clear"
                     >
-                      <Code size={16} strokeWidth={2} aria-hidden="true" />
-                    </a>
-                    {project.caseStudyUrl ? (
                       <a
-                        href={project.caseStudyUrl}
-                        className="btn btn--secondary index-case-link"
-                        aria-label={`Read the ${project.title} case study`}
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${project.title} on GitHub`}
                       >
-                        <span>Case study</span>
-                        <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+                        <Code size={16} strokeWidth={2} aria-hidden="true" />
                       </a>
+                    </GlassButton>
+                    {project.caseStudyUrl ? (
+                      <GlassButton
+                        asChild
+                        className="index-case-link"
+                        size="sm"
+                        material="clear"
+                        icon={<ArrowRight size={14} strokeWidth={2} aria-hidden="true" />}
+                      >
+                        <a href={project.caseStudyUrl} aria-label={`Read the ${project.title} case study`}>
+                          Case study
+                        </a>
+                      </GlassButton>
                     ) : (
                       <ArrowUpRight
                         size={18}
