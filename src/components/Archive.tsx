@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { ArrowLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import {
   archiveEntries,
   archiveCategories,
@@ -8,11 +8,8 @@ import {
   type ArchiveEntry,
   type ArchiveCategoryId,
 } from "../data/archive";
-import { GlassLayer, GlassStyles, type GlassMaterial } from "./liquid-glass";
-import { GlassButton } from "./liquid-glass";
+import { GlassLayer, GlassStyles } from "./liquid-glass";
 import "./Archive.css";
-
-const CATEGORY_ORDER: ArchiveCategoryId[] = ["all", "books", "films", "series"];
 
 function ArchiveArtwork({
   entry,
@@ -28,16 +25,15 @@ function ArchiveArtwork({
   const prefersReducedMotion = useReducedMotion();
   const imgRef = useRef<HTMLImageElement>(null);
   const [imageError, setImageError] = useState(false);
-  const [imageLoaded, setImageLoaded] = useState(false);
 
   useEffect(() => {
     const img = imgRef.current;
     if (img && img.complete) {
-      setImageLoaded(true);
+      // Image already loaded
     }
   }, []);
 
-  const handleLoad = () => setImageLoaded(true);
+  const handleLoad = () => {};
   const handleError = () => setImageError(true);
 
   const aspectRatio = entry.category === "books" ? "2 / 3" : "2 / 3";
@@ -54,14 +50,13 @@ function ArchiveArtwork({
           onClick();
         }
       }}
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
-      animate={prefersReducedMotion ? false : { opacity: 1, y: 0 }}
+      initial={prefersReducedMotion ? undefined : { opacity: 0, y: 30 }}
+      animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
       transition={{
         duration: 0.4,
         delay: prefersReducedMotion ? 0 : index * 0.05,
         ease: [0.4, 0, 0.2, 1],
       }}
-      style={{ "--card-index": index }}
     >
       <div className="archive-card-inner" data-glass-host>
         <GlassLayer
@@ -163,9 +158,9 @@ function CategoryFilters({
             {activeCategory === category.id && (
               <motion.span
                 className="filter-indicator"
-                initial={prefersReducedMotion ? false : { scaleX: 0 }}
-                animate={prefersReducedMotion ? false : { scaleX: 1 }}
-                exit={prefersReducedMotion ? false : { scaleX: 0 }}
+                initial={prefersReducedMotion ? undefined : { scaleX: 0 }}
+                animate={prefersReducedMotion ? undefined : { scaleX: 1 }}
+                exit={prefersReducedMotion ? undefined : { scaleX: 0 }}
                 transition={{
                   type: "spring",
                   stiffness: 500,
@@ -244,17 +239,17 @@ export function Archive() {
         />
 
         <AnimatePresence mode="wait">
-          <motion.div
-            key={activeCategory}
-            className="archive-grid"
-            ref={gridRef}
-            role="list"
-            aria-label={`${activeCategory.charAt(0).toUpperCase() + activeCategory.slice(1)} collection`}
-            initial={prefersReducedMotion ? false : { opacity: 0 }}
-            animate={prefersReducedMotion ? false : { opacity: 1 }}
-            exit={prefersReducedMotion ? false : { opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-          >
+            <motion.div
+              key={activeCategory}
+              className="archive-grid"
+              ref={gridRef}
+              role="list"
+              aria-label={`${activeCategory.charAt(0).toUpperCase() + activeCategory.slice(1)} collection`}
+              initial={prefersReducedMotion ? undefined : { opacity: 0 }}
+              animate={prefersReducedMotion ? undefined : { opacity: 1 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+            >
             {filteredEntries.map((entry, index) => (
               <ArchiveArtwork
                 key={entry.id}
