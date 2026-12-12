@@ -1,0 +1,671 @@
+/* ==========================================================================
+   Archive Page — Cover-first Gallery with Liquid Glass
+   ========================================================================== */
+
+.archive {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: calc(72px + 2rem);
+  padding-bottom: 4rem;
+  position: relative;
+}
+
+.archive::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, var(--orb-glow) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, var(--orb-glow) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.archive .container-custom {
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Header & Back Navigation
+   -------------------------------------------------------------------------- */
+
+.archive-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  padding-top: 1rem;
+}
+
+.archive-back {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem 0.625rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition:
+    color var(--transition-base),
+    transform var(--transition-base);
+  flex-shrink: 0;
+}
+
+.archive-back:hover {
+  color: var(--color-accent);
+  transform: translateX(-4px);
+}
+
+.archive-back:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.back-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.archive-back svg {
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.archive-back:hover svg {
+  transform: translateX(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   Introduction
+   -------------------------------------------------------------------------- */
+
+.archive-intro {
+  flex: 1;
+  min-width: 0;
+}
+
+.archive-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.archive-subtitle {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-muted);
+  max-width: 55ch;
+}
+
+/* --------------------------------------------------------------------------
+   Category Filters — Liquid Glass Segmented Control
+   -------------------------------------------------------------------------- */
+
+.archive-filters {
+  position: relative;
+  display: inline-flex;
+  margin-bottom: 3rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.filters-inner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.filter-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  height: 48px;
+  padding: 0 1.25rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color var(--transition-base);
+  white-space: nowrap;
+}
+
+.filter-btn:hover {
+  color: var(--color-text);
+}
+
+.filter-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+
+.filter-btn.is-active {
+  color: var(--color-accent);
+}
+
+.filter-btn-text {
+  position: relative;
+  z-index: 1;
+}
+
+.filter-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  border-radius: 2px 2px 0 0;
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   Archive Grid — Cover-first Gallery
+   -------------------------------------------------------------------------- */
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.archive-card {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.archive-card-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-bg-elevated);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.archive-card:hover .archive-card-inner {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.archive-card:focus-visible .archive-card-inner {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Artwork Wrapper — maintains aspect ratio */
+.artwork-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-border);
+}
+
+.artwork-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition:
+    transform var(--transition-slower) cubic-bezier(0.4, 0, 0.2, 1),
+    filter var(--transition-base);
+}
+
+.archive-card:hover .artwork-image {
+  transform: scale(1.03);
+  filter: saturate(1.1);
+}
+
+/* Fallback for failed images */
+.artwork-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  background:
+    linear-gradient(
+      135deg,
+      var(--color-bg-elevated) 0%,
+      var(--color-border) 100%
+    );
+  color: var(--color-text-subtle);
+}
+
+.fallback-category {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs-tight);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  opacity: 0.7;
+}
+
+.fallback-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-muted);
+}
+
+/* Card Content — Title, Creator, Category */
+.archive-card-content {
+  padding: 1rem 1.125rem 1.125rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-height: 84px;
+}
+
+.archive-card-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.7em;
+}
+
+.archive-card-creator {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--color-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.archive-card-category {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs-tight);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  opacity: 0.7;
+}
+
+/* Empty state */
+.archive-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-text-subtle);
+  font-size: var(--text-body);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+
+/* Tablet: 3-4 columns */
+@media (min-width: 640px) {
+  .archive-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.375rem;
+  }
+
+  .filter-btn {
+    min-width: 104px;
+    height: 52px;
+    padding: 0 1.5rem;
+    font-size: var(--text-sm);
+  }
+}
+
+@media (min-width: 768px) {
+  .archive {
+    padding-top: calc(72px + 3rem);
+    padding-bottom: 5rem;
+  }
+
+  .archive-header {
+    gap: 2rem;
+    margin-bottom: 3rem;
+    padding-top: 1.5rem;
+  }
+
+  .archive-title {
+    font-size: clamp(2.25rem, 4vw, 3.75rem);
+  }
+
+  .archive-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .archive-card-content {
+    padding: 1.125rem 1.25rem 1.25rem;
+    min-height: 92px;
+  }
+
+  .archive-card-title {
+    font-size: var(--text-sm);
+    min-height: 2.7em;
+  }
+}
+
+/* Desktop: 5 columns */
+@media (min-width: 1024px) {
+  .archive {
+    padding-top: calc(72px + 4rem);
+    padding-bottom: 6rem;
+  }
+
+  .archive-header {
+    margin-bottom: 3.5rem;
+  }
+
+  .archive-title {
+    font-size: clamp(2.5rem, 3.5vw, 4rem);
+  }
+
+  .archive-subtitle {
+    font-size: clamp(1rem, 1.1vw, 1.125rem);
+  }
+
+  .archive-filters {
+    margin-bottom: 3.5rem;
+  }
+
+  .filter-btn {
+    min-width: 112px;
+    height: 56px;
+    padding: 0 1.75rem;
+    font-size: var(--text-body);
+  }
+
+  .archive-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+  }
+
+  .archive-card-content {
+    padding: 1.125rem 1.25rem 1.25rem;
+    min-height: 96px;
+  }
+
+  .archive-card-title {
+    font-size: var(--text-sm);
+  }
+}
+
+@media (min-width: 1280px) {
+  .archive-grid {
+    gap: 1.75rem;
+  }
+
+  .archive-card-content {
+    padding: 1.25rem 1.375rem 1.375rem;
+    min-height: 100px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .archive-grid {
+    gap: 2rem;
+  }
+}
+
+/* Mobile: 2 columns, compact */
+@media (max-width: 639px) {
+  .archive {
+    padding-top: calc(72px + 1.5rem);
+    padding-bottom: 3rem;
+  }
+
+  .archive-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-top: 0.5rem;
+  }
+
+  .archive-back {
+    align-self: flex-start;
+    padding: 0.5rem 0.875rem 0.5rem 1rem;
+    font-size: var(--text-xs);
+  }
+
+  .archive-title {
+    font-size: clamp(1.75rem, 5.5vw, 2.5rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .archive-subtitle {
+    font-size: var(--text-sm);
+  }
+
+  .archive-filters {
+    width: 100%;
+    margin-bottom: 2rem;
+  }
+
+  .filters-inner {
+    width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .filters-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex-shrink: 0;
+    min-width: 88px;
+    height: 44px;
+    padding: 0 1rem;
+    font-size: var(--text-xs);
+    scroll-snap-align: start;
+  }
+
+  .archive-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .archive-card-content {
+    padding: 0.875rem 1rem 1rem;
+    min-height: 76px;
+    gap: 0.25rem;
+  }
+
+  .archive-card-title {
+    font-size: var(--text-xs);
+    line-height: 1.3;
+    min-height: 2.6em;
+  }
+
+  .archive-card-creator {
+    font-size: 0.6875rem;
+  }
+
+  .archive-card-category {
+    font-size: 0.625rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .archive-grid {
+    gap: 0.875rem;
+  }
+
+  .filter-btn {
+    min-width: 80px;
+    padding: 0 0.75rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced Motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .archive::before {
+    display: none;
+  }
+
+  .archive-card-inner,
+  .artwork-image,
+  .filter-btn,
+  .archive-back {
+    transition: none !important;
+  }
+
+  .archive-card:hover .archive-card-inner {
+    transform: none;
+  }
+
+  .archive-card:hover .artwork-image {
+    transform: none;
+    filter: none;
+  }
+
+  .archive-back:hover {
+    transform: none;
+  }
+
+  .filter-indicator {
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Focus Visible Enhancements
+   -------------------------------------------------------------------------- */
+
+.archive-card:focus-visible {
+  z-index: 10;
+}
+
+.archive-card:focus-visible .archive-card-inner {
+  box-shadow:
+    var(--shadow-xl),
+    0 0 0 3px var(--color-focus);
+}
+
+/* --------------------------------------------------------------------------
+   High Contrast Mode Support
+   -------------------------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .archive-filters,
+  .archive-back,
+  .archive-card-inner {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+  }
+
+  .filter-btn.is-active {
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .filter-indicator {
+    background: HighlightText;
+  }
+
+  .archive-card-category {
+    color: Highlight;
+  }
+
+  .fallback-category {
+    color: Highlight;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Print Styles
+   -------------------------------------------------------------------------- */
+
+@media print {
+  .archive {
+    min-height: auto;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .archive::before,
+  .archive-back,
+  .archive-filters {
+    display: none !important;
+  }
+
+  .archive-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 1rem !important;
+  }
+
+  .archive-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .archive-card-inner {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+
+  .artwork-image {
+    filter: none !important;
+  }
+}

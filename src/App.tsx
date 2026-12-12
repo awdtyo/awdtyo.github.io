@@ -8,6 +8,7 @@ import { Stack } from "./components/Stack";
 import { Education } from "./components/Education";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
+import { Archive } from "./components/Archive";
 import { RocketLaunchCaseStudy } from "./case-studies/rocket-launch/RocketLaunchCaseStudy";
 import { CASE_STUDY_PATH } from "./case-studies/rocket-launch/content";
 import { SatQueryCaseStudy } from "./case-studies/satquery/SatQueryCaseStudy";
@@ -19,6 +20,8 @@ import { CASE_STUDY_PATH as MOONKNIGHT_PATH } from "./case-studies/moonknight/co
 import { ArgusCaseStudy } from "./case-studies/argus/ArgusCaseStudy";
 import { CASE_STUDY_PATH as ARGUS_PATH } from "./case-studies/argus/content";
 
+const ARCHIVE_PATH = "/archive";
+
 function normalizePath(pathname: string): string {
   const trimmed = pathname.replace(/\/+$/, "");
   return trimmed || "/";
@@ -26,6 +29,7 @@ function normalizePath(pathname: string): string {
 
 function App() {
   const path = normalizePath(window.location.pathname);
+  const isArchive = path === ARCHIVE_PATH;
   const isRocketCaseStudy = path === CASE_STUDY_PATH;
   const isSatQueryCaseStudy = path === SATQUERY_PATH;
   const isTinyDiffusionCaseStudy = path === TINYDIFFUSION_PATH;
@@ -39,7 +43,7 @@ function App() {
     isArgusCaseStudy;
 
   useEffect(() => {
-    if (isCaseStudy || !window.location.hash) return;
+    if (isCaseStudy || isArchive || !window.location.hash) return;
 
     let frame = 0;
     const id = decodeURIComponent(window.location.hash.slice(1));
@@ -52,7 +56,16 @@ function App() {
     });
 
     return () => window.cancelAnimationFrame(frame);
-  }, [isCaseStudy]);
+  }, [isCaseStudy, isArchive]);
+
+  if (isArchive) {
+    return (
+      <>
+        <Archive />
+        <Footer />
+      </>
+    );
+  }
 
   if (isRocketCaseStudy) {
     return (

@@ -136,6 +136,7 @@
   top: 0;
   left: 0;
   z-index: 0;
+  box-sizing: border-box;
   border-radius: var(--dock-item-radius);
   background-color: rgba(145, 184, 242, 0.12);
   border: 1px solid rgba(145, 184, 242, 0.2);

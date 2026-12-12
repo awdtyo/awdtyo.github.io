@@ -332,15 +332,17 @@
 
         // ---- Loop / report ------------------------------------------------------
         let start = performance.now();
-        let elapsed = 0;
+        let elapsed = 0.6;
         function frame(now) {
           if (paused) return;
-          elapsed = (now - start) / 1000;
+          if (animate) elapsed = (now - start) / 1000;
           for (const draw of drawFns) draw(elapsed);
           requestAnimationFrame(frame);
         }
-        for (const draw of drawFns) draw(0.6);
-        if (animate) requestAnimationFrame(frame);
+        // Keep repainting even when frozen: a late ResizeObserver measurement
+        // clears the backing store, and the device comparison must never show
+        // an empty canvas.
+        requestAnimationFrame(frame);
 
         document.getElementById("pause").addEventListener("click", (event) => {
           paused = !paused;

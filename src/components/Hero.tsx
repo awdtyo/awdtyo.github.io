@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { useState, useEffect, useRef, useCallback } from "react";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, MapPin, BookOpen } from "lucide-react";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./SocialIcons";
 import { PerceptionField } from "./PerceptionField";
 import { profile } from "../data/profile";
@@ -9,21 +9,22 @@ import { staggerContainer, staggerItem, textRevealVariants } from "../animations
 import { GlassButton } from "./liquid-glass";
 import "./Hero.css";
 
-const RESEARCH_DOMAINS = [
-  "Computer Vision",
-  "Deep Neural Nets",
-  "Video Understanding",
-  "Medical Image Processing",
-  "Edge AI and TinyML",
+const ROTATING_PHRASES = [
+  "Vision Systems.",
+  "Research Tools.",
+  "AI at the Edge.",
+  "Medical Imaging Systems.",
+  "VideoQA Systems.",
+  "Autonomous Agents.",
 ];
 
-const STATIC_PREFIX = "I build ";
+const STATIC_PREFIX = "I create ";
 
 function RotatingTypedLine({ speed = 70, pauseDuration = 1400, deleteSpeed = 40 }: { speed?: number; pauseDuration?: number; deleteSpeed?: number }) {
   const [displayText, setDisplayText] = useState("");
   const [showCursor, setShowCursor] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const [domainIndex, setDomainIndex] = useState(0);
+  const [phraseIndex, setPhraseIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [isPausing, setIsPausing] = useState(false);
 
@@ -33,21 +34,23 @@ function RotatingTypedLine({ speed = 70, pauseDuration = 1400, deleteSpeed = 40 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     setPrefersReducedMotion(mediaQuery.matches);
-    return () => {};
+    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    mediaQuery.addEventListener("change", handler);
+    return () => mediaQuery.removeEventListener("change", handler);
   }, []);
 
   const typeNextCharRef = useRef<() => void>(() => {});
   
   const typeNextChar = useCallback(() => {
-    const currentDomain = RESEARCH_DOMAINS[domainIndex];
+    const currentPhrase = ROTATING_PHRASES[phraseIndex];
     
     if (isDeleting) {
       if (displayText.length > 0) {
-        setDisplayText(currentDomain.slice(0, displayText.length - 1));
+        setDisplayText(currentPhrase.slice(0, displayText.length - 1));
         timeoutRef.current = setTimeout(() => typeNextCharRef.current(), deleteSpeed);
       } else {
         setIsDeleting(false);
-        setDomainIndex((prev) => (prev + 1) % RESEARCH_DOMAINS.length);
+        setPhraseIndex((prev) => (prev + 1) % ROTATING_PHRASES.length);
         timeoutRef.current = setTimeout(() => typeNextCharRef.current(), speed);
       }
     } else if (isPausing) {
@@ -55,15 +58,15 @@ function RotatingTypedLine({ speed = 70, pauseDuration = 1400, deleteSpeed = 40 
       setIsDeleting(true);
       timeoutRef.current = setTimeout(() => typeNextCharRef.current(), deleteSpeed);
     } else {
-      if (displayText.length < currentDomain.length) {
-        setDisplayText(currentDomain.slice(0, displayText.length + 1));
+      if (displayText.length < currentPhrase.length) {
+        setDisplayText(currentPhrase.slice(0, displayText.length + 1));
         timeoutRef.current = setTimeout(() => typeNextCharRef.current(), speed);
       } else {
         setIsPausing(true);
         timeoutRef.current = setTimeout(() => typeNextCharRef.current(), pauseDuration);
       }
     }
-  }, [displayText, domainIndex, isDeleting, isPausing, speed, pauseDuration, deleteSpeed]);
+  }, [displayText, phraseIndex, isDeleting, isPausing, speed, pauseDuration, deleteSpeed]);
 
   useEffect(() => {
     typeNextCharRef.current = typeNextChar;
@@ -71,7 +74,7 @@ function RotatingTypedLine({ speed = 70, pauseDuration = 1400, deleteSpeed = 40 
 
   useEffect(() => {
     if (prefersReducedMotion) {
-      setDisplayText(RESEARCH_DOMAINS[0]);
+      setDisplayText(ROTATING_PHRASES[0]);
       setShowCursor(false);
       return;
     }
@@ -107,15 +110,15 @@ function RotatingTypedLine({ speed = 70, pauseDuration = 1400, deleteSpeed = 40 
     };
   }, [prefersReducedMotion]);
 
-  const longestDomain = RESEARCH_DOMAINS.reduce((longest, current) => (current.length > longest.length ? current : longest), "");
-  const measureText = STATIC_PREFIX + longestDomain;
+  const longestPhrase = ROTATING_PHRASES.reduce((longest, current) => (current.length > longest.length ? current : longest), "");
+  const measureText = STATIC_PREFIX + longestPhrase;
 
   // Keep the cursor glued to the current word so it can never wrap onto a line by itself.
   const trailingWord = displayText.match(/\S+\s*$/)?.[0] ?? "";
   const leadingText = displayText.slice(0, displayText.length - trailingWord.length);
 
   return (
-    <span className="typed-line">
+    <span className="typed-line" role="text" aria-live="polite" aria-atomic="true">
       {/* Invisible measurement layer reserves the tallest wrapped state of the longest phrase */}
       <span className="typed-measure" aria-hidden="true">
         {measureText}
@@ -195,6 +198,15 @@ export function Hero() {
                 icon={<ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />}
               >
                 View Work
+              </GlassButton>
+              <GlassButton
+                asChild
+                className="archive-cta"
+                size="lg"
+                material="clear"
+                icon={<BookOpen size={18} strokeWidth={2.5} aria-hidden="true" />}
+              >
+                <a href="/archive">The Archive ↗</a>
               </GlassButton>
             </motion.div>
 
