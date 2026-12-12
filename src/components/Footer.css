@@ -2,7 +2,6 @@
   /* Keeps the final footer content scrollable clear of the floating dock. */
   --footer-dock-clearance: calc(5.5rem + env(safe-area-inset-bottom));
   position: relative;
-  background-color: var(--color-bg);
   border-top: 1px solid var(--divider-subtle);
   padding: 3rem var(--container-padding) calc(2rem + var(--footer-dock-clearance));
   margin-top: auto;

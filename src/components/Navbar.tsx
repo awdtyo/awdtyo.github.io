@@ -45,6 +45,7 @@ type IndicatorStyle = {
   width: number;
   height: number;
   opacity: number;
+  animated: boolean;
 };
 
 function getInitialSection(): string {
@@ -82,6 +83,7 @@ export function Navbar() {
     width: 0,
     height: 0,
     opacity: 0,
+    animated: false,
   });
 
   const activeRef = useRef(activeSection);
@@ -98,6 +100,7 @@ export function Navbar() {
   const frameRef = useRef<number | null>(null);
   const tickingRef = useRef(false);
   const itemRefs = useRef<Map<string, HTMLAnchorElement>>(new Map());
+  const listRef = useRef<HTMLUListElement>(null);
   const navRef = useRef<HTMLElement>(null);
 
   const clearPendingActive = useCallback(() => {
@@ -158,6 +161,7 @@ export function Navbar() {
         // compensate for the dock border to keep it perfectly aligned.
         x: itemRect.left - navRect.left - nav.clientLeft,
         y: itemRect.top - navRect.top - nav.clientTop,
+        animated: current.opacity === 1,
       };
 
       if (
@@ -238,6 +242,10 @@ export function Navbar() {
 
     const observer = new ResizeObserver(() => measureActiveItem());
     observer.observe(nav);
+    if (listRef.current) observer.observe(listRef.current);
+    for (const item of itemRefs.current.values()) {
+      observer.observe(item);
+    }
 
     let cancelled = false;
     document.fonts?.ready.then(() => {
@@ -277,14 +285,16 @@ export function Navbar() {
     });
   };
 
-  const indicatorTransition = prefersReducedMotion
-    ? { duration: 0 }
-    : { type: "spring" as const, stiffness: 480, damping: 42, mass: 0.85 };
+  const indicatorTransition =
+    prefersReducedMotion || !indicatorStyle.animated
+      ? { duration: 0 }
+      : { type: "spring" as const, stiffness: 480, damping: 42, mass: 0.85 };
 
   return (
     <div className="nav-dock-layer">
       <motion.nav
         ref={navRef}
+        data-glass-host=""
         className={`nav-dock${isScrolling ? " is-scrolling" : ""}`}
         aria-label="Primary"
         initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
@@ -296,7 +306,7 @@ export function Navbar() {
         }
       >
         <GlassLayer material="clear" swell={false} />
-        <ul className="nav-dock-list">
+        <ul ref={listRef} className="nav-dock-list">
           {navigation.map((item) => {
             const id = item.href.slice(1);
             const isActive = activeSection === id;
@@ -330,7 +340,8 @@ export function Navbar() {
         </ul>
         <motion.span
           className="nav-dock-indicator"
-          style={{
+          initial={false}
+          animate={{
             width: indicatorStyle.width,
             height: indicatorStyle.height,
             x: indicatorStyle.x,

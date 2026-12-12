@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { ArrowLeft } from "lucide-react";
 import {
@@ -24,19 +24,49 @@ function ArchiveArtwork({
 }) {
   const prefersReducedMotion = useReducedMotion();
   const imgRef = useRef<HTMLImageElement>(null);
+  const [useFallback, setUseFallback] = useState(false);
   const [imageError, setImageError] = useState(false);
+
+  const currentSrc =
+    useFallback && entry.fallbackArtworkUrl
+      ? entry.fallbackArtworkUrl
+      : entry.artworkUrl;
+
+  const validateAndAcceptImage = useCallback(
+    (img: HTMLImageElement | null) => {
+      if (!img) return;
+      // Reject broken images and 1x1 placeholder pixels (e.g. Open Library missing-cover GIFs)
+      if (img.naturalWidth <= 1 || img.naturalHeight <= 1) {
+        if (entry.fallbackArtworkUrl && !useFallback) {
+          setUseFallback(true);
+        } else {
+          setImageError(true);
+        }
+      }
+    },
+    [entry.fallbackArtworkUrl, useFallback]
+  );
 
   useEffect(() => {
     const img = imgRef.current;
     if (img && img.complete) {
-      // Image already loaded
+      validateAndAcceptImage(img);
     }
-  }, []);
+  }, [currentSrc, validateAndAcceptImage]);
 
-  const handleLoad = () => {};
-  const handleError = () => setImageError(true);
+  const handleLoad = () => {
+    validateAndAcceptImage(imgRef.current);
+  };
 
-  const aspectRatio = entry.category === "books" ? "2 / 3" : "2 / 3";
+  const handleError = () => {
+    if (entry.fallbackArtworkUrl && !useFallback) {
+      setUseFallback(true);
+      return;
+    }
+    setImageError(true);
+  };
+
+  const aspectRatio = "2 / 3";
 
   return (
     <motion.article
@@ -80,8 +110,8 @@ function ArchiveArtwork({
             {!imageError && (
               <motion.img
                 ref={imgRef}
-                key={entry.artworkUrl}
-                src={entry.artworkUrl}
+                key={currentSrc}
+                src={currentSrc}
                 alt={`${entry.title} by ${entry.creator}`}
                 className="artwork-image"
                 onLoad={handleLoad}
@@ -95,6 +125,7 @@ function ArchiveArtwork({
             )}
             {imageError && (
               <motion.div
+                key="fallback"
                 className="artwork-fallback"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -116,6 +147,13 @@ function ArchiveArtwork({
   );
 }
 
+type FilterIndicatorState = {
+  x: number;
+  width: number;
+  opacity: number;
+  animated: boolean;
+};
+
 function CategoryFilters({
   activeCategory,
   onCategoryChange,
@@ -123,7 +161,67 @@ function CategoryFilters({
   activeCategory: ArchiveCategoryId;
   onCategoryChange: (category: ArchiveCategoryId) => void;
 }) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion() ?? false;
+  const listRef = useRef<HTMLDivElement>(null);
+  const buttonRefs = useRef<Map<ArchiveCategoryId, HTMLButtonElement>>(new Map());
+  const [indicator, setIndicator] = useState<FilterIndicatorState>({
+    x: 0,
+    width: 0,
+    opacity: 0,
+    animated: false,
+  });
+
+  const measureIndicator = useCallback(() => {
+    const activeButton = buttonRefs.current.get(activeCategory);
+    if (!activeButton) return;
+
+    const btnWidth = activeButton.offsetWidth;
+    const width = Math.round(btnWidth * 0.6 * 100) / 100;
+    const x = Math.round((activeButton.offsetLeft + (btnWidth - width) / 2) * 100) / 100;
+
+    setIndicator((current) => {
+      if (current.opacity === 1 && current.x === x && current.width === width) {
+        return current;
+      }
+      return { x, width, opacity: 1, animated: current.opacity === 1 };
+    });
+  }, [activeCategory]);
+
+  useLayoutEffect(() => {
+    measureIndicator();
+  }, [activeCategory, measureIndicator]);
+
+  useEffect(() => {
+    const list = listRef.current;
+    const observer =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => measureIndicator())
+        : null;
+
+    if (observer && list) {
+      observer.observe(list);
+      for (const btn of buttonRefs.current.values()) {
+        observer.observe(btn);
+      }
+    }
+
+    window.addEventListener("resize", measureIndicator);
+    let cancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!cancelled) measureIndicator();
+    });
+
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+      window.removeEventListener("resize", measureIndicator);
+    };
+  }, [measureIndicator]);
+
+  const indicatorTransition =
+    prefersReducedMotion || !indicator.animated
+      ? { duration: 0 }
+      : { type: "spring" as const, stiffness: 500, damping: 35 };
 
   return (
     <div className="archive-filters" data-glass-host>
@@ -143,10 +241,19 @@ function CategoryFilters({
           shadowOffset: 1.5,
         }}
       />
-      <div className="filters-inner" role="tablist" aria-label="Filter by category">
+      <div
+        ref={listRef}
+        className="filters-inner"
+        role="tablist"
+        aria-label="Filter by category"
+      >
         {archiveCategories.map((category) => (
           <button
             key={category.id}
+            ref={(el) => {
+              if (el) buttonRefs.current.set(category.id, el);
+              else buttonRefs.current.delete(category.id);
+            }}
             role="tab"
             aria-selected={activeCategory === category.id}
             aria-controls={`archive-panel-${category.id}`}
@@ -155,21 +262,19 @@ function CategoryFilters({
             onClick={() => onCategoryChange(category.id)}
           >
             <span className="filter-btn-text">{category.label}</span>
-            {activeCategory === category.id && (
-              <motion.span
-                className="filter-indicator"
-                initial={prefersReducedMotion ? undefined : { scaleX: 0 }}
-                animate={prefersReducedMotion ? undefined : { scaleX: 1 }}
-                exit={prefersReducedMotion ? undefined : { scaleX: 0 }}
-                transition={{
-                  type: "spring",
-                  stiffness: 500,
-                  damping: 30,
-                }}
-              />
-            )}
           </button>
         ))}
+        <motion.span
+          className="filter-indicator"
+          initial={false}
+          animate={{
+            x: indicator.x,
+            width: indicator.width,
+            opacity: indicator.opacity,
+          }}
+          transition={indicatorTransition}
+          aria-hidden="true"
+        />
       </div>
     </div>
   );

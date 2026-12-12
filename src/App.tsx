@@ -115,7 +115,7 @@ function App() {
   return (
     <>
       <Navbar />
-      <main id="main-content">
+      <main id="main-content" className="homepage-main">
         <Hero />
         <Projects />
         <Experience />

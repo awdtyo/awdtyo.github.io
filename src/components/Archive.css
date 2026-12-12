@@ -176,13 +176,12 @@
 .filter-indicator {
   position: absolute;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60%;
+  left: 0;
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
   border-radius: 2px 2px 0 0;
   opacity: 0.9;
+  pointer-events: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -235,15 +234,12 @@
 .artwork-image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  transition:
-    transform var(--transition-slower) cubic-bezier(0.4, 0, 0.2, 1),
-    filter var(--transition-base);
+  object-fit: contain;
+  object-position: center;
+  transition: filter var(--transition-base);
 }
 
 .archive-card:hover .artwork-image {
-  transform: scale(1.03);
   filter: saturate(1.1);
 }
 

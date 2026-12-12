@@ -198,6 +198,13 @@ function caseStudyRoutes(): Plugin {
         )
       }
 
+      // Also emit /archive so direct visits and refreshes on GitHub Pages
+      // succeed with HTTP 200 instead of falling back to 404.html.
+      const archiveDir = path.join(outDir, 'archive')
+      await mkdir(archiveDir, { recursive: true })
+      await writeFile(path.join(archiveDir, 'index.html'), html, 'utf8')
+      await writeFile(path.join(outDir, 'archive.html'), html, 'utf8')
+
       await writeFile(path.join(outDir, '404.html'), html, 'utf8')
     },
   }

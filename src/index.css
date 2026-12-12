@@ -121,6 +121,272 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Continuous technical cartography background across homepage */
+  .homepage-main {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .homepage-main::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      /* Layer 1: Fine coordinate grid - primary */
+      linear-gradient(
+        90deg,
+        rgba(145, 184, 242, 0.018) 0.5px,
+        transparent 0.5px
+      ),
+      linear-gradient(
+        rgba(145, 184, 242, 0.018) 0.5px,
+        transparent 0.5px
+      ),
+      /* Layer 2: Secondary coordinate grid - offset */
+      linear-gradient(
+        90deg,
+        rgba(102, 117, 140, 0.012) 0.5px,
+        transparent 0.5px
+      ),
+      linear-gradient(
+        rgba(102, 117, 140, 0.012) 0.5px,
+        transparent 0.5px
+      ),
+      /* Layer 3: Topographic contour lines - organic curves */
+      radial-gradient(
+        ellipse 120% 80% at 15% 25%,
+        transparent 40%,
+        rgba(145, 184, 242, 0.015) 41%,
+        rgba(145, 184, 242, 0.015) 42%,
+        transparent 43%
+      ),
+      radial-gradient(
+        ellipse 140% 90% at 85% 35%,
+        transparent 35%,
+        rgba(145, 184, 242, 0.012) 36%,
+        rgba(145, 184, 242, 0.012) 37%,
+        transparent 38%
+      ),
+      radial-gradient(
+        ellipse 100% 70% at 50% 70%,
+        transparent 45%,
+        rgba(102, 117, 140, 0.018) 46%,
+        rgba(102, 117, 140, 0.018) 47%,
+        transparent 48%
+      ),
+      radial-gradient(
+        ellipse 160% 100% at 20% 80%,
+        transparent 25%,
+        rgba(145, 184, 242, 0.01) 26%,
+        rgba(145, 184, 242, 0.01) 27%,
+        transparent 28%
+      ),
+      radial-gradient(
+        ellipse 130% 85% at 80% 65%,
+        transparent 30%,
+        rgba(102, 117, 140, 0.015) 31%,
+        rgba(102, 117, 140, 0.015) 32%,
+        transparent 33%
+      ),
+      radial-gradient(
+        ellipse 110% 75% at 60% 15%,
+        transparent 50%,
+        rgba(145, 184, 242, 0.01) 51%,
+        rgba(145, 184, 242, 0.01) 52%,
+        transparent 53%
+      ),
+      /* Layer 4: Orbital trajectories - curved paths */
+      radial-gradient(
+        ellipse 200% 150% at -10% 50%,
+        transparent 60%,
+        rgba(198, 173, 131, 0.008) 61%,
+        rgba(198, 173, 131, 0.008) 62%,
+        transparent 63%
+      ),
+      radial-gradient(
+        ellipse 180% 140% at 110% 40%,
+        transparent 55%,
+        rgba(198, 173, 131, 0.006) 56%,
+        rgba(198, 173, 131, 0.006) 57%,
+        transparent 58%
+      ),
+      radial-gradient(
+        ellipse 150% 120% at 50% -20%,
+        transparent 65%,
+        rgba(145, 184, 242, 0.008) 66%,
+        rgba(145, 184, 242, 0.008) 67%,
+        transparent 68%
+      ),
+      /* Layer 5: Scientific reference points - sparse markers */
+      radial-gradient(
+        2px 2px at 12% 18%,
+        rgba(145, 184, 242, 0.08),
+        transparent 70%
+      ),
+      radial-gradient(
+        1.5px 1.5px at 88% 22%,
+        rgba(102, 117, 140, 0.1),
+        transparent 70%
+      ),
+      radial-gradient(
+        2px 2px at 25% 85%,
+        rgba(145, 184, 242, 0.06),
+        transparent 70%
+      ),
+      radial-gradient(
+        1.5px 1.5px at 75% 78%,
+        rgba(102, 117, 140, 0.08),
+        transparent 70%
+      ),
+      radial-gradient(
+        2px 2px at 45% 45%,
+        rgba(198, 173, 131, 0.05),
+        transparent 70%
+      ),
+      radial-gradient(
+        1.5px 1.5px at 92% 92%,
+        rgba(145, 184, 242, 0.05),
+        transparent 70%
+      ),
+      radial-gradient(
+        2px 2px at 8% 95%,
+        rgba(102, 117, 140, 0.06),
+        transparent 70%
+      ),
+      radial-gradient(
+        1.5px 1.5px at 55% 95%,
+        rgba(198, 173, 131, 0.04),
+        transparent 70%
+      ),
+      /* Layer 6: Fine technical geometry - crosshairs and measurement marks */
+      linear-gradient(
+        45deg,
+        rgba(145, 184, 242, 0.005) 0.5px,
+        transparent 0.5px
+      ),
+      linear-gradient(
+        -45deg,
+        rgba(145, 184, 242, 0.005) 0.5px,
+        transparent 0.5px
+      ),
+      /* Layer 7: Subtle vignette for depth */
+      radial-gradient(
+        ellipse at center,
+        transparent 40%,
+        rgba(8, 11, 18, 0.15) 100%
+      );
+    background-size:
+      80px 80px,    /* Primary grid */
+      80px 80px,
+      120px 120px,  /* Secondary grid */
+      120px 120px,
+      800px 600px,  /* Contour 1 */
+      900px 700px,  /* Contour 2 */
+      700px 500px,  /* Contour 3 */
+      1000px 800px, /* Contour 4 */
+      850px 650px,  /* Contour 5 */
+      750px 550px,  /* Contour 6 */
+      1200px 900px, /* Orbital 1 */
+      1100px 850px, /* Orbital 2 */
+      1000px 750px, /* Orbital 3 */
+      auto,         /* Reference points - auto sized */
+      auto,
+      auto,
+      auto,
+      auto,
+      auto,
+      auto,
+      auto,
+      200px 200px,  /* Crosshairs */
+      200px 200px,
+      cover;        /* Vignette */
+    background-position:
+      0 0,
+      0 0,
+      40px 40px,
+      40px 40px,
+      0 0,
+      100% 0,
+      50% 100%,
+      0 100%,
+      100% 50%,
+      50% 0,
+      0 50%,
+      100% 50%,
+      50% 0,
+      100% 100%,
+      50% 50%,
+      center center;
+    background-repeat:
+      repeat,
+      repeat,
+      repeat,
+      repeat,
+      no-repeat,
+      no-repeat,
+      no-repeat,
+      no-repeat,
+      no-repeat,
+      no-repeat,
+      no-repeat,
+      no-repeat,
+      no-repeat,
+      no-repeat,
+      no-repeat,
+      no-repeat,
+      no-repeat,
+      no-repeat,
+      no-repeat,
+      no-repeat,
+      repeat,
+      repeat,
+      no-repeat;
+    opacity: 0.11;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .homepage-main::before {
+      opacity: 0.08;
+    }
+  }
+
+  /* Mobile: lighter background for performance */
+  @media (max-width: 768px) {
+    .homepage-main::before {
+      opacity: 0.09;
+      background-size:
+        60px 60px,
+        60px 60px,
+        100px 100px,
+        100px 100px,
+        600px 400px,
+        700px 500px,
+        500px 350px,
+        800px 600px,
+        650px 450px,
+        550px 400px,
+        900px 650px,
+        800px 600px,
+        750px 500px,
+        auto,
+        auto,
+        auto,
+        auto,
+        auto,
+        auto,
+        auto,
+        auto,
+        150px 150px,
+        150px 150px,
+        cover;
+    }
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-sans);
     font-weight: var(--weight-medium);
